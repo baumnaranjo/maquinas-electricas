@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" font-family="Arial, sans-serif" font-size="14">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c62828"/></marker></defs>
+<rect width="780" height="330" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-size="15" font-weight="bold">Circuito magn&#233;tico con entrehierro y su circuito el&#233;ctrico equivalente</text>
+<!-- n&#250;cleo -->
+<path d="M60 60 H300 V250 H60 Z M110 105 V205 H250 V105 Z" fill="#cfd8dc" stroke="#455a64" stroke-width="2" fill-rule="evenodd"/>
+<rect x="60" y="145" width="50" height="14" fill="#fff" stroke="#fff"/>
+<rect x="60" y="145" width="50" height="14" fill="#fff"/>
+<text x="85" y="156" text-anchor="middle" font-size="12" fill="#c62828">g</text>
+<!-- bobina -->
+<g stroke="#e65100" stroke-width="3" fill="none"><path d="M250 120 q18 6 0 12 M250 134 q18 6 0 12 M250 148 q18 6 0 12 M250 162 q18 6 0 12 M250 176 q18 6 0 12"/></g>
+<text x="298" y="150" font-size="13" fill="#e65100">N, i</text>
+<text x="180" y="262" text-anchor="middle" font-size="12" fill="#455a64">l_c, A_c, &#956;</text>
+<path d="M180 80 H215 V230 H180" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#a)" display="none"/>
+<text x="180" y="95" text-anchor="middle" fill="#c62828">&#966;</text>
+<path d="M205 90 H150" stroke="#c62828" stroke-width="2" marker-end="url(#a)"/>
+<text x="180" y="300" text-anchor="middle" font-size="13" fill="#555">F = N&#183;i = &#966;(R_c + R_g)</text>
+<!-- flecha -->
+<text x="365" y="165" font-size="28" fill="#555">&#8660;</text>
+<!-- circuito -->
+<g stroke="#333" stroke-width="2" fill="none">
+<path d="M450 90 H560 M610 90 H700 V240 H610 M560 240 H450 V198 M450 150 V90"/>
+<rect x="560" y="78" width="50" height="24" fill="#fff"/>
+<rect x="560" y="228" width="50" height="24" fill="#fff"/>
+</g>
+<circle cx="450" cy="174" r="24" fill="#fff" stroke="#e65100" stroke-width="2.5"/>
+<text x="450" y="179" text-anchor="middle" fill="#e65100" font-weight="bold">F</text>
+<text x="420" y="174" text-anchor="end" font-size="12" fill="#e65100">N&#183;i</text>
+<text x="585" y="70" text-anchor="middle">R_c = l_c/(&#956;A_c)</text>
+<text x="585" y="272" text-anchor="middle">R_g = g/(&#956;&#8320;A_c)</text>
+<text x="725" y="170" font-size="13" fill="#c62828">&#966;</text>
+<path d="M705 140 V200" stroke="#c62828" stroke-width="2" marker-end="url(#a)"/>
+<text x="560" y="305" text-anchor="middle" font-size="12" fill="#555">analog&#237;a: F &#8596; V,  &#966; &#8596; I,  R &#8596; r,  &#956; &#8596; &#963;</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="Arial, sans-serif" font-size="14">
+<rect width="760" height="300" fill="#fff"/>
+<text x="380" y="22" text-anchor="middle" font-size="15" font-weight="bold">Corrientes parásitas: núcleo macizo vs. núcleo laminado</text>
+<text x="190" y="56" text-anchor="middle">Núcleo macizo</text><text x="570" y="56" text-anchor="middle">Núcleo laminado</text>
+<rect x="110" y="80" width="160" height="150" fill="#cfd8dc" stroke="#455a64" stroke-width="2"/>
+<ellipse cx="190" cy="155" rx="62" ry="58" fill="none" stroke="#c62828" stroke-width="3"/>
+<ellipse cx="190" cy="155" rx="36" ry="32" fill="none" stroke="#c62828" stroke-width="2"/>
+<text x="190" y="160" text-anchor="middle" fill="#1565c0" font-size="18">&#8857; &#966;</text>
+<text x="190" y="256" text-anchor="middle" font-size="12" fill="#c62828">un lazo grande &#8658; fem grande &#8658; I&#178;R alto</text>
+<g>
+<rect x="490" y="80" width="20" height="150" fill="#cfd8dc" stroke="#455a64"/><rect x="514" y="80" width="20" height="150" fill="#cfd8dc" stroke="#455a64"/><rect x="538" y="80" width="20" height="150" fill="#cfd8dc" stroke="#455a64"/><rect x="562" y="80" width="20" height="150" fill="#cfd8dc" stroke="#455a64"/><rect x="586" y="80" width="20" height="150" fill="#cfd8dc" stroke="#455a64"/><rect x="610" y="80" width="20" height="150" fill="#cfd8dc" stroke="#455a64"/><rect x="634" y="80" width="20" height="150" fill="#cfd8dc" stroke="#455a64"/>
+</g>
+<g fill="none" stroke="#c62828" stroke-width="2">
+<ellipse cx="500" cy="155" rx="7" ry="50"/><ellipse cx="524" cy="155" rx="7" ry="50"/><ellipse cx="548" cy="155" rx="7" ry="50"/><ellipse cx="572" cy="155" rx="7" ry="50"/><ellipse cx="596" cy="155" rx="7" ry="50"/><ellipse cx="620" cy="155" rx="7" ry="50"/><ellipse cx="644" cy="155" rx="7" ry="50"/>
+</g>
+<text x="570" y="256" text-anchor="middle" font-size="12" fill="#2e7d32">lazos pequeños (láminas aisladas con barniz) &#8658; pérdidas &#8595;</text>
+<text x="380" y="284" text-anchor="middle" font-size="12" fill="#555">Otra medida: agregar silicio al acero &#8658; mayor resistividad &#8658; menor corriente parásita</text>
+</svg>

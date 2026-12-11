@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" font-family="Arial, sans-serif" font-size="14">
+<rect width="800" height="540" fill="#fff"/>
+<text x="400" y="22" text-anchor="middle" font-size="15" font-weight="bold">Circuito equivalente del transformador real (referido al primario)</text>
+<g stroke="#333" stroke-width="2" fill="none">
+<!-- a) exacto -->
+<path d="M50 90 H110 M170 90 H200 M260 90 H330 M330 90 H520 M580 90 H600 M600 90 H650 V140 M650 200 V250 M50 250 H650 M50 90 V130 M50 190 V250"/>
+<rect x="110" y="78" width="60" height="24" fill="#fff"/><rect x="200" y="78" width="60" height="24" fill="#fff"/>
+<rect x="440" y="78" width="60" height="24" fill="#fff"/>
+<path d="M330 90 V120 M330 120 H290 M330 120 H390 M290 120 V135 M390 120 V135 M290 175 V190 M390 175 V190 M290 190 H390 M340 190 V250"/>
+<rect x="278" y="135" width="24" height="40" fill="#fff"/><rect x="378" y="135" width="24" height="40" fill="#fff"/>
+<path d="M330 90 H440 M500 90 H520"/>
+<rect x="520" y="78" width="60" height="24" fill="#fff"/>
+<rect x="638" y="140" width="24" height="60" fill="#e3f2fd" stroke="#1565c0"/>
+</g>
+<circle cx="50" cy="160" r="28" fill="#fff" stroke="#1565c0" stroke-width="2"/><text x="50" y="165" text-anchor="middle" fill="#1565c0">V&#8321;</text>
+<text x="20" y="50" font-weight="bold">a) Circuito exacto</text>
+<text x="140" y="72" text-anchor="middle">r&#8321;</text><text x="230" y="72" text-anchor="middle">jx&#8321;</text>
+<text x="470" y="72" text-anchor="middle">jx&#8322;&#8242;</text><text x="550" y="72" text-anchor="middle">r&#8322;&#8242;</text>
+<text x="268" y="160" text-anchor="end">r_p</text><text x="416" y="160">jX_m</text>
+<text x="330" y="108" font-size="12" fill="#555">E&#8321; = E&#8322;&#8242;</text>
+<text x="345" y="210" font-size="12" fill="#555">I_0 = I_p + I_m</text>
+<text x="675" y="175" fill="#1565c0">Z_c&#8242;</text>
+<g stroke="#333" stroke-width="2" fill="none">
+<!-- b) aproximado -->
+<path d="M50 340 H110 M110 340 H200 M200 340 H290 M290 340 H330 M330 340 H500 M560 340 H650 V400 M650 440 V470 M50 470 H650 M50 340 V380 M50 440 V470"/>
+<path d="M110 340 V365 M110 425 V470 M170 340 V365 M170 425 V470"/>
+<rect x="98" y="365" width="24" height="60" fill="#fff"/><rect x="158" y="365" width="24" height="60" fill="#fff"/>
+<rect x="290" y="328" width="70" height="24" fill="#fff"/><rect x="430" y="328" width="70" height="24" fill="#fff"/>
+<path d="M360 340 H430"/>
+<path d="M500 340 H650"/>
+<rect x="638" y="400" width="24" height="40" fill="#e3f2fd" stroke="#1565c0"/>
+</g>
+<circle cx="50" cy="410" r="28" fill="#fff" stroke="#1565c0" stroke-width="2"/><text x="50" y="415" text-anchor="middle" fill="#1565c0">V&#8321;</text>
+<text x="20" y="300" font-weight="bold">b) Circuito aproximado (rama de excitaci&#243;n en la entrada)</text>
+<text x="110" y="452" text-anchor="middle">r_p</text><text x="196" y="400">jX_m</text>
+<text x="325" y="322" text-anchor="middle">R_eq</text><text x="465" y="322" text-anchor="middle">jX_eq</text>
+<text x="675" y="425" fill="#1565c0">Z_c&#8242;</text>
+<text x="400" y="515" text-anchor="middle" font-size="13" fill="#555">R_eq = r&#8321;+r&#8322;&#8242;,  X_eq = x&#8321;+x&#8322;&#8242;  (con r&#8322;&#8242; = a&#178;r&#8322;, x&#8322;&#8242; = a&#178;x&#8322;)   |   P_Fe = V&#8321;&#178;/r_p   |   P_Cu = R_eq&#183;I&#178;</text>
+</svg>

@@ -4,6 +4,7 @@ Material de apoyo del curso *Máquinas Eléctricas – Conversión de Energía E
 
 | Evaluación | Contenido | Síntesis |
 |---|---|---|
+| **PEP1** | Circuitos magnéticos, ley de Faraday y transformador monofásico | [Abrir](PEP1-circuitos-magneticos-y-trafo-monofasico/Sintesis_PEP1_Circuitos_Magneticos_y_Trafo_Monofasico.md) |
 | **PEP2** | Transformadores trifásicos y máquina de inducción | [Abrir](PEP2-trafos-e-induccion/Sintesis_PEP2_Trafos_Trifasicos_e_Induccion.md) |
 | **PEP3** | Generador síncrono | [Abrir](PEP3-generador-sincrono/Sintesis_PEP3_Generador_Sincrono.md) |
 

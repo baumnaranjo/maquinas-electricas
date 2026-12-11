@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" font-family="Arial, sans-serif" font-size="14">
+<rect width="800" height="330" fill="#fff"/>
+<text x="400" y="22" text-anchor="middle" font-size="15" font-weight="bold">Ensayos del transformador</text>
+<!-- OC -->
+<text x="190" y="52" text-anchor="middle" font-weight="bold">Circuito abierto (lado BT, V nominal)</text>
+<g stroke="#333" stroke-width="2" fill="none"><path d="M40 100 H110 M40 240 H110 M40 100 V130 M40 210 V240"/>
+<path d="M110 100 q22 10 0 20 q22 10 0 20 q22 10 0 20 q22 10 0 20 q22 10 0 20 q22 10 0 20 V240" display="none"/>
+<path d="M110 100 V240"/><path d="M250 100 V240" display="none"/></g>
+<circle cx="40" cy="170" r="30" fill="#fff" stroke="#1565c0" stroke-width="2"/><text x="40" y="168" text-anchor="middle" fill="#1565c0" font-size="12">V&#8321;</text><text x="40" y="183" text-anchor="middle" fill="#1565c0" font-size="11">nominal</text>
+<rect x="110" y="100" width="70" height="140" rx="6" fill="#cfd8dc" stroke="#455a64" stroke-width="2"/>
+<text x="145" y="175" text-anchor="middle" fill="#455a64">trafo</text>
+<path d="M180 150 H260" stroke="#333" stroke-width="2"/>
+<path d="M180 190 H260" stroke="#333" stroke-width="2"/>
+<text x="268" y="170" fill="#c62828">secundario ABIERTO</text>
+<text x="190" y="270" text-anchor="middle" font-size="13">Medir V&#8321;, I&#8320;, P&#8320;</text>
+<text x="190" y="292" text-anchor="middle" font-size="13" fill="#1565c0">r_p = V&#8321;&#178;/P&#8320;,  X_m = V&#8321;&#178;/Q&#8320;,  Q&#8320; = &#8730;((V&#8321;I&#8320;)&#178;&#8722;P&#8320;&#178;)</text>
+<!-- SC -->
+<text x="600" y="52" text-anchor="middle" font-weight="bold">Cortocircuito (lado AT, I nominal)</text>
+<g stroke="#333" stroke-width="2" fill="none"><path d="M450 100 H520 M450 240 H520 M450 100 V130 M450 210 V240"/></g>
+<circle cx="450" cy="170" r="30" fill="#fff" stroke="#1565c0" stroke-width="2"/><text x="450" y="168" text-anchor="middle" fill="#1565c0" font-size="12">V&#8321;</text><text x="450" y="183" text-anchor="middle" fill="#1565c0" font-size="11">reducida</text>
+<rect x="520" y="100" width="70" height="140" rx="6" fill="#cfd8dc" stroke="#455a64" stroke-width="2"/>
+<text x="555" y="175" text-anchor="middle" fill="#455a64">trafo</text>
+<path d="M590 150 H640 V190 H590" stroke="#333" stroke-width="2" fill="none"/>
+<text x="650" y="175" fill="#c62828">secundario EN CORTO</text>
+<text x="600" y="270" text-anchor="middle" font-size="13">Medir V&#8321;, I&#8321; (= I nominal), P_cc</text>
+<text x="600" y="292" text-anchor="middle" font-size="13" fill="#1565c0">R_eq = P_cc/I&#8321;&#178;,  X_eq = Q_cc/I&#8321;&#178;,  Q_cc = &#8730;((V&#8321;I&#8321;)&#178;&#8722;P_cc&#178;)</text>
+<text x="400" y="320" text-anchor="middle" font-size="12" fill="#555">OC &#8658; rama de excitaci&#243;n (referida al lado BT)   |   SC &#8658; rama serie (referida al lado AT)   |   hay que referir todo al mismo lado</text>
+</svg>
