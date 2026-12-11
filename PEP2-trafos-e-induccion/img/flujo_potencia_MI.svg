@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="Arial, sans-serif" font-size="13">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#333"/></marker><marker id="r" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c62828"/></marker></defs>
+<rect width="900" height="300" fill="#fff"/>
+<text x="450" y="22" text-anchor="middle" font-size="15" font-weight="bold">Flujo de potencia del motor de inducci&#243;n</text>
+<g fill="#e3f2fd" stroke="#1565c0" stroke-width="2">
+<rect x="20" y="60" width="150" height="70" rx="6"/><rect x="270" y="60" width="150" height="70" rx="6"/><rect x="520" y="60" width="150" height="70" rx="6"/><rect x="740" y="60" width="140" height="70" rx="6"/></g>
+<g text-anchor="middle" font-size="13">
+<text x="95" y="86" font-weight="bold">P_ent</text><text x="95" y="104">&#8730;3 V_L I_L cos&#952;</text><text x="95" y="120" font-size="11" fill="#555">(el&#233;ctrica, 3&#966;)</text>
+<text x="345" y="86" font-weight="bold">P_EH</text><text x="345" y="104">3 I&#8322;'&#178; R&#8322;'/s</text><text x="345" y="120" font-size="11" fill="#555">= &#964;_ind &#183; &#969;_s</text>
+<text x="595" y="86" font-weight="bold">P_conv</text><text x="595" y="104">(1&#8722;s) P_EH</text><text x="595" y="120" font-size="11" fill="#555">= &#964;_ind &#183; &#969;_m</text>
+<text x="810" y="86" font-weight="bold">P_sal</text><text x="810" y="104">&#964;_carga &#183; &#969;_m</text><text x="810" y="120" font-size="11" fill="#555">(mec&#225;nica, eje)</text></g>
+<line x1="170" y1="95" x2="270" y2="95" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="420" y1="95" x2="520" y2="95" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="670" y1="95" x2="740" y2="95" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<!-- perdidas -->
+<line x1="205" y1="95" x2="205" y2="165" stroke="#c62828" stroke-width="2" marker-end="url(#r)"/>
+<text x="205" y="185" text-anchor="middle" fill="#c62828">P_PCE = 3 I&#8321;&#178; R&#8321;</text><text x="205" y="202" text-anchor="middle" fill="#c62828" font-size="12">cobre estator</text>
+<line x1="245" y1="95" x2="245" y2="235" stroke="#c62828" stroke-width="2" marker-end="url(#r)"/>
+<text x="245" y="255" text-anchor="middle" fill="#c62828">P_n&#250;cleo = 3 E&#8321;&#178;/R_c</text>
+<line x1="470" y1="95" x2="470" y2="165" stroke="#c62828" stroke-width="2" marker-end="url(#r)"/>
+<text x="470" y="185" text-anchor="middle" fill="#c62828">P_PCR = s &#183; P_EH</text><text x="470" y="202" text-anchor="middle" fill="#c62828" font-size="12">cobre rotor = 3 I&#8322;'&#178; R&#8322;'</text>
+<line x1="705" y1="95" x2="705" y2="165" stroke="#c62828" stroke-width="2" marker-end="url(#r)"/>
+<text x="705" y="185" text-anchor="middle" fill="#c62828">P_FyR + P_misc</text><text x="705" y="202" text-anchor="middle" fill="#c62828" font-size="12">fricci&#243;n, ventilaci&#243;n, otras</text>
+<text x="450" y="285" text-anchor="middle" fill="#555" font-size="12">&#951; = P_sal / P_ent.   Con s peque&#241;o, casi toda P_EH pasa al eje: P_PCR = s&#183;P_EH es peque&#241;a.</text>
+</svg>

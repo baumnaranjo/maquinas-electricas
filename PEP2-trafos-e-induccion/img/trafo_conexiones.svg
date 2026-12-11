@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="880" height="330" font-family="Arial, sans-serif" font-size="13">
+<defs>
+<g id="Y"><circle r="3" fill="#333"/><line x1="0" y1="0" x2="0" y2="-34" stroke="#333" stroke-width="3"/><line x1="0" y1="0" x2="-29.4" y2="17" stroke="#333" stroke-width="3"/><line x1="0" y1="0" x2="29.4" y2="17" stroke="#333" stroke-width="3"/></g>
+<g id="D"><polygon points="0,-34 -30,18 30,18" fill="none" stroke="#333" stroke-width="3"/></g>
+<marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1565c0"/></marker>
+</defs>
+<rect width="880" height="330" fill="#fff"/>
+<text x="440" y="22" text-anchor="middle" font-size="15" font-weight="bold">Las cuatro conexiones de transformadores trif&#225;sicos (a = V_enr1 / V_enr2, raz&#243;n por enrollado)</text>
+<!-- cuatro paneles -->
+<g transform="translate(110,95)"><use href="#Y" x="-50" y="0"/><use href="#Y" x="50" y="0"/><line x1="-14" y1="0" x2="14" y2="0" stroke="#1565c0" stroke-width="2" marker-end="url(#a)"/></g>
+<text x="110" y="75" text-anchor="middle" font-weight="bold" font-size="16">Y &#8211; Y</text>
+<text x="110" y="150" text-anchor="middle">V_LL1/V_LL2 = a</text><text x="110" y="168" text-anchor="middle" fill="#555" font-size="12">sin desfase (Yy0)</text>
+<text x="110" y="186" text-anchor="middle" fill="#555" font-size="12">neutro disponible; AT &gt; 30 kV</text>
+<g transform="translate(330,95)"><use href="#D" x="-50" y="0"/><use href="#D" x="50" y="0"/><line x1="-14" y1="0" x2="14" y2="0" stroke="#1565c0" stroke-width="2" marker-end="url(#a)"/></g>
+<text x="330" y="75" text-anchor="middle" font-weight="bold" font-size="16">&#916; &#8211; &#916;</text>
+<text x="330" y="150" text-anchor="middle">V_LL1/V_LL2 = a</text><text x="330" y="168" text-anchor="middle" fill="#555" font-size="12">sin desfase (Dd0)</text>
+<text x="330" y="186" text-anchor="middle" fill="#555" font-size="12">tolera cargas desbalanceadas; &#8804; 30 kV</text>
+<g transform="translate(550,95)"><use href="#Y" x="-50" y="0"/><use href="#D" x="50" y="0"/><line x1="-14" y1="0" x2="14" y2="0" stroke="#1565c0" stroke-width="2" marker-end="url(#a)"/></g>
+<text x="550" y="75" text-anchor="middle" font-weight="bold" font-size="16">Y &#8211; &#916;</text>
+<text x="550" y="150" text-anchor="middle">V_LL1/V_LL2 = &#8730;3 &#183; a</text><text x="550" y="168" text-anchor="middle" fill="#555" font-size="12">desfase 30&#176; (Yd1)</text>
+<text x="550" y="186" text-anchor="middle" fill="#555" font-size="12">reductor (Y en AT, &#916; en BT)</text>
+<g transform="translate(770,95)"><use href="#D" x="-50" y="0"/><use href="#Y" x="50" y="0"/><line x1="-14" y1="0" x2="14" y2="0" stroke="#1565c0" stroke-width="2" marker-end="url(#a)"/></g>
+<text x="770" y="75" text-anchor="middle" font-weight="bold" font-size="16">&#916; &#8211; Y</text>
+<text x="770" y="150" text-anchor="middle">V_LL1/V_LL2 = a / &#8730;3</text><text x="770" y="168" text-anchor="middle" fill="#555" font-size="12">desfase 30&#176; (Dy1)</text>
+<text x="770" y="186" text-anchor="middle" fill="#555" font-size="12">elevador y distribuci&#243;n (neutro en BT)</text>
+<rect x="30" y="215" width="820" height="95" rx="6" fill="#fffde7" stroke="#bbb"/>
+<text x="45" y="238" font-size="13">V_LL2 = V_LL1 &#183; k / a   con  k = 1 (YY, &#916;&#916;),  k = 1/&#8730;3 (Y&#916;),  k = &#8730;3 (&#916;Y)</text>
+<text x="45" y="260" font-size="13">En Y: V_enr = V_LL / &#8730;3, I_enr = I_L.   En &#916;: V_enr = V_LL, I_enr = I_L / &#8730;3.</text>
+<text x="45" y="282" font-size="13">S_3&#966; = &#8730;3 &#183; V_LL &#183; I_L  (igual en primario y secundario, trafo ideal).</text>
+<text x="45" y="302" font-size="12" fill="#555">Antes de usar la f&#243;rmula, confirme qu&#233; entrega la placa: &#191;razon de enrollados o de tensiones de l&#237;nea de una conexi&#243;n dada?</text>
+</svg>

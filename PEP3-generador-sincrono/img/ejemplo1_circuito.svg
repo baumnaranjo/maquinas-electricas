@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" font-family="Arial, sans-serif" font-size="14">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<rect width="760" height="280" fill="#fff"/>
+<text x="380" y="22" text-anchor="middle" font-size="15" font-weight="bold">Ejemplo 1: circuito equivalente por fase (valores calculados)</text>
+<!-- campo -->
+<rect x="20" y="60" width="150" height="150" rx="6" fill="#f5f5f5" stroke="#999" stroke-dasharray="5 3"/>
+<text x="95" y="82" text-anchor="middle" fill="#555">Circuito de campo (rotor)</text>
+<circle cx="52" cy="140" r="14" fill="none" stroke="#333" stroke-width="2"/><text x="52" y="145" text-anchor="middle">V_F</text>
+<text x="52" y="198" text-anchor="middle" font-size="12" fill="#555">(CC)</text>
+<line x1="52" y1="126" x2="52" y2="104" stroke="#333" stroke-width="2"/><line x1="52" y1="104" x2="95" y2="104" stroke="#333" stroke-width="2"/>
+<rect x="95" y="94" width="30" height="20" fill="#fff" stroke="#333" stroke-width="2"/><text x="110" y="89" text-anchor="middle" font-size="12">R_F</text>
+<line x1="125" y1="104" x2="150" y2="104" stroke="#333" stroke-width="2"/><line x1="150" y1="104" x2="150" y2="124" stroke="#333" stroke-width="2"/>
+<rect x="140" y="124" width="20" height="30" fill="#fff" stroke="#333" stroke-width="2"/><text x="134" y="144" font-size="12" text-anchor="end">L_F</text>
+<line x1="150" y1="154" x2="150" y2="176" stroke="#333" stroke-width="2"/><line x1="150" y1="176" x2="52" y2="176" stroke="#333" stroke-width="2" display="none"/>
+<line x1="150" y1="176" x2="52" y2="176" stroke="#333" stroke-width="2"/><line x1="52" y1="176" x2="52" y2="154" stroke="#333" stroke-width="2"/>
+<text x="68" y="126" font-size="12" fill="#2e7d32">I_F</text>
+<!-- armadura -->
+<line x1="230" y1="140" x2="230" y2="100" stroke="#333" stroke-width="2"/>
+<circle cx="230" cy="140" r="26" fill="none" stroke="#c62828" stroke-width="2.5"/><text x="230" y="146" text-anchor="middle" fill="#c62828" font-weight="bold">E_A</text>
+<text x="230" y="202" text-anchor="middle" font-size="12" fill="#c62828">E_A = 311,8 V</text>
+<line x1="230" y1="114" x2="230" y2="100" stroke="#333" stroke-width="2"/><line x1="230" y1="100" x2="300" y2="100" stroke="#333" stroke-width="2"/>
+<rect x="300" y="88" width="64" height="24" fill="#fff" stroke="#333" stroke-width="2"/><text x="332" y="104" text-anchor="middle" font-size="12">0,2 &#937;</text>
+<line x1="364" y1="100" x2="430" y2="100" stroke="#333" stroke-width="2"/>
+<rect x="430" y="88" width="74" height="24" fill="#fff" stroke="#333" stroke-width="2"/><text x="467" y="104" text-anchor="middle" font-size="12">j1,02 &#937;</text>
+<line x1="504" y1="100" x2="610" y2="100" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="560" y="88" text-anchor="middle" fill="#555">I_A</text>
+<line x1="610" y1="100" x2="640" y2="100" stroke="#333" stroke-width="2"/>
+<circle cx="640" cy="100" r="4" fill="#333"/><circle cx="640" cy="180" r="4" fill="#333"/>
+<line x1="640" y1="100" x2="640" y2="124" stroke="#333" stroke-width="2"/><line x1="640" y1="156" x2="640" y2="180" stroke="#333" stroke-width="2"/>
+<rect x="622" y="124" width="36" height="32" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/><text x="640" y="145" text-anchor="middle" fill="#1565c0">Term.</text>
+
+<line x1="230" y1="166" x2="230" y2="180" stroke="#333" stroke-width="2"/><line x1="230" y1="180" x2="640" y2="180" stroke="#333" stroke-width="2"/>
+<text x="600" y="150" text-anchor="end" font-size="14" fill="#1565c0" font-weight="bold">V&#966;</text>
+<text x="380" y="215" text-anchor="middle" font-size="14" fill="#333">V&#966; = E_A &#8722; R_A&#183;I_A &#8722; jX_S&#183;I_A</text>
+<text x="380" y="250" text-anchor="middle" font-size="12" fill="#555">Y: V_T = &#8730;3&#183;V&#966;, I_L = I_A     |     &#916;: V_T = V&#966;, I_L = &#8730;3&#183;I_A</text>
+</svg>

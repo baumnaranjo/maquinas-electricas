@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="Arial, sans-serif" font-size="13">
+<defs>
+<marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1565c0"/></marker>
+<marker id="r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c62828"/></marker>
+<marker id="g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2e7d32"/></marker>
+<marker id="k" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker>
+</defs>
+<rect width="900" height="330" fill="#fff"/>
+<text x="450" y="22" text-anchor="middle" font-size="15" font-weight="bold">Diagrama fasorial del generador s&#237;ncrono: mismo V&#966; e |I_A|, distinto factor de potencia</text>
+<!-- escala 160 px/pu, origen del panel, y invertido -->
+<!-- Panel 1: atraso. V=(1,0) RI=(.08,-.06) jXI=(.3,.4) E=(1.38,.34) I=(.8,-.6)*0.9 -->
+<g transform="translate(35,200)">
+ <line x1="0" y1="0" x2="165" y2="0" stroke="#1565c0" stroke-width="3" marker-end="url(#b)"/>
+ <line x1="0" y1="0" x2="115" y2="86" stroke="#555" stroke-width="3" marker-end="url(#k)"/>
+ <line x1="160" y1="0" x2="173" y2="9.6" stroke="#2e7d32" stroke-width="3"/>
+ <line x1="173" y1="9.6" x2="221" y2="-54.4" stroke="#2e7d32" stroke-width="3" marker-end="url(#g)"/>
+ <line x1="0" y1="0" x2="221" y2="-54.4" stroke="#c62828" stroke-width="3" marker-end="url(#r)"/>
+ <text x="75" y="18" fill="#1565c0">V&#966;</text><text x="30" y="68" fill="#555">I_A</text>
+ <text x="190" y="-4" fill="#2e7d32" font-size="12">jX_S I_A</text><text x="95" y="-35" fill="#c62828">E_A</text>
+</g>
+<text x="130" y="305" text-anchor="middle" font-weight="bold">Atraso (inductiva)</text>
+<text x="130" y="322" text-anchor="middle" fill="#c62828">E_A mayor &#8594; m&#225;s I_F</text>
+<!-- Panel 2: unitario. V=(1,0) RI=(.1,0) jXI=(0,.5) E=(1.1,.5) I=(1,0)*0.9 -->
+<g transform="translate(335,200)">
+ <line x1="0" y1="0" x2="165" y2="0" stroke="#1565c0" stroke-width="3" marker-end="url(#b)"/>
+ <line x1="0" y1="14" x2="140" y2="14" stroke="#555" stroke-width="3" marker-end="url(#k)"/>
+ <line x1="160" y1="0" x2="176" y2="0" stroke="#2e7d32" stroke-width="3"/>
+ <line x1="176" y1="0" x2="176" y2="-80" stroke="#2e7d32" stroke-width="3" marker-end="url(#g)"/>
+ <line x1="0" y1="0" x2="176" y2="-80" stroke="#c62828" stroke-width="3" marker-end="url(#r)"/>
+ <text x="75" y="-6" fill="#1565c0">V&#966;</text><text x="60" y="34" fill="#555">I_A</text>
+ <text x="182" y="-30" fill="#2e7d32" font-size="12">jX_S I_A</text><text x="75" y="-42" fill="#c62828">E_A</text>
+</g>
+<text x="430" y="305" text-anchor="middle" font-weight="bold">FP unitario (resistiva)</text>
+<text x="430" y="322" text-anchor="middle" fill="#c62828">E_A intermedio</text>
+<!-- Panel 3: adelanto. V=(1,0) RI=(.08,.06) jXI=(-.3,.4) E=(.78,.46) I=(.8,.6)*0.9 -->
+<g transform="translate(635,200)">
+ <line x1="0" y1="0" x2="165" y2="0" stroke="#1565c0" stroke-width="3" marker-end="url(#b)"/>
+ <line x1="0" y1="0" x2="115" y2="-86" stroke="#555" stroke-width="3" marker-end="url(#k)"/>
+ <line x1="160" y1="0" x2="173" y2="-9.6" stroke="#2e7d32" stroke-width="3"/>
+ <line x1="173" y1="-9.6" x2="125" y2="-73.6" stroke="#2e7d32" stroke-width="3" marker-end="url(#g)"/>
+ <line x1="0" y1="0" x2="125" y2="-73.6" stroke="#c62828" stroke-width="3" marker-end="url(#r)"/>
+ <text x="75" y="18" fill="#1565c0">V&#966;</text><text x="20" y="-70" fill="#555">I_A</text>
+ <text x="180" y="-40" fill="#2e7d32" font-size="12">jX_S I_A</text><text x="85" y="-30" fill="#c62828">E_A</text>
+</g>
+<text x="730" y="305" text-anchor="middle" font-weight="bold">Adelanto (capacitiva)</text>
+<text x="730" y="322" text-anchor="middle" fill="#c62828">E_A menor &#8594; menos I_F</text>
+</svg>

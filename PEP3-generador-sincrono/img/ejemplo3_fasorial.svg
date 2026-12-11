@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 260" width="620" height="260" font-family="Arial, sans-serif" font-size="13">
+<defs>
+<marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1565c0"/></marker>
+<marker id="r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c62828"/></marker>
+<marker id="g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2e7d32"/></marker>
+<marker id="k" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker>
+</defs>
+<rect width="620" height="260" fill="#fff"/>
+<text x="310" y="22" text-anchor="middle" font-size="15" font-weight="bold">Ejemplo 3: diagrama fasorial (escala 0,05 px/V; R_A&#183;I_A fuera de escala)</text>
+<g transform="translate(30,170)">
+ <line x1="0" y1="0" x2="401" y2="0" stroke="#1565c0" stroke-width="3" marker-end="url(#b)"/>
+ <line x1="0" y1="0" x2="136" y2="63" stroke="#555" stroke-width="3" marker-end="url(#k)"/>
+ <line x1="401" y1="0" x2="410.1" y2="4.2" stroke="#e65100" stroke-width="3"/>
+ <line x1="410.1" y1="4.2" x2="463.1" y2="-109.5" stroke="#2e7d32" stroke-width="3" marker-end="url(#g)"/>
+ <line x1="0" y1="0" x2="463.6" y2="-109.5" stroke="#c62828" stroke-width="3" marker-end="url(#r)"/>
+ <path d="M60,0 A60,60 0 0 0 58.3,-14" fill="none" stroke="#c62828"/>
+ <text x="66" y="-6" fill="#c62828" font-size="12">&#948; &#8776; 13,3&#176;</text>
+ <text x="150" y="20" fill="#1565c0">V&#966; &#8776; 8,03 kV&#8736;0&#176;</text>
+ <text x="70" y="82" fill="#555">I_A &#8776; 1004 A&#8736;&#8722;25&#176;</text>
+ <text x="150" y="-60" fill="#c62828">E_A = 9526 V&#8736;13,3&#176;</text>
+ <text x="440" y="-70" fill="#2e7d32" font-size="12">jX_S I_A &#8776; 2,51 kV</text>
+</g>
+</svg>

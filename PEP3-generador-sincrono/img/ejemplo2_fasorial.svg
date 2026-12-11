@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" font-family="Arial, sans-serif" font-size="13">
+<defs>
+<marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1565c0"/></marker>
+<marker id="r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c62828"/></marker>
+<marker id="g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2e7d32"/></marker>
+<marker id="k" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker>
+</defs>
+<rect width="820" height="300" fill="#fff"/>
+<text x="410" y="22" text-anchor="middle" font-size="15" font-weight="bold">Ejemplo 2: fasoriales a plena carga (escala 0,7 px/V; I_A dibujada aparte)</text>
+<g transform="translate(25,170)">
+ <line x1="0" y1="0" x2="336" y2="0" stroke="#1565c0" stroke-width="3" marker-end="url(#b)"/>
+ <line x1="0" y1="0" x2="96" y2="72" stroke="#555" stroke-width="3" marker-end="url(#k)"/>
+ <line x1="336" y1="0" x2="341.8" y2="4.4" stroke="#2e7d32" stroke-width="3"/>
+ <line x1="341.8" y1="4.4" x2="370.9" y2="-34.4" stroke="#2e7d32" stroke-width="3" marker-end="url(#g)"/>
+ <line x1="0" y1="0" x2="370.9" y2="-34.4" stroke="#c62828" stroke-width="3" marker-end="url(#r)"/>
+ <text x="150" y="18" fill="#1565c0">V&#966; = 480&#8736;0&#176; V</text>
+ <text x="60" y="92" fill="#555">I_A = 692,8&#8736;&#8722;36,87&#176; A</text>
+ <text x="140" y="-34" fill="#c62828">E_A = 532&#8736;5,3&#176; V</text>
+ <text x="300" y="-50" fill="#2e7d32" font-size="12">jX_S I_A = 69,3 V</text>
+</g>
+<text x="195" y="285" text-anchor="middle" font-weight="bold">FP 0,8 en atraso &#8594; I_F &#8776; 5,7 A</text>
+<g transform="translate(435,170)">
+ <line x1="0" y1="0" x2="336" y2="0" stroke="#1565c0" stroke-width="3" marker-end="url(#b)"/>
+ <line x1="0" y1="0" x2="96" y2="-72" stroke="#555" stroke-width="3" marker-end="url(#k)"/>
+ <line x1="336" y1="0" x2="341.8" y2="-4.4" stroke="#2e7d32" stroke-width="3"/>
+ <line x1="341.8" y1="-4.4" x2="312.7" y2="-43.2" stroke="#2e7d32" stroke-width="3" marker-end="url(#g)"/>
+ <line x1="0" y1="0" x2="312.7" y2="-43.2" stroke="#c62828" stroke-width="3" marker-end="url(#r)"/>
+ <text x="150" y="18" fill="#1565c0">V&#966; = 480&#8736;0&#176; V</text>
+ <text x="40" y="-80" fill="#555">I_A = 692,8&#8736;36,87&#176; A</text>
+ <text x="150" y="-34" fill="#c62828">E_A = 451&#8736;&#8722;7,1&#176; V</text>
+</g>
+<text x="605" y="285" text-anchor="middle" font-weight="bold">FP 0,8 en adelanto &#8594; I_F &#8776; 4,1 A</text>
+</svg>

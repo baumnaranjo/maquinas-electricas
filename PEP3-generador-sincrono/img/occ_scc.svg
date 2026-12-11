@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" height="360" font-family="Arial, sans-serif" font-size="13">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<rect width="560" height="360" fill="#fff"/>
+<text x="280" y="22" text-anchor="middle" font-size="15" font-weight="bold">Ensayos OCC y SCC: c&#225;lculo de X_S</text>
+<line x1="60" y1="300" x2="440" y2="300" stroke="#333"/><line x1="60" y1="300" x2="60" y2="40" stroke="#333"/>
+<text x="445" y="305">I_F</text><text x="64" y="50">E_A (OCC) , I_A (SCC)</text>
+<line x1="60" y1="300" x2="330" y2="40" stroke="#888" stroke-dasharray="6 4"/>
+<text x="300" y="36" fill="#666" font-size="12">l&#237;nea de entrehierro</text>
+<path d="M60,300 L130,232 C200,165 280,100 410,80" fill="none" stroke="#c62828" stroke-width="3"/>
+<text x="330" y="82" fill="#c62828" font-weight="bold">OCC (se satura)</text>
+<line x1="60" y1="300" x2="410" y2="95" stroke="#1565c0" stroke-width="3"/>
+<text x="330" y="132" fill="#1565c0" font-weight="bold">SCC (recta)</text>
+<line x1="248" y1="300" x2="248" y2="60" stroke="#555" stroke-dasharray="3 3"/>
+<text x="248" y="318" text-anchor="middle">I_F (misma corriente de campo)</text>
+<line x1="262" y1="300" x2="262" y2="138" stroke="#c62828" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="268" y="225" fill="#c62828">E_A</text>
+<line x1="234" y1="300" x2="234" y2="193" stroke="#1565c0" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="198" y="250" fill="#1565c0">I_sc</text>
+<rect x="320" y="190" width="215" height="92" rx="6" fill="#fffde7" stroke="#bbb"/>
+<text x="330" y="212" font-size="13">Z_S = E_A / I_sc</text>
+<text x="330" y="232" font-size="13">X_S = &#8730;(Z_S&#178; &#8722; R_A&#178;) &#8776; E_A / I_sc</text>
+<text x="330" y="252" font-size="12" fill="#555">Y: E_A = V_T,oc / &#8730;3</text>
+<text x="330" y="270" font-size="12" fill="#555">Exacto en la zona lineal (no saturada)</text>
+<text x="280" y="345" text-anchor="middle" font-size="12" fill="#555">Esquema cualitativo: las escalas de E_A e I_A son distintas</text>
+</svg>
