@@ -89,6 +89,44 @@ Ejemplo: **Yd7** = AT en estrella, BT en delta, `V_AT` adelanta 210° a `V_BT`.
 - En **Yd** se enumera el adelanto (AT adelanta a BT); en **Dy** se enumera el retraso.
 - Las permutaciones cíclicas de fases cambian el número en pasos de 4 (p. ej. Yd1 → Yd5 → Yd9).
 
+### 3.1 De dónde salen los grupos de conexión (Clase 10)
+
+> Esta subsección viene de la clase de designación normalizada; **no está en Chapman**.
+
+**Regla del reloj.** `V_AT` (fase–neutro) se dibuja en las **12**; los fasores giran en sentido antihorario y la **hora a la que apunta `V_BT`** da el desfase: cada hora = 30°. Ejemplo: en un **Yd1**, `V_BT` está en la 1.
+
+![Grupos de conexión posibles](img/grupos_conexion.svg)
+
+**Cómo se obtienen los números** (se parte de una conexión base y se cambian conexiones o polaridad):
+
+- **Permutación cíclica de fases:** conectar cada devanado de BT a otra fase (a→b→c) **suma 4 horas (120°)**.
+- **Inversión de polaridad** (invertir los terminales de cada devanado de BT, polaridad aditiva): suma **6 horas (180°)**.
+
+**Yy** — seis grupos distintos con la misma conexión física (devanado BT de la columna `a'` conectado a la barra indicada):
+
+| Polaridad | Barra de BT | `V_a''` respecto de `V_a'` | Designación |
+|---|---|---|---|
+| sustractiva | `a''` | en fase | **Yy0** |
+| sustractiva | `c''` | retrasa 120° | **Yy4** |
+| sustractiva | `b''` | retrasa 240° | **Yy8** |
+| aditiva | `a''` | retrasa 180° | **Yy6** |
+| aditiva | `c''` | retrasa 300° | **Yy10** |
+| aditiva | `b''` | retrasa 60° | **Yy2** |
+
+- Yy10 tiene polaridad inversa a Yy4, y Yy2 inversa a Yy8. Siempre resultan **números pares**.
+- **Dd:** igual que Yy. Dd0 con los terminales de BT invertidos (cada tensión de línea de BT cambia de signo) pasa a **Dd6**. Los que se fabrican usualmente: **Yy0, Yy6, Dd0, Dd6**.
+
+**Yd / Dy** — siempre **números impares** (desfase de 30° ± múltiplos de 120° o 180°):
+
+- Razonamiento del **Yd1**: en AT (estrella) la tensión de línea `V_a'b'` adelanta 30° a `V_a'`. En BT (delta) el devanado de la misma columna da directamente la tensión de línea `V_a''b''`, que queda **en fase con `V_a'`**. Como `V_a''` (fase–neutro equivalente) retrasa 30° a `V_a''b''`, resulta que `V_a''` retrasa 30° a `V_a'` ⇒ **Yd1**.
+- Polaridad inversa: **Yd7**. Permutaciones cíclicas: Yd1 → **Yd5** → **Yd9**; Yd7 → **Yd11** → **Yd3**.
+- En **Yd** se enumeran los ángulos en **adelanto**; en **Dy**, en **retraso**; los desfases posibles son los mismos.
+- Se fabrican: **IEC (americana)** Yd1 (preferente) y Yd7; **VDE (europea)** Yd5 (preferente) y Yd11; análogamente Dy1, Dy7 (IEC) y Dy5, Dy11 (VDE).
+
+**Desfases en cascada.** Si la energía pasa por varios transformadores en serie, **las horas se suman** (módulo 12). Esto sirve para comparar dos caminos de un sistema de potencia.
+
+**Ejemplo SEP (clase):** una central alimenta dos barras de 12 kV. Camino 1: dos transformadores Yd1 en cascada (1 + 1 = **2 horas**, −60°). Camino 2: Yd5, Yd6 e Yd1 (5 + 6 + 1 = 12 ≡ **0 horas**). Si se quieren unir ambas barras de 12 kV (continuidad de servicio ante fallas de línea), hay un desfase de 2 horas (−60°) y es necesario unirlas **a través de un transformador Dd2**.
+
 ### Conexión en paralelo de transformadores trifásicos
 
 Deben cumplirse las mismas condiciones que en monofásicos, más una:
@@ -98,7 +136,8 @@ Deben cumplirse las mismas condiciones que en monofásicos, más una:
 3. Impedancias en **por unidad sobre su propia base** similares.
 4. **Mismo desfase** (la diferencia de tensión en vacío entre los terminales secundarios que se unirán debe ser nula).
 
-*Regla del reloj:* un Dy1 puede ponerse en paralelo con un Yd9 reordenando fases (a''A con b''B, b''A con c''B, c''A con a''B). Para unir barras con desfase se puede usar un transformador intermedio (p. ej. un Dd2 para compensar −60°).
+
+*Regla del reloj en paralelo:* se pueden conectar dos transformadores si sus horas son de la **misma familia** (ambas pares o ambas impares) y, tras **reordenar fases** (cada permutación cíclica suma 4 horas), quedan en la **misma hora**. Ejemplo (Fig. 14 de la clase): un **Dy1** con un **Yd9**: con las primarias a`, b`, c` unidas, `V_a''` del A está en la 1 y el del B en la 9; permutando fases de B (9 + 4 = 13 ≡ 1) el desfase es nulo, y se unen **a''A con b''B, b''A con c''B y c''A con a''B**. Un Yy0 con un Yd1 **no** puede ir en paralelo (familias distintas: ninguna permutación o inversión lo corrige).
 
 ## 4. Sistema por unidad trifásico
 
@@ -424,7 +463,8 @@ Corrección por frecuencia: `X_RB(60 Hz) = 0,238 · 60/15 = 0,951 Ω`.
 
 1. ¿Por qué un transformador de distribución es Δ–Y y no Δ–Δ? ¿Y por qué se usa Y–Y en tensiones muy altas?
 2. Un transformador Yd7: ¿qué significan sus letras y su número? ¿Cuál es el desfase entre `V_AT` y `V_BT`?
-3. Dos transformadores: un Dy1 y un Yd9; ¿pueden conectarse en paralelo? ¿Qué condición adicional se debe verificar?
+3. Dos transformadores: un Dy1 y un Yd9; ¿pueden conectarse en paralelo? ¿Qué fases hay que unir? ¿Y un Yy0 con un Yd1?
+3b. ¿Qué grupos de conexión se obtienen del Yy0 con permutaciones cíclicas y con inversión de polaridad? Dos barras llegan por caminos Yd1+Yd1 y Yd5+Yd6+Yd1: ¿qué transformador las une?
 4. ¿Cuál es la velocidad síncrona de un motor de 6 polos a 50 Hz? ¿Y la frecuencia del rotor si gira a 960 r/min?
 5. Si el rotor de un motor de inducción alcanzara la velocidad síncrona, ¿qué ocurriría con el par y por qué?
 6. En una prueba de rotor bloqueado a 15 Hz se obtuvo `R_RB = 0,28 Ω` y `X_RB = 0,24 Ω`, y de la prueba de CC `R₁ = 0,12 Ω`. ¿Cuánto vale `X_RB` a 60 Hz? ¿Y `R'₂`?
@@ -438,4 +478,4 @@ Corrección por frecuencia: `X_RB(60 Hz) = 0,238 · 60/15 = 0,951 Ω`.
 
 - Chapman, S. *Máquinas Eléctricas*, 5ª ed. (español): Cap. 2 (2.6, 2.10) y Cap. 6 (6.1–6.5, 6.11).
 - Chapman, S. *Electric Machinery Fundamentals*, 4ª ed. (inglés): cap. *Transformers* y *Induction Motors*.
-- Clases 10 a 17: transformadores trifásicos, conexión, sistema por unidad, máquinas de inducción I–II, circuito equivalente, cálculo de parámetros, relación par–velocidad.
+- Clase 10 (designación normalizada y grupos de conexión; material propio del curso, no está en Chapman) y clases 10 a 17: transformadores trifásicos, conexión, sistema por unidad, máquinas de inducción I–II, circuito equivalente, cálculo de parámetros, relación par–velocidad.
