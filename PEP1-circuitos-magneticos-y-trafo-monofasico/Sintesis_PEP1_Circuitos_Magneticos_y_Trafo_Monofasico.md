@@ -110,15 +110,15 @@ g = μ₀·A_c·( N²/L  −  ℛ_c ) = μ₀·A_c·N²/L − l_c/μr
 
 ### 3.4 Ejemplo 1 — Flujo en un núcleo de dos secciones (clase 4 / Chapman)
 
-Núcleo de profundidad 10 cm; tres lados de sección 10×10 cm y un cuarto lado más angosto (15×10 cm en la región 2). Bobina de `N = 200` vueltas, `μr = 2500`, `i = 1 A`.
+Núcleo de profundidad 10 cm. Tres lados tienen 15 cm de ancho (región 2) y el cuarto lado es más delgado, de 10 cm (región 1). Bobina de `N = 200` vueltas, `μr = 2500`, `i = 1 A`.
 
-- Región 1: `l₁ = 0,45 m`, `A₁ = 0,01 m²`
+- Región 1 (lado delgado, 10×10 cm): `l₁ = 0,45 m`, `A₁ = 0,01 m²`
 
 ```
 ℛ₁ = l₁/(μr·μ₀·A₁) = 0,45 / (2500·4π·10⁻⁷·0,01) = 14 300 A·v/Wb
 ```
 
-- Región 2: `l₂ = 1,30 m`, `A₂ = 0,015 m²`
+- Región 2 (tres lados de 15×10 cm): `l₂ = 1,30 m`, `A₂ = 0,015 m²`
 
 ```
 ℛ₂ = 1,30 / (2500·4π·10⁻⁷·0,015) = 27 600 A·v/Wb

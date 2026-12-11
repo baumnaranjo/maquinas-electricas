@@ -32,7 +32,7 @@
 </g>
 <circle cx="50" cy="410" r="28" fill="#fff" stroke="#1565c0" stroke-width="2"/><text x="50" y="415" text-anchor="middle" fill="#1565c0">V&#8321;</text>
 <text x="20" y="300" font-weight="bold">b) Circuito aproximado (rama de excitaci&#243;n en la entrada)</text>
-<text x="110" y="452" text-anchor="middle">r_p</text><text x="196" y="400">jX_m</text>
+<text x="140" y="452" text-anchor="middle">r_p</text><text x="196" y="400">jX_m</text>
 <text x="325" y="322" text-anchor="middle">R_eq</text><text x="465" y="322" text-anchor="middle">jX_eq</text>
 <text x="675" y="425" fill="#1565c0">Z_c&#8242;</text>
 <text x="400" y="515" text-anchor="middle" font-size="13" fill="#555">R_eq = r&#8321;+r&#8322;&#8242;,  X_eq = x&#8321;+x&#8322;&#8242;  (con r&#8322;&#8242; = a&#178;r&#8322;, x&#8322;&#8242; = a&#178;x&#8322;)   |   P_Fe = V&#8321;&#178;/r_p   |   P_Cu = R_eq&#183;I&#178;</text>
