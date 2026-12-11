@@ -160,12 +160,12 @@ $$
 
 $$
 \begin{aligned}
-& \text{Reg } = (V_{\mathrm{fase1}} - V'_{\mathrm{fase2}}) / V'_{\mathrm{fase2}} \times 100 \% \\
+& \text{Reg } = (V_{\mathrm{fase1}} - V_{\mathrm{fase2}}') / V_{\mathrm{fase2}}' \times 100 \% \\
 & V_{\mathrm{fase1}} = a\cdot V_{\mathrm{fase2}} + R_{\mathrm{eq}}\cdot I_{\mathrm{fase}} + j X_{\mathrm{eq}}\cdot I_{\mathrm{fase}}
 \end{aligned}
 $$
 
-donde $V'_{\mathrm{fase2}}$ es el voltaje de fase del secundario referido al primario. Con $Z_{\mathrm{pu}}$ y carga nominal: $V_{1,\mathrm{pu}} = 1 + Z_{\mathrm{pu}} \cdot I_{\mathrm{pu}}$, con $I_{\mathrm{pu}} = 1\angle -\theta$.
+donde $V_{\mathrm{fase2}}'$ es el voltaje de fase del secundario referido al primario. Con $Z_{\mathrm{pu}}$ y carga nominal: $V_{1,\mathrm{pu}} = 1 + Z_{\mathrm{pu}} \cdot I_{\mathrm{pu}}$, con $I_{\mathrm{pu}} = 1\angle -\theta$.
 
 ## 5. Receta para problemas de transformadores trifásicos
 
@@ -233,7 +233,7 @@ El estator es el «primario» y el rotor el «secundario» (como en el transform
 
 $$
 \begin{aligned}
-& R'_{2} = a_{\mathrm{ef}}^{2}\cdot R_{2}\quad X'_{2} = a_{\mathrm{ef}}^{2}\cdot X_{2}
+& R_{2}' = a_{\mathrm{ef}}^{2}\cdot R_{2}\quad X_{2}' = a_{\mathrm{ef}}^{2}\cdot X_{2}
 \end{aligned}
 $$
 
@@ -241,9 +241,9 @@ $$
 
 - $R_{1}$: pérdidas en el cobre del estator. $X_{1}$: flujo de dispersión del estator.
 - Rama paralela: $R_{c}$ (= $r_{p}$, pérdidas en el núcleo) y $X_{m}$ (magnetización).
-- Rotor: $j X'_{2}$ y $R'_{2}/s$. Toda la dependencia de la velocidad se concentra en la resistencia **variable** $R'_{2}/s = R'_{2} + R'_{2}(1-s)/s$.
-- $R'_{2}$: pérdidas del cobre del rotor. $R'_{2}(1-s)/s$: **carga mecánica** equivalente (potencia convertida).
-- En la práctica no se pueden medir $a_{\mathrm{ef}}$, $R_{2}$, $X_{2}$, pero sí $R'_{2}$ y $X'_{2}$ mediante pruebas.
+- Rotor: $j X_{2}'$ y $R_{2}'/s$. Toda la dependencia de la velocidad se concentra en la resistencia **variable** $R_{2}'/s = R_{2}' + R_{2}'(1-s)/s$.
+- $R_{2}'$: pérdidas del cobre del rotor. $R_{2}'(1-s)/s$: **carga mecánica** equivalente (potencia convertida).
+- En la práctica no se pueden medir $a_{\mathrm{ef}}$, $R_{2}$, $X_{2}$, pero sí $R_{2}'$ y $X_{2}'$ mediante pruebas.
 
 ## 10. Potencia, pérdidas, par y eficiencia
 
@@ -254,9 +254,9 @@ $$
 & P_{\mathrm{ent}}\quad = \sqrt{3}\cdot V_{L}\cdot I_{L}\cdot \cos \theta  = 3\cdot V_{\varphi }\cdot I_{1}\cdot \cos \theta \\
 & P_{\mathrm{PCE}}\quad = 3\cdot I_{1}^{2}\cdot R_{1}\quad (\text{cobre del estator}) \\
 & P_{\text{núcleo}}= 3\cdot V_{1}^{2}/r_{p} \approx 3\cdot E_{1}^{2}/R_{c}\quad (\text{pérdidas en el núcleo}) \\
-& P_{\mathrm{EH}}\quad = P_{\mathrm{ent}} - P_{\mathrm{PCE}} - P_{\text{núcleo}} = 3\cdot I_{2}^{\prime 2}\cdot R'_{2}/s\quad (\text{potencia en el entrehierro}) \\
-& P_{\mathrm{PCR}}\quad = 3\cdot I_{2}^{\prime 2}\cdot R'_{2} = s\cdot P_{\mathrm{EH}}\quad (\text{cobre del rotor}) \\
-& P_{\mathrm{conv}} = P_{\mathrm{EH}} - P_{\mathrm{PCR}} = (1-s)\cdot P_{\mathrm{EH}} = 3\cdot I_{2}^{\prime 2}\cdot R'_{2}(1-s)/s \\
+& P_{\mathrm{EH}}\quad = P_{\mathrm{ent}} - P_{\mathrm{PCE}} - P_{\text{núcleo}} = 3\cdot I_{2}^{\prime 2}\cdot R_{2}'/s\quad (\text{potencia en el entrehierro}) \\
+& P_{\mathrm{PCR}}\quad = 3\cdot I_{2}^{\prime 2}\cdot R_{2}' = s\cdot P_{\mathrm{EH}}\quad (\text{cobre del rotor}) \\
+& P_{\mathrm{conv}} = P_{\mathrm{EH}} - P_{\mathrm{PCR}} = (1-s)\cdot P_{\mathrm{EH}} = 3\cdot I_{2}^{\prime 2}\cdot R_{2}'(1-s)/s \\
 & P_{\mathrm{sal}}\quad = P_{\mathrm{conv}} - P_{\mathrm{FyR}} - P_{\mathrm{misc}}\quad (\text{potencia en el eje}) \\
 & \tau _{\mathrm{ind}}\quad = P_{\mathrm{conv}}/\omega _{m} = P_{\mathrm{EH}}/\omega _{s}\quad (\omega _{s}\text{ es constante}:\text{ el par se calcula con la potencia del entrehierro}) \\
 & \tau _{\mathrm{carga}} = P_{\mathrm{sal}}/\omega _{m} \\
@@ -265,8 +265,8 @@ $$
 $$
 
 - Con $s$ pequeño, casi toda la potencia del entrehierro pasa al eje; las pérdidas del rotor son $s\cdot P_{\mathrm{EH}}$.
-- $I'_{2}$ se obtiene del circuito equivalente. Ante un problema con deslizamiento dado:
-  1. Calcular $Z_{\mathrm{rotor}} = R'_{2}/s + j X'_{2}$.
+- $I_{2}'$ se obtiene del circuito equivalente. Ante un problema con deslizamiento dado:
+  1. Calcular $Z_{\mathrm{rotor}} = R_{2}'/s + j X_{2}'$.
   2. Combinar con la rama paralela ($R_{c} \parallel j X_{m}$) y sumar $R_{1} + j X_{1}$.
   3. $I_{1} = V_{\varphi } / Z_{\mathrm{total}}$; el factor de potencia es $\cos (\arg  Z_{\mathrm{total}})$ (en atraso).
 - Si el estator está en Y: $V_{\varphi } = V_{\mathrm{LL}}/\sqrt{3}$ e $I_{1} = I_{L}$. Si está en Δ: $V_{\varphi } = V_{\mathrm{LL}}$ e $I_{1} = I_{L}/\sqrt{3}$.
@@ -288,7 +288,7 @@ $$
 
 ### 11.2 Prueba en vacío (rama paralela $R_{c}$, $X_{m}$)
 
-- Sin carga mecánica, con **tensión y frecuencia nominales**; $s \approx 0$, por lo que $R'_{2}(1-s)/s$ es enorme y casi toda la corriente $I_{0}$ circula por la rama paralela.
+- Sin carga mecánica, con **tensión y frecuencia nominales**; $s \approx 0$, por lo que $R_{2}'(1-s)/s$ es enorme y casi toda la corriente $I_{0}$ circula por la rama paralela.
 - Se mide $V_{1}$ (de fase), $I_{0}$ y $P_{0}$ (**por fase**; si el dato es trifásico, dividir por 3):
 
 $$
@@ -308,10 +308,10 @@ $$
 
 $$
 \begin{aligned}
-& R_{\mathrm{RB}} = P_{\mathrm{cc}} / I_{1}^{2}\quad (= R_{1} + R'_{2}) \\
+& R_{\mathrm{RB}} = P_{\mathrm{cc}} / I_{1}^{2}\quad (= R_{1} + R_{2}') \\
 & Z_{\mathrm{RB}} = V_{\varphi } / I_{1} \\
-& X_{\mathrm{RB},\mathrm{prueba}} = \sqrt{Z_{\mathrm{RB}}^{2} - R_{\mathrm{RB}}^{2}}\quad (= X_{1} + X'_{2} \text{a la frecuencia de la prueba}) \\
-& R'_{2} = R_{\mathrm{RB}} - R_{1}
+& X_{\mathrm{RB},\mathrm{prueba}} = \sqrt{Z_{\mathrm{RB}}^{2} - R_{\mathrm{RB}}^{2}}\quad (= X_{1} + X_{2}' \text{a la frecuencia de la prueba}) \\
+& R_{2}' = R_{\mathrm{RB}} - R_{1}
 \end{aligned}
 $$
 
@@ -323,15 +323,15 @@ $$
 \end{aligned}
 $$
 
-- **Reparto de la reactancia.** No hay forma directa de separar $X_{1}$ y $X'_{2}$; en la práctica se usa la regla:
+- **Reparto de la reactancia.** No hay forma directa de separar $X_{1}$ y $X_{2}'$; en la práctica se usa la regla:
 
-| Diseño del rotor | $X_{1}$ | $X'_{2}$ |
+| Diseño del rotor | $X_{1}$ | $X_{2}'$ |
 |---|---|---|
 | Rotor devanado, clases A y D | 0,5 $X_{\mathrm{RB}}$ | 0,5 $X_{\mathrm{RB}}$ |
 | Clase B | 0,4 $X_{\mathrm{RB}}$ | 0,6 $X_{\mathrm{RB}}$ |
 | Clase C | 0,3 $X_{\mathrm{RB}}$ | 0,7 $X_{\mathrm{RB}}$ |
 
-(Si el enunciado no indica nada, use 0,5/0,5; en las ecuaciones del par solo importa la suma $X_{1} + X'_{2}$.)
+(Si el enunciado no indica nada, use 0,5/0,5; en las ecuaciones del par solo importa la suma $X_{1} + X_{2}'$.)
 
 ## 12. Relación par–velocidad
 
@@ -339,8 +339,8 @@ $$
 
 $$
 \begin{aligned}
-& \tau _{\mathrm{ind}} = 3\cdot I_{2}^{\prime 2}\cdot (R'_{2}/s) / \omega _{s} \\
-& I'_{2} = V_{\varphi } / [ (R_{1} + R'_{2}/s) + j(X_{1} + X'_{2}) ]\quad (\text{rama paralela despreciada})
+& \tau _{\mathrm{ind}} = 3\cdot I_{2}^{\prime 2}\cdot (R_{2}'/s) / \omega _{s} \\
+& I_{2}' = V_{\varphi } / [ (R_{1} + R_{2}'/s) + j(X_{1} + X_{2}') ]\quad (\text{rama paralela despreciada})
 \end{aligned}
 $$
 
@@ -348,11 +348,11 @@ $$
 
 $$
 \begin{aligned}
-& Z_{p}\quad = R_{c} \parallel j X_{m}\quad Z_{r} = R'_{2}/s + j X'_{2} \\
+& Z_{p}\quad = R_{c} \parallel j X_{m}\quad Z_{r} = R_{2}'/s + j X_{2}' \\
 & Z_{\mathrm{eq}}\quad = (R_{1} + j X_{1}) + ( Z_{p} \parallel Z_{r} ) \\
 & I_{1}\quad = V_{\varphi } / Z_{\mathrm{eq}} \\
-& I'_{2}\quad = I_{1} \cdot Z_{p} / ( Z_{p} + Z_{r} )\quad (\text{divisor de corriente}) \\
-& \tau _{\mathrm{ind}}\quad = 3 \cdot I_{2}^{\prime 2} \cdot (R'_{2}/s) / \omega _{s}
+& I_{2}'\quad = I_{1} \cdot Z_{p} / ( Z_{p} + Z_{r} )\quad (\text{divisor de corriente}) \\
+& \tau _{\mathrm{ind}}\quad = 3 \cdot I_{2}^{\prime 2} \cdot (R_{2}'/s) / \omega _{s}
 \end{aligned}
 $$
 
@@ -362,18 +362,18 @@ $$
 \begin{aligned}
 & V_{\mathrm{TH}} = V_{\varphi } \cdot X_{m} / \sqrt{ R_{1}^{2} + (X_{1} + X_{m})^{2} } \\
 & Z_{\mathrm{TH}} = R_{\mathrm{TH}} + j X_{\mathrm{TH}} \approx j X_{m}\cdot (R_{1} + j X_{1}) / ( R_{1} + j(X_{1} + X_{m}) ) \\
-& \tau _{\mathrm{ind}}(s) = 3\cdot V_{\mathrm{TH}}^{2}\cdot (R'_{2}/s) / ( \omega _{s} \cdot [ (R_{\mathrm{TH}} + R'_{2}/s)^{2} + (X_{\mathrm{TH}} + X'_{2})^{2} ] ) \\
-& s_{\text{máx}} = R'_{2} / \sqrt{ R_{\mathrm{TH}}^{2} + (X_{\mathrm{TH}} + X'_{2})^{2} } \\
-& \tau _{\text{máx}} = 3\cdot V_{\mathrm{TH}}^{2} / ( 2\cdot \omega _{s} \cdot [ R_{\mathrm{TH}} + \sqrt{ R_{\mathrm{TH}}^{2} + (X_{\mathrm{TH}} + X'_{2})^{2} } ] )
+& \tau _{\mathrm{ind}}(s) = 3\cdot V_{\mathrm{TH}}^{2}\cdot (R_{2}'/s) / ( \omega _{s} \cdot [ (R_{\mathrm{TH}} + R_{2}'/s)^{2} + (X_{\mathrm{TH}} + X_{2}')^{2} ] ) \\
+& s_{\text{máx}} = R_{2}' / \sqrt{ R_{\mathrm{TH}}^{2} + (X_{\mathrm{TH}} + X_{2}')^{2} } \\
+& \tau _{\text{máx}} = 3\cdot V_{\mathrm{TH}}^{2} / ( 2\cdot \omega _{s} \cdot [ R_{\mathrm{TH}} + \sqrt{ R_{\mathrm{TH}}^{2} + (X_{\mathrm{TH}} + X_{2}')^{2} } ] )
 \end{aligned}
 $$
 
-- $\tau _{\text{máx}}$ **no depende** de $R'_{2}$; $s_{\text{máx}}$ es proporcional a $R'_{2}$ (aumentar $R'_{2}$ desplaza el par máximo hacia velocidades más bajas).
+- $\tau _{\text{máx}}$ **no depende** de $R_{2}'$; $s_{\text{máx}}$ es proporcional a $R_{2}'$ (aumentar $R_{2}'$ desplaza el par máximo hacia velocidades más bajas).
 - **Par de partida** ($s = 1$), con la rama paralela despreciada:
 
 $$
 \begin{aligned}
-& \tau _{\mathrm{partida}} = 3\cdot V_{\varphi }^{2}\cdot R'_{2} / ( \omega _{s}\cdot [ (R_{1} + R'_{2})^{2} + (X_{1} + X'_{2})^{2} ] )
+& \tau _{\mathrm{partida}} = 3\cdot V_{\varphi }^{2}\cdot R_{2}' / ( \omega _{s}\cdot [ (R_{1} + R_{2}')^{2} + (X_{1} + X_{2}')^{2} ] )
 \end{aligned}
 $$
 
@@ -394,7 +394,7 @@ $$
 ### 12.3 Propiedades a recordar
 
 - A velocidad síncrona el par inducido es **cero**.
-- Entre vacío y plena carga la curva es casi una recta, porque $R'_{2}/s \gg X'_{2}$: la corriente y el par crecen proporcionalmente a $s$.
+- Entre vacío y plena carga la curva es casi una recta, porque $R_{2}'/s \gg X_{2}'$: la corriente y el par crecen proporcionalmente a $s$.
 - Para un $s$ dado, el par es proporcional a **$V^{2}$** (base del control de velocidad por tensión).
 - El par de partida es ligeramente superior al par a plena carga.
 
@@ -452,7 +452,7 @@ $r_{p} = 265{,}6^{2}/367 = 192 \Omega$, $x_{m} = 265{,}6^{2}/3700 = 19{,}1 \Omeg
 **2. Rama serie** (por fase: $V_{\varphi } = 38/\sqrt{3} = 21{,}94\,\mathrm{V}$, $P/3 = 1000\,\mathrm{W}$):
 $R_{\mathrm{RB}} = 1000/60^{2} = 0{,}278 \Omega$; $Z_{\mathrm{RB}} = 21{,}94/60 = 0{,}366 \Omega$; $X_{\mathrm{RB}}(15\text{ Hz}) = \sqrt{0{,}366^{2} - 0{,}278^{2}} = 0{,}238 \Omega$.
 Corrección por frecuencia: $X_{\mathrm{RB}}(60\text{ Hz}) = 0{,}238 \cdot 60/15 = 0{,}951 \Omega$.
-$R'_{2} = 0{,}278 - 0{,}12 = 0{,}158 \Omega$; $X_{1} = X'_{2} = 0{,}951/2 = 0{,}476 \Omega$ (regla 0,5/0,5).
+$R_{2}' = 0{,}278 - 0{,}12 = 0{,}158 \Omega$; $X_{1} = X_{2}' = 0{,}951/2 = 0{,}476 \Omega$ (regla 0,5/0,5).
 
 **3. Punto de operación con $s = 3 \%$** (circuito en T: $R_{1} + j X_{1}$ en serie; $R_{c} \parallel j X_{m}$ ∥ rotor):
 - $Z_{\mathrm{rotor}} = 0{,}158/0{,}03 + j 0{,}476 = 5{,}26 + j 0{,}476 \Omega$.
@@ -460,7 +460,7 @@ $R'_{2} = 0{,}278 - 0{,}12 = 0{,}158 \Omega$; $X_{1} = X'_{2} = 0{,}951/2 = 0{,}
 - $I_{1} = 265{,}6/5{,}15 \approx 51{,}6\,\mathrm{A}$, $\mathrm{FP} = \cos  24{,}3^{\circ} \approx 0{,}912$ (en atraso).
 - $P_{\mathrm{ent}} = 3\cdot 265{,}6\cdot 51{,}6\cdot 0{,}912 \approx 37{,}5\,\mathrm{kW}$.
 - $P_{\mathrm{PCE}} = 3\cdot 51{,}6^{2}\cdot 0{,}12 \approx 0{,}96\,\mathrm{kW}$; $E_{1} \approx 250{,}6\,\mathrm{V}$ ⇒ $P_{\text{núcleo}} = 3\cdot 250{,}6^{2}/192 \approx 0{,}98\,\mathrm{kW}$.
-- $P_{\mathrm{EH}} = 37{,}5 - 0{,}96 - 0{,}98 \approx 35{,}5\,\mathrm{kW}$ (verificación: $3\cdot I_{2}^{\prime 2}\cdot R'_{2}/s$ con $I'_{2} = 47{,}4\,\mathrm{A}$ ⇒ 35,5 kW).
+- $P_{\mathrm{EH}} = 37{,}5 - 0{,}96 - 0{,}98 \approx 35{,}5\,\mathrm{kW}$ (verificación: $3\cdot I_{2}^{\prime 2}\cdot R_{2}'/s$ con $I_{2}' = 47{,}4\,\mathrm{A}$ ⇒ 35,5 kW).
 - $P_{\mathrm{PCR}} = 0{,}03\cdot 35{,}5 \approx 1{,}07\,\mathrm{kW}$; $P_{\mathrm{conv}} = 34{,}5\,\mathrm{kW}$.
 - Con la aproximación del curso, $r_{p}$ ya incluye **todas** las pérdidas medidas en vacío (núcleo + fricción y ventilación); no se descuenta otra pérdida mecánica, de modo que $P_{\mathrm{sal}} \approx P_{\mathrm{conv}} \approx 34{,}5\,\mathrm{kW}$ (≈ 46 hp).
 - $\omega _{s} = 188{,}5 \mathrm{rad/s}$, $n_{m} = 1746 \mathrm{r/min}$ ($\omega _{m} = 182{,}8 \mathrm{rad/s}$):
@@ -469,7 +469,7 @@ $R'_{2} = 0{,}278 - 0{,}12 = 0{,}158 \Omega$; $X_{1} = X'_{2} = 0{,}951/2 = 0{,}
 
 **4. Par de partida y par máximo:**
 - Aproximación despreciando $X_{m}$: $\tau _{\mathrm{partida}} = 3\cdot 265{,}6^{2}\cdot 0{,}158 / (188{,}5\cdot [(0{,}278)^{2} + (0{,}951)^{2}]) \approx 181 \mathrm{N·m}$.
-- Con el método del curso (circuito completo en $s = 1$): $Z_{p} = r_{p} \parallel j x_{m} = 1{,}87 + j 18{,}9 \Omega$, $Z_{\mathrm{eq}} = 0{,}271 + j 0{,}939 \Omega$, $I_{1} = 265{,}6/0{,}978 \approx 272\,\mathrm{A}$, $I'_{2} = I_{1}\cdot Z_{p}/(Z_{p} + Z_{r}) \approx 265\,\mathrm{A}$ y $\tau _{\mathrm{partida}} = 3\cdot I_{2}^{\prime 2}\cdot R'_{2}/\omega _{s} \approx 176 \mathrm{N·m}$.
+- Con el método del curso (circuito completo en $s = 1$): $Z_{p} = r_{p} \parallel j x_{m} = 1{,}87 + j 18{,}9 \Omega$, $Z_{\mathrm{eq}} = 0{,}271 + j 0{,}939 \Omega$, $I_{1} = 265{,}6/0{,}978 \approx 272\,\mathrm{A}$, $I_{2}' = I_{1}\cdot Z_{p}/(Z_{p} + Z_{r}) \approx 265\,\mathrm{A}$ y $\tau _{\mathrm{partida}} = 3\cdot I_{2}^{\prime 2}\cdot R_{2}'/\omega _{s} \approx 176 \mathrm{N·m}$.
 - Con Thévenin ($V_{\mathrm{TH}} \approx 259\,\mathrm{V}$, $Z_{\mathrm{TH}} \approx 0{,}114 + j 0{,}464 \Omega$): $\tau _{\mathrm{partida}} \approx 176 \mathrm{N·m}$, $s_{\text{máx}} \approx 0{,}17$, $\tau _{\text{máx}} \approx 504 \mathrm{N·m}$ (≈ 2,7 veces el par nominal), valores que se usan en la figura de la curva par–velocidad.
 
 ---
@@ -479,7 +479,7 @@ $R'_{2} = 0{,}278 - 0{,}12 = 0{,}158 \Omega$; $X_{1} = X'_{2} = 0{,}951/2 = 0{,}
 - Confundir $s = 1$ (rotor detenido o bloqueado) con $s = 0$ (velocidad síncrona).
 - Usar el valor **trifásico** de $P$ en las fórmulas por fase (hay que dividir por 3), o la tensión de línea en lugar de la de fase.
 - Olvidar la **corrección por frecuencia** de las reactancias en la prueba de rotor bloqueado ($X \propto f$, $R$ no cambia).
-- Usar $R_{2}$ sin restar $R_{1}$: $R'_{2} = R_{\mathrm{RB}} - R_{1}$.
+- Usar $R_{2}$ sin restar $R_{1}$: $R_{2}' = R_{\mathrm{RB}} - R_{1}$.
 - Confundir potencia convertida con potencia en el eje (restar $P_{\mathrm{FyR}}$ y $P_{\mathrm{misc}}$) y $\tau _{\mathrm{ind}}$ con $\tau _{\mathrm{carga}}$.
 - En trafos: confundir la razón de enrollados $a$ con la razón de tensiones de línea (difieren en $\sqrt{3}$ en Y–Δ y Δ–Y).
 - Olvidar que la corriente de enrollado en Δ es $I_{L}/\sqrt{3}$.
@@ -493,9 +493,9 @@ $R'_{2} = 0{,}278 - 0{,}12 = 0{,}158 \Omega$; $X_{1} = X'_{2} = 0{,}951/2 = 0{,}
 3b. ¿Qué grupos de conexión se obtienen del Yy0 con permutaciones cíclicas y con inversión de polaridad? Dos barras llegan por caminos Yd1+Yd1 y Yd5+Yd6+Yd1: ¿qué transformador las une?
 4. ¿Cuál es la velocidad síncrona de un motor de 6 polos a 50 Hz? ¿Y la frecuencia del rotor si gira a 960 r/min?
 5. Si el rotor de un motor de inducción alcanzara la velocidad síncrona, ¿qué ocurriría con el par y por qué?
-6. En una prueba de rotor bloqueado a 15 Hz se obtuvo $R_{\mathrm{RB}} = 0{,}28 \Omega$ y $X_{\mathrm{RB}} = 0{,}24 \Omega$, y de la prueba de CC $R_{1} = 0{,}12 \Omega$. ¿Cuánto vale $X_{\mathrm{RB}}$ a 60 Hz? ¿Y $R'_{2}$?
+6. En una prueba de rotor bloqueado a 15 Hz se obtuvo $R_{\mathrm{RB}} = 0{,}28 \Omega$ y $X_{\mathrm{RB}} = 0{,}24 \Omega$, y de la prueba de CC $R_{1} = 0{,}12 \Omega$. ¿Cuánto vale $X_{\mathrm{RB}}$ a 60 Hz? ¿Y $R_{2}'$?
 7. ¿Qué parámetros del circuito equivalente se obtienen de la prueba en vacío y cuáles de la de rotor bloqueado?
-8. ¿Cómo cambia la curva par–velocidad al duplicar $R'_{2}$? ¿Y al reducir la tensión al 80 %?
+8. ¿Cómo cambia la curva par–velocidad al duplicar $R_{2}'$? ¿Y al reducir la tensión al 80 %?
 9. ¿Por qué $P_{\mathrm{PCR}} = s\cdot P_{\mathrm{EH}}$? ¿Qué le pasa a la eficiencia del motor cuando $s$ aumenta?
 
 ---
