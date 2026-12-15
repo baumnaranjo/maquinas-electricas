@@ -45,24 +45,24 @@ La frecuencia varía $${fmt((k - 1) * 100, 0)}\,\%$ igual que la velocidad.` };
   P.push(S("c19-1", 19, "Voltaje interno generado", "¿De qué depende el voltaje interno generado $E_A$? ¿Y de qué depende el flujo?", T`$E_A$ es proporcional al flujo $\phi$ y a la velocidad de rotación (frecuencia):
 $$ E_A = K\,\phi\,\omega $$
 El flujo depende de la corriente de campo $I_F$ del rotor.`));
-  P.push(S("c19-2", 19, "V_φ ≠ E_A", "¿Por qué el voltaje en terminales $V_\\phi$ no es igual al voltaje interno $E_A$? ¿Cuándo serían iguales?", "Cuando circula corriente por el inducido aparecen la reacción del inducido, la reactancia de autoinductancia y la resistencia del estator, que restan al voltaje interno. Solo coinciden si no circula corriente de armadura (en vacío)."));
+  P.push(S("c19-2", 19, "Terminales vs. interno", "¿Por qué el voltaje en terminales $V_\\phi$ no es igual al voltaje interno $E_A$? ¿Cuándo serían iguales?", "Cuando circula corriente por el inducido aparecen la reacción del inducido, la reactancia de autoinductancia y la resistencia del estator, que restan al voltaje interno. Solo coinciden si no circula corriente de armadura (en vacío)."));
   P.push(S("c19-3", 19, "Reacción del inducido", "Define reacción del inducido. ¿Quién la produce y qué efecto tiene sobre el campo del rotor?", T`La corriente trifásica del estator produce su propio campo magnético giratorio, que altera (distorsiona) el campo original del rotor. Ese campo induce un voltaje propio en el estator:
 $$ E_{est} = -jX\,I_A $$`));
   P.push(S("c19-4", 19, "Ángulo de par", "¿Qué es el ángulo de par $\\delta$? ¿Entre qué dos fasores se mide?", "Es el ángulo entre el voltaje interno $E_A$ y el voltaje en terminales $V_\\phi$."));
   P.push(S("c19-5", 19, "Circuito equivalente por fase", "Describe el circuito equivalente por fase de un generador síncrono y nombra cada elemento.", T`Fuente $E_A$ (voltaje interno), en serie con la reactancia síncrona $jX_S$ (suma de la reactancia de reacción del inducido y la de autoinductancia del estator) y la resistencia del estator $R_A$, hasta el voltaje en terminales $V_\phi$:
 $$ E_A = V_\phi + R_A\,I_A + jX_S\,I_A $$`));
-  P.push(S("c19-6", 19, "Factor de potencia y E_A", "Con la misma $V_\\phi$ y la misma $I_A$, ¿para qué carga se necesita mayor $E_A$: factor de potencia en atraso o en adelanto? ¿Qué implica para la corriente de campo?", "Con carga en atraso (inductiva) se necesita un $E_A$ mayor que con carga en adelanto (capacitiva). Por tanto, para mantener el mismo voltaje en terminales, las cargas en atraso requieren mayor corriente de campo."));
-  P.push(S("c19-7", 19, "Despreciar R_A", "¿Por qué en muchos problemas se desprecia $R_A$ del generador síncrono?", "Porque la reactancia síncrona $X_S$ suele ser mucho mayor que la resistencia del devanado, de modo que $R_A$ influye muy poco en el resultado."));
+  P.push(S("c19-6", 19, "F.p. y voltaje interno", "Con la misma $V_\\phi$ y la misma $I_A$, ¿para qué carga se necesita mayor $E_A$: factor de potencia en atraso o en adelanto? ¿Qué implica para la corriente de campo?", "Con carga en atraso (inductiva) se necesita un $E_A$ mayor que con carga en adelanto (capacitiva). Por tanto, para mantener el mismo voltaje en terminales, las cargas en atraso requieren mayor corriente de campo."));
+  P.push(S("c19-7", 19, "Despreciar la resistencia", "¿Por qué en muchos problemas se desprecia $R_A$ del generador síncrono?", "Porque la reactancia síncrona $X_S$ suele ser mucho mayor que la resistencia del devanado, de modo que $R_A$ influye muy poco en el resultado."));
   P.push(S("c19-8", 19, "Diagrama fasorial", "Describe cómo cambia la posición de $I_A$ respecto de $V_\\phi$ en los tres casos: f.p. unitario, en atraso y en adelanto.", "Unitario: $I_A$ en fase con $V_\\phi$ (carga resistiva). En atraso: $I_A$ queda detrás de $V_\\phi$ (carga inductiva). En adelanto: $I_A$ queda delante de $V_\\phi$ (carga capacitiva)."));
   P.push(S("c19-9", 19, "Frecuencia constante", "Para que la red mantenga $50$ o $60\\ \\text{Hz}$ constantes, ¿qué debe mantenerse constante en el generador?", T`La velocidad del rotor (y por tanto la velocidad mecánica de la máquina motriz), ya que $f = P\,n/120$.`));
 
-  P.push({ id: "k19-1", clase: 19, tipo: "calculo", titulo: "E_A por proporcionalidad", gen: () => {
+  P.push({ id: "k19-1", clase: 19, tipo: "calculo", titulo: "Voltaje interno y flujo", gen: () => {
     const ea = pick([220, 240, 254, 266, 277]), k = pick([0.8, 0.9, 1.1, 1.2, 1.25]), ea2 = ea * k;
     return { enunciado: T`Un generador síncrono produce $E_A = ${ea}\ \text{V}$ por fase a velocidad nominal. Con la misma velocidad se cambia la corriente de campo y el flujo pasa a $${fmt(k * 100, 0)}\,\%$ del valor inicial (zona lineal). ¿Cuánto vale $E_A$?`,
       solucion: T`$E_A = K\,\phi\,\omega$ y $\omega$ no cambia, así que $E_A \propto \phi$:
 $$ E_A = ${ea}\cdot ${fmt(k, 2)} = ${fmt(ea2, 1)}\ \text{V por fase} $$` };
   } });
-  P.push({ id: "k19-2", clase: 19, tipo: "calculo", titulo: "E_A con distinta velocidad", gen: () => {
+  P.push({ id: "k19-2", clase: 19, tipo: "calculo", titulo: "Voltaje interno y velocidad", gen: () => {
     const p = 4, f = pick([50, 60]), n = 120 * f / p, k = pick([0.8, 0.9, 1.1]), n2 = n * k, ea = pick([240, 250, 260]), ea2 = ea * k;
     return { enunciado: T`Un generador de $4$ polos gira a $${fmt(n, 0)}\ \text{r/min}$ con $E_A = ${ea}\ \text{V}$ (por fase). Con la misma corriente de campo gira ahora a $${fmt(n2, 0)}\ \text{r/min}$. ¿Cuánto vale $E_A$ y cuál es la nueva frecuencia?`,
       solucion: T`Con el mismo flujo, $E_A$ es proporcional a la velocidad:

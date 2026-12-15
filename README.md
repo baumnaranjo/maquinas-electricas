@@ -9,3 +9,7 @@ Material de apoyo del curso *Máquinas Eléctricas – Conversión de Energía E
 | **PEP3** | Generador síncrono | [Abrir](PEP3-generador-sincrono/Sintesis_PEP3_Generador_Sincrono.md) |
 
 Las figuras (algunas animadas) están en la carpeta `img/` de cada síntesis.
+
+## Ruleta de ejercicios
+
+🎡 [Abrir la ruleta](https://baumnaranjo.github.io/maquinas-electricas/tombola/) — preguntas de concepto y de cálculo (con datos que cambian en cada giro) del generador síncrono, Clases 18 y 19. Funciona en el navegador, con soluciones en LaTeX.
