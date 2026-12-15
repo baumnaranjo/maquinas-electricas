@@ -22,7 +22,7 @@
   button:disabled{opacity:.5;cursor:default}
   #card{min-height:300px}
   .tag{display:inline-block;font-size:.78rem;border-radius:999px;padding:2px 10px;color:#fff;margin-right:6px}
-  .t18{background:var(--c)} .t19{background:var(--t)} .tk{background:var(--o)}
+  .t18{background:var(--c)} .t19{background:var(--t)} .t20{background:#7c3aed} .tk{background:var(--o)}
   #q{font-size:1.18rem;line-height:1.5;margin:12px 0;white-space:pre-wrap}
   #sol .katex-display{margin:.7em 0}
   #sol{display:none;white-space:pre-line;font-size:1.05rem;background:#f1f0ea;border-left:4px solid var(--t);padding:10px 14px;border-radius:6px;line-height:1.55}
@@ -34,7 +34,7 @@
 <body>
 <header>
   <h1>🎡 Ruleta de ejercicios</h1>
-  <p>Máquinas Eléctricas · Generador síncrono (Clases 18 y 19). Gira la ruleta, responde y revisa la solución.</p>
+  <p>Máquinas Eléctricas · Generador síncrono (Clases 18, 19 y 20). Gira la ruleta, responde y revisa la solución.</p>
 </header>
 <main>
   <section class="panel">
@@ -44,6 +44,7 @@
       <button data-f="clase" data-v="0" class="on">Todas</button>
       <button data-f="clase" data-v="18">18</button>
       <button data-f="clase" data-v="19">19</button>
+      <button data-f="clase" data-v="20">20</button>
     </div>
     <div class="row">
       <span class="hint">Tipo:</span>
@@ -76,7 +77,7 @@
   const $ = id => document.getElementById(id);
   const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
   const W = cv.width, CX = W / 2, CY = W / 2 + 14, R = W * 0.44;
-  const COLS = { 18: ["#2563eb", "#1d4fbf"], 19: ["#0d9488", "#0a7a70"] };
+  const COLS = { 18: ["#2563eb", "#1d4fbf"], 19: ["#0d9488", "#0a7a70"], 20: ["#7c3aed", "#6428cc"] };
   const filtro = { clase: "0", tipo: "0" };
   const BASE = window.PREGUNTAS;
   let usadas = new Set(), slices = [], ang = 0, spinning = false, hit = -1, anim = null, current = null;

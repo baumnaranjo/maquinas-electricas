@@ -85,6 +85,79 @@ $$ f = \frac{4\cdot ${fmt(n2, 0)}}{120} = ${fmt(4 * n2 / 120, 1)}\ \text{Hz} $$`
       ].join("\n") };
   } });
 
+  // ---------- Clase 20: Generador síncrono (III) ----------
+  P.push(S("c20-1", 20, "Velocidad constante", "¿Por qué el motor primario de un generador síncrono debe mantener velocidad constante sin importar la carga? ¿Qué pasaría si la velocidad variara?", T`Porque la frecuencia eléctrica depende de la velocidad del rotor:
+$$ f = \frac{P\,n}{120} $$
+Si la velocidad varía, la frecuencia del sistema también, y eso puede provocar fallos en la red.`));
+  P.push(S("c20-2", 20, "Flujo de potencia", "Describe el flujo de potencia de un generador síncrono desde la entrada mecánica hasta la salida eléctrica: ¿qué pérdidas hay y en qué orden aparecen?", T`La potencia mecánica de entrada $P_{ent}=\tau_{ap}\,\omega_m$ pierde primero las pérdidas mecánicas (fricción y ventilación) y las del núcleo, y las pérdidas dispersas. Lo que queda es la potencia convertida:
+$$ P_{conv} = \tau_{ind}\,\omega_m = 3\,E_A\,I_A\cos\gamma $$
+A esta se le restan las pérdidas en el cobre del estator $3\,I_A^2 R_A$, y resulta la potencia de salida:
+$$ P_{sal} = 3\,V_\phi\,I_A\cos\theta $$`));
+  P.push(S("c20-3", 20, "Qué pérdidas dependen de qué", "Clasifica las pérdidas de un generador síncrono: ¿cuáles son prácticamente constantes (a velocidad constante) y cuáles dependen de la carga?", T`Fricción y ventilación y pérdidas del núcleo: casi constantes a velocidad y flujo constantes. Pérdidas en el cobre del estator $3\,I_A^2R_A$: dependen del cuadrado de la corriente de carga (más cobre del campo en el rotor). Las pérdidas dispersas crecen con la carga.`));
+  P.push(S("c20-4", 20, "Eficiencia", "Define la eficiencia de un generador síncrono y explica por qué siempre es menor que $100\\,\\%$.", T`$$ \eta = \frac{P_{sal}}{P_{ent}}\cdot 100\,\% $$
+Es menor que $100\,\%$ porque parte de la potencia mecánica de entrada se disipa como pérdidas (mecánicas, de núcleo, de cobre y dispersas).`));
+  P.push(S("c20-5", 20, "Potencia máxima", "Con $R_A$ despreciable, ¿de qué variables depende la potencia entregada por el generador y para qué ángulo de par se alcanza el máximo?", T`$$ P = \frac{3\,V_\phi\,E_A}{X_S}\,\sin\delta \qquad\Rightarrow\qquad P_{max} = \frac{3\,V_\phi\,E_A}{X_S}\ \text{ para }\ \delta = 90^\circ $$
+Más allá de ese límite el generador pierde el sincronismo.`));
+  P.push(S("c20-6", 20, "Ensayo de circuito abierto", "Describe la prueba de circuito abierto: ¿cómo se hace, qué se mide y qué se obtiene?", T`Con el generador girando a velocidad nominal y los terminales abiertos ($I_A=0$) se varía la corriente de campo $I_F$ y se mide el voltaje en terminales $V_T$. Como no hay caída en el estator, $E_A=V_\phi$, y se obtiene la curva de circuito abierto $E_A$ en función de $I_F$ (con saturación a corrientes altas).`));
+  P.push(S("c20-7", 20, "Ensayo de cortocircuito", "Describe la prueba de cortocircuito: ¿cómo se hace, qué se mide y qué se obtiene?", T`Con velocidad nominal se ponen los terminales en cortocircuito y se aumenta $I_F$ gradualmente, midiendo la corriente de armadura $I_{A,SC}$ (que no debe exceder la nominal). Como $V_\phi=0$, la corriente solo está limitada por $R_A+jX_S$, y da una recta (casi lineal) de $I_{A,SC}$ en función de $I_F$. Con las dos pruebas:
+$$ X_S \approx \frac{E_A}{I_{A,SC}} $$`));
+  P.push(S("c20-8", 20, "Por qué la corriente de cortocircuito es lineal", "En la prueba de cortocircuito, ¿por qué la relación entre $I_{A,SC}$ e $I_F$ es casi lineal aunque la máquina se satura en circuito abierto?", T`En cortocircuito la corriente de armadura es casi puramente reactiva y su campo se opone al del rotor, así que el flujo neto en la máquina es pequeño y la máquina no se satura. Por eso $I_{A,SC}$ crece proporcional a $I_F$.`));
+  P.push(S("c20-9", 20, "Prueba de CC", "¿Cómo se estima la resistencia del devanado de armadura y por qué se usa corriente continua?", T`Se aplica un voltaje de CC al devanado con la máquina detenida y se mide la corriente. Con CC la reactancia vale cero ($X=0\,\Omega$), así que la relación $V/I$ da solo la resistencia. En estrella, entre dos terminales se miden dos fases en serie:
+$$ R_A = \frac{V_{CC}}{2\,I_{CC}} $$`));
+  P.push(S("c20-10", 20, "Saturación y reactancia", "¿Qué efecto tiene la saturación del hierro sobre la reactancia síncrona calculada con las pruebas?", T`$X_S$ se calcula con $E_A$ de la curva de circuito abierto y con $I_{A,SC}$ de la recta de cortocircuito, para el mismo $I_F$. Con $I_F$ bajo ($E_A$ en la zona lineal) se obtiene el valor no saturado; a $I_F$ nominal, donde la máquina se satura, $X_S$ es menor. Por eso se indica con qué $I_F$ se calculó.`));
+
+  P.push({ id: "k20-1", clase: 20, tipo: "calculo", titulo: "Potencia de salida", gen: () => {
+    const VL = pick([400, 460, 480, 690]), IA = pick([40, 60, 80, 100, 150]), fp = pick([0.8, 0.85, 0.9, 0.95]), P3 = Math.sqrt(3) * VL * IA * fp / 1000;
+    return { enunciado: T`Un generador síncrono trifásico entrega $${VL}\ \text{V}$ de línea y $${IA}\ \text{A}$ con factor de potencia $${fmt(fp, 2)}$ en atraso. ¿Qué potencia activa entrega a la carga?`,
+      solucion: T`$$ P_{sal} = \sqrt{3}\,V_L\,I_L\cos\theta = \sqrt{3}\cdot ${VL}\cdot ${IA}\cdot ${fmt(fp, 2)} = ${fmt(P3, 1)}\ \text{kW} $$` };
+  } });
+  P.push({ id: "k20-2", clase: 20, tipo: "calculo", titulo: "Pérdidas y eficiencia", gen: () => {
+    const VL = pick([460, 480, 690]), IA = pick([60, 80, 100, 120]), fp = pick([0.8, 0.9]), RA = pick([0.05, 0.08, 0.1]), pf = pick([1.5, 2, 3]), pnu = pick([1.0, 1.5, 2.5]), pm = pick([2, 3, 4]);
+    const Psal = Math.sqrt(3) * VL * IA * fp / 1000, Pcu = 3 * IA * IA * RA / 1000, Pent = Psal + Pcu + pf + pnu + pm, eta = Psal / Pent * 100;
+    return { enunciado: T`Un generador síncrono en estrella entrega $${VL}\ \text{V}$ y $${IA}\ \text{A}$ con $\cos\theta=${fmt(fp, 1)}$. Su resistencia de armadura es $R_A=${fmt(RA, 2)}\ \Omega$ por fase. Las pérdidas de fricción y ventilación son $${fmt(pf, 1)}\ \text{kW}$, las del núcleo $${fmt(pnu, 1)}\ \text{kW}$ y las dispersas $${fmt(pm, 1)}\ \text{kW}$ (desprecie las pérdidas del campo). Calcula la potencia de entrada y la eficiencia.`,
+      solucion: [
+        T`$$ P_{sal} = \sqrt{3}\cdot ${VL}\cdot ${IA}\cdot ${fmt(fp, 1)} = ${fmt(Psal, 1)}\ \text{kW} $$`,
+        T`$$ P_{cu} = 3\,I_A^2 R_A = 3\cdot ${IA}^2\cdot ${fmt(RA, 2)} = ${fmt(Pcu, 2)}\ \text{kW} $$`,
+        T`$$ P_{ent} = P_{sal} + P_{cu} + P_{fv} + P_{nuc} + P_{disp} = ${fmt(Psal, 1)} + ${fmt(Pcu, 2)} + ${fmt(pf, 1)} + ${fmt(pnu, 1)} + ${fmt(pm, 1)} = ${fmt(Pent, 1)}\ \text{kW} $$`,
+        T`$$ \eta = \frac{P_{sal}}{P_{ent}} = \frac{${fmt(Psal, 1)}}{${fmt(Pent, 1)}} = ${fmt(eta, 1)}\,\% $$`,
+      ].join("\n") };
+  } });
+  P.push({ id: "k20-3", clase: 20, tipo: "calculo", titulo: "Torque inducido", gen: () => {
+    const p = pick([2, 4, 6]), f = pick([50, 60]), n = 120 * f / p, Pc = pick([50, 100, 200, 500]), w = 2 * Math.PI * n / 60, tau = Pc * 1000 / w;
+    return { enunciado: T`Un generador de $${p}$ polos a $${f}\ \text{Hz}$ tiene una potencia convertida $P_{conv}=${Pc}\ \text{kW}$. ¿Cuál es el torque inducido en el eje?`,
+      solucion: [
+        T`$$ n = \frac{120\,f}{P} = ${fmt(n, 0)}\ \text{r/min} \quad\Rightarrow\quad \omega_m = \frac{2\pi\,n}{60} = ${fmt(w, 1)}\ \text{rad/s} $$`,
+        T`$$ \tau_{ind} = \frac{P_{conv}}{\omega_m} = \frac{${Pc}\,000}{${fmt(w, 1)}} = ${fmt(tau, 0)}\ \text{N·m} $$`,
+      ].join("\n") };
+  } });
+  P.push({ id: "k20-4", clase: 20, tipo: "calculo", titulo: "Potencia máxima", gen: () => {
+    const VL = pick([460, 480, 690]), vph = VL / Math.sqrt(3), k = pick([1.2, 1.3, 1.5]), ea = vph * k, XS = pick([1.0, 1.5, 2.0]), d = pick([20, 30, 40]);
+    const Pmax = 3 * vph * ea / XS / 1000, P2 = Pmax * Math.sin(d * Math.PI / 180);
+    return { enunciado: T`Un generador síncrono trifásico en estrella de $${VL}\ \text{V}$ (línea) tiene $X_S=${fmt(XS, 1)}\ \Omega$ por fase y $R_A$ despreciable. Con una corriente de campo tal que $E_A=${fmt(ea, 1)}\ \text{V}$ por fase, calcula la potencia máxima que puede entregar y la potencia con $\delta=${d}^\circ$.`,
+      solucion: [
+        T`$$ V_\phi = \frac{${VL}}{\sqrt{3}} = ${fmt(vph, 1)}\ \text{V} $$`,
+        T`$$ P_{max} = \frac{3\,V_\phi\,E_A}{X_S} = \frac{3\cdot ${fmt(vph, 1)}\cdot ${fmt(ea, 1)}}{${fmt(XS, 1)}} = ${fmt(Pmax, 1)}\ \text{kW}\quad(\delta=90^\circ) $$`,
+        T`$$ P(\delta=${d}^\circ) = P_{max}\sin ${d}^\circ = ${fmt(P2, 1)}\ \text{kW} $$`,
+      ].join("\n") };
+  } });
+  P.push({ id: "k20-5", clase: 20, tipo: "calculo", titulo: "Resistencia por prueba de CC", gen: () => {
+    const Vdc = pick([6, 8, 10, 12]), Idc = pick([20, 25, 30, 40]), RA = Vdc / (2 * Idc);
+    return { enunciado: T`A un generador síncrono en estrella detenido se le aplica $${Vdc}\ \text{V}$ de CC entre dos terminales y circula $${Idc}\ \text{A}$. ¿Cuánto vale la resistencia de armadura por fase?`,
+      solucion: T`Entre dos terminales hay dos fases en serie:
+$$ R_A = \frac{V_{CC}}{2\,I_{CC}} = \frac{${Vdc}}{2\cdot ${Idc}} = ${fmt(RA, 3)}\ \Omega $$` };
+  } });
+  P.push({ id: "k20-6", clase: 20, tipo: "calculo", titulo: "Reactancia síncrona por ensayos", gen: () => {
+    const VL = pick([420, 480, 540, 600]), Isc = pick([200, 250, 300, 350]), Vdc = pick([8, 10, 12]), Idc = pick([20, 25, 30]);
+    const RA = Vdc / (2 * Idc), ea = VL / Math.sqrt(3), z = ea / Isc, xs = Math.sqrt(z * z - RA * RA);
+    return { enunciado: T`Un generador síncrono en estrella con corriente de campo nominal da, en circuito abierto, $V_{T}=${VL}\ \text{V}$ de línea y, en cortocircuito con la misma $I_F$, $I_{L,SC}=${Isc}\ \text{A}$. Con CC se midió $${Vdc}\ \text{V}$ entre dos terminales con $${Idc}\ \text{A}$. Calcula $R_A$ y $X_S$ por fase.`,
+      solucion: [
+        T`$$ R_A = \frac{V_{CC}}{2\,I_{CC}} = \frac{${Vdc}}{2\cdot ${Idc}} = ${fmt(RA, 3)}\ \Omega $$`,
+        T`$$ E_A = \frac{V_{T,CA}}{\sqrt{3}} = \frac{${VL}}{\sqrt{3}} = ${fmt(ea, 1)}\ \text{V} \qquad I_{A,SC} = ${Isc}\ \text{A} $$`,
+        T`$$ Z_S = \frac{E_A}{I_{A,SC}} = \frac{${fmt(ea, 1)}}{${Isc}} = ${fmt(z, 3)}\ \Omega $$`,
+        T`$$ X_S = \sqrt{Z_S^2 - R_A^2} = \sqrt{${fmt(z, 3)}^2 - ${fmt(RA, 3)}^2} = ${fmt(xs, 3)}\ \Omega $$`,
+      ].join("\n") };
+  } });
+
   window.PREGUNTAS = P;
   window.TOMBOLA_UTIL = R;
 })();
