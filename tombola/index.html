@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruleta de ejercicios · Máquinas Eléctricas</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+  :root{--bg:#f6f5f0;--ink:#1b1d21;--mute:#6b6e75;--card:#fff;--line:#d9d7cd;--o:#e05a1e;--c:#2563eb;--t:#0d9488}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:18px 24px 6px}
+  h1{margin:0;font-size:1.4rem} header p{margin:4px 0 0;color:var(--mute);font-size:.92rem}
+  main{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:20px;padding:12px 24px 28px;max-width:1200px;margin:auto}
+  @media(max-width:860px){main{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+  canvas{width:100%;display:block;aspect-ratio:1/1;max-height:440px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer}
+  button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  button.go{background:var(--o);color:#fff;border-color:var(--o);font-weight:600;padding:10px 22px;font-size:1.05rem}
+  button:disabled{opacity:.5;cursor:default}
+  #card{min-height:300px}
+  .tag{display:inline-block;font-size:.78rem;border-radius:999px;padding:2px 10px;color:#fff;margin-right:6px}
+  .t18{background:var(--c)} .t19{background:var(--t)} .tk{background:var(--o)}
+  #q{font-size:1.18rem;line-height:1.5;margin:12px 0;white-space:pre-wrap}
+  #sol .katex-display{margin:.7em 0}
+  #sol{display:none;white-space:pre-line;font-size:1.05rem;background:#f1f0ea;border-left:4px solid var(--t);padding:10px 14px;border-radius:6px;line-height:1.55}
+  #timer{font-variant-numeric:tabular-nums;font-size:1.6rem;font-weight:700}
+  #hist{font-size:.85rem;color:var(--mute)} #hist li{margin:2px 0}
+  .hint{color:var(--mute);font-size:.88rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎡 Ruleta de ejercicios</h1>
+  <p>Máquinas Eléctricas · Generador síncrono (Clases 18 y 19). Gira la ruleta, responde y revisa la solución.</p>
+</header>
+<main>
+  <section class="panel">
+    <canvas id="cv" width="800" height="800"></canvas>
+    <div class="row">
+      <span class="hint">Clase:</span>
+      <button data-f="clase" data-v="0" class="on">Todas</button>
+      <button data-f="clase" data-v="18">18</button>
+      <button data-f="clase" data-v="19">19</button>
+    </div>
+    <div class="row">
+      <span class="hint">Tipo:</span>
+      <button data-f="tipo" data-v="0" class="on">Todos</button>
+      <button data-f="tipo" data-v="concepto">Conceptos</button>
+      <button data-f="tipo" data-v="calculo">Cálculo</button>
+    </div>
+    <div class="row"><button class="go" id="spin">Girar la ruleta</button></div>
+    <div class="hint" id="left"></div>
+  </section>
+  <section class="panel" id="card">
+    <div id="meta" class="hint">Aún no ha salido ninguna pregunta. Pulsa «Girar la ruleta».</div>
+    <h2 id="titulo" style="margin:10px 0 0"></h2>
+    <div id="q"></div>
+    <div class="row" id="ctrl" style="display:none">
+      <span id="timer">02:00</span>
+      <button id="tgo">Iniciar</button>
+      <button id="reveal">Mostrar solución</button>
+      <button id="again">Otra pregunta</button>
+    </div>
+    <div id="sol" style="margin:8px 0"></div>
+    <details style="margin-top:14px"><summary class="hint">Historial de la sesión</summary><ol id="hist"></ol></details>
+  </section>
+</main>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script src="preguntas.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+  const W = cv.width, CX = W / 2, CY = W / 2 + 14, R = W * 0.44;
+  const COLS = { 18: ["#2563eb", "#1d4fbf"], 19: ["#0d9488", "#0a7a70"] };
+  const filtro = { clase: "0", tipo: "0" };
+  const BASE = window.PREGUNTAS;
+  let usadas = new Set(), slices = [], ang = 0, spinning = false, hit = -1, anim = null, current = null;
+
+  function disponibles() {
+    return BASE.filter(p => (filtro.clase === "0" || String(p.clase) === filtro.clase) && (filtro.tipo === "0" || p.tipo === filtro.tipo));
+  }
+  function rebuild() {
+    const d = disponibles();
+    let pool = d.filter(p => p.tipo === "calculo" || !usadas.has(p.id));
+    if (!pool.length) { usadas = new Set(); pool = d; }
+    document.getElementById("left").textContent = d.length ? `Quedan ${pool.length} de ${d.length} preguntas en juego (las de cálculo cambian sus datos en cada salida).` : "Sin preguntas con este filtro.";
+    slices = pool.slice().sort(() => Math.random() - .5).slice(0, 12);
+    hit = -1;
+  }
+  rebuild();
+
+  function draw() {
+    ctx.clearRect(0, 0, W, W);
+    const n = slices.length || 1, step = 6.2832 / n;
+    ctx.save(); ctx.translate(CX, CY); ctx.rotate(ang);
+    for (let i = 0; i < n; i++) {
+      const q = slices[i], a0 = i * step, a1 = a0 + step;
+      const c = q ? (q.tipo === "calculo" ? ["#e05a1e", "#c24a14"] : COLS[q.clase]) : ["#ccc", "#bbb"];
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, R, a0, a1); ctx.closePath();
+      ctx.fillStyle = (i === hit) ? "#d69624" : c[i % 2]; ctx.fill();
+      ctx.strokeStyle = "#f6f5f0"; ctx.lineWidth = 3; ctx.stroke();
+      if (q) {
+        ctx.save(); ctx.rotate(a0 + step / 2); ctx.fillStyle = "#fff"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.font = `700 ${W * 0.034}px system-ui`;
+        const t = q.titulo.length > 17 ? q.titulo.slice(0, 16) + "…" : q.titulo;
+        ctx.fillText(t, R - 18, 0);
+        ctx.font = `600 ${W * 0.026}px system-ui`; ctx.globalAlpha = .8;
+        ctx.textAlign = "left"; ctx.fillText("C" + q.clase, W * 0.1, 0);
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+    // aro y eje
+    ctx.lineWidth = 12; ctx.strokeStyle = "#4b4e54"; ctx.beginPath(); ctx.arc(CX, CY, R + 6, 0, 6.2832); ctx.stroke();
+    ctx.fillStyle = "#4b4e54"; ctx.beginPath(); ctx.arc(CX, CY, W * 0.045, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = "#f1f0ea"; ctx.beginPath(); ctx.arc(CX, CY, W * 0.02, 0, 6.2832); ctx.fill();
+    // puntero (arriba)
+    ctx.fillStyle = "#1b1d21"; ctx.beginPath(); ctx.moveTo(CX - 24, CY - R - 24); ctx.lineTo(CX + 24, CY - R - 24); ctx.lineTo(CX, CY - R + 22); ctx.closePath(); ctx.fill();
+  }
+
+  function startSpin() {
+    spinning = true; hit = -1; $("spin").disabled = true;
+    const n = slices.length, step = 6.2832 / n, target = Math.floor(Math.random() * n);
+    // el puntero está en -90° (arriba): el centro del sector objetivo debe quedar ahí
+    const end0 = -Math.PI / 2 - (target + 0.5) * step + (Math.random() - .5) * step * .7;
+    const from = ang, turns = 5 + Math.floor(Math.random() * 3);
+    let to = end0 - Math.ceil((end0 - from) / 6.2832) * 6.2832; // <= from
+    to -= turns * 6.2832;
+    const dur = 4600, t0 = performance.now();
+    anim = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      ang = from + (to - from) * e;
+      if (k >= 1) { anim = null; spinning = false; hit = target; draw(); setTimeout(() => show(slices[target]), 700); }
+    };
+  }
+  (function loop(now) { if (anim) anim(now); draw(); requestAnimationFrame(loop); })(performance.now());
+
+  // ----- tarjeta -----
+  let timerId = null, secs = 120;
+  function show(q) {
+    current = q;
+    const g = q.gen(window.TOMBOLA_UTIL);
+    usadas.add(q.id);
+    $("meta").innerHTML = `<span class="tag t${q.clase}">Clase ${q.clase}</span><span class="tag ${q.tipo === "calculo" ? "tk" : "t18"}" style="${q.tipo === "calculo" ? "" : "background:#6b6e75"}">${q.tipo === "calculo" ? "Cálculo" : "Concepto"}</span>`;
+    $("titulo").textContent = q.titulo;
+    $("q").textContent = g.enunciado; $("sol").textContent = g.solucion; $("sol").style.display = "none";
+    if (window.renderMathInElement) for (const id of ["q", "sol"]) renderMathInElement($(id), { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false });
+    $("ctrl").style.display = "flex";
+    secs = q.tipo === "calculo" ? 240 : 90; tick(true);
+    $("tgo").textContent = "Iniciar"; clearInterval(timerId);
+    const li = document.createElement("li"); li.textContent = `Clase ${q.clase} · ${q.titulo}`; $("hist").prepend(li);
+    $("spin").disabled = false;
+  }
+  function tick(init) {
+    if (!init) secs = Math.max(0, secs - 1);
+    $("timer").textContent = String(Math.floor(secs / 60)).padStart(2, "0") + ":" + String(secs % 60).padStart(2, "0");
+    if (secs === 0) { clearInterval(timerId); $("tgo").textContent = "Iniciar"; }
+  }
+  $("tgo").onclick = () => {
+    if (timerId && $("tgo").textContent === "Pausa") { clearInterval(timerId); timerId = null; $("tgo").textContent = "Seguir"; return; }
+    clearInterval(timerId); timerId = setInterval(() => tick(false), 1000); $("tgo").textContent = "Pausa";
+  };
+  $("reveal").onclick = () => { $("sol").style.display = "block"; clearInterval(timerId); };
+  $("again").onclick = spin;
+  $("spin").onclick = spin;
+  function spin() {
+    if (spinning) return;
+    clearInterval(timerId); rebuild(); if (!slices.length) return; startSpin();
+    $("meta").textContent = "Girando…"; $("titulo").textContent = ""; $("q").textContent = ""; $("sol").style.display = "none"; $("ctrl").style.display = "none";
+  }
+
+  document.querySelectorAll("button[data-f]").forEach(b => b.onclick = () => {
+    filtro[b.dataset.f] = b.dataset.v;
+    document.querySelectorAll(`button[data-f="${b.dataset.f}"]`).forEach(x => x.classList.toggle("on", x === b));
+    rebuild(); draw();
+  });
+})();
+</script>
+</body>
+</html>
