@@ -2,12 +2,8 @@
 // Los textos usan LaTeX entre $...$ (en línea) y $$...$$ (en bloque); se renderizan con KaTeX local.
 // Las de cálculo sortean datos nuevos en cada salida.
 (function () {
-  const fmt = (x, d = 1) => Number(x).toFixed(d).replace(".", "{,}"); // coma decimal dentro de $...$
-  const pick = (a) => a[Math.floor(Math.random() * a.length)];
-  const R = { pick, fmt };
-  const sg = (x) => (x < 0 ? "-" : "+");
-  const S = (id, clase, titulo, enunciado, solucion) => ({ id, clase, tipo: "concepto", titulo, gen: () => ({ enunciado, solucion }) });
-  const T = String.raw;
+  const { fmt, pick, sg, T } = window.RU;
+  const S = (id, clase, titulo, enunciado, solucion) => window.RU.S(id, "c" + clase, titulo, enunciado, solucion);
   const P = [];
 
   // ---------- Clase 18: Generador síncrono (I) ----------
@@ -24,22 +20,22 @@ Si el rotor gira a velocidad constante, la frecuencia queda fija.`));
 $$ P = \frac{120\,f}{n} $$
 A menor velocidad, más polos. La hidroeléctrica (baja velocidad) tiene más polos (rotor de polos salientes); la térmica (alta velocidad) tiene $2$ o $4$ polos (rotor cilíndrico).`));
 
-  P.push({ id: "k18-1", clase: 18, tipo: "calculo", titulo: "Velocidad síncrona", gen: () => {
+  P.push(window.RU.K("k18-1", "c18", "Velocidad síncrona", () => {
     const f = pick([50, 60]), p = pick([2, 4, 6, 8, 10, 12, 16, 20]), n = 120 * f / p;
     return { enunciado: T`Un generador síncrono de $${p}$ polos entrega $${f}\ \text{Hz}$. ¿A qué velocidad debe girar el rotor?`,
       solucion: T`$$ n = \frac{120\,f}{P} = \frac{120\cdot ${f}}{${p}} = ${fmt(n, 0)}\ \text{r/min} $$` };
-  } });
-  P.push({ id: "k18-2", clase: 18, tipo: "calculo", titulo: "Número de polos", gen: () => {
+  }));
+  P.push(window.RU.K("k18-2", "c18", "Número de polos", () => {
     const f = pick([50, 60]), p = pick([4, 6, 8, 10, 12, 20, 24]), n = 120 * f / p;
     return { enunciado: T`Una turbina hidráulica mueve un generador a $${fmt(n, 0)}\ \text{r/min}$ y se requieren $${f}\ \text{Hz}$. ¿Cuántos polos debe tener el generador?`,
       solucion: T`$$ P = \frac{120\,f}{n} = \frac{120\cdot ${f}}{${fmt(n, 0)}} = ${p}\ \text{polos} $$` };
-  } });
-  P.push({ id: "k18-3", clase: 18, tipo: "calculo", titulo: "Frecuencia generada", gen: () => {
+  }));
+  P.push(window.RU.K("k18-3", "c18", "Frecuencia generada", () => {
     const p = pick([2, 4, 6, 8]), f0 = pick([50, 60]), n = 120 * f0 / p, k = pick([0.9, 0.95, 1.05]), n2 = n * k, f2 = p * n2 / 120;
     return { enunciado: T`Un generador de $${p}$ polos gira a $${fmt(n, 0)}\ \text{r/min}$ y entrega $${f0}\ \text{Hz}$. Si la turbina cambia su velocidad a $${fmt(n2, 1)}\ \text{r/min}$, ¿cuál es la nueva frecuencia?`,
       solucion: T`$$ f = \frac{P\,n}{120} = \frac{${p}\cdot ${fmt(n2, 1)}}{120} = ${fmt(f2, 2)}\ \text{Hz} $$
 La frecuencia varía $${fmt((k - 1) * 100, 0)}\,\%$ igual que la velocidad.` };
-  } });
+  }));
 
   // ---------- Clase 19: Generador síncrono (II) ----------
   P.push(S("c19-1", 19, "Voltaje interno generado", "¿De qué depende el voltaje interno generado $E_A$? ¿Y de qué depende el flujo?", T`$E_A$ es proporcional al flujo $\phi$ y a la velocidad de rotación (frecuencia):
@@ -56,20 +52,20 @@ $$ E_A = V_\phi + R_A\,I_A + jX_S\,I_A $$`));
   P.push(S("c19-8", 19, "Diagrama fasorial", "Describe cómo cambia la posición de $I_A$ respecto de $V_\\phi$ en los tres casos: f.p. unitario, en atraso y en adelanto.", "Unitario: $I_A$ en fase con $V_\\phi$ (carga resistiva). En atraso: $I_A$ queda detrás de $V_\\phi$ (carga inductiva). En adelanto: $I_A$ queda delante de $V_\\phi$ (carga capacitiva)."));
   P.push(S("c19-9", 19, "Frecuencia constante", "Para que la red mantenga $50$ o $60\\ \\text{Hz}$ constantes, ¿qué debe mantenerse constante en el generador?", T`La velocidad del rotor (y por tanto la velocidad mecánica de la máquina motriz), ya que $f = P\,n/120$.`));
 
-  P.push({ id: "k19-1", clase: 19, tipo: "calculo", titulo: "Voltaje interno y flujo", gen: () => {
+  P.push(window.RU.K("k19-1", "c19", "Voltaje interno y flujo", () => {
     const ea = pick([220, 240, 254, 266, 277]), k = pick([0.8, 0.9, 1.1, 1.2, 1.25]), ea2 = ea * k;
     return { enunciado: T`Un generador síncrono produce $E_A = ${ea}\ \text{V}$ por fase a velocidad nominal. Con la misma velocidad se cambia la corriente de campo y el flujo pasa a $${fmt(k * 100, 0)}\,\%$ del valor inicial (zona lineal). ¿Cuánto vale $E_A$?`,
       solucion: T`$E_A = K\,\phi\,\omega$ y $\omega$ no cambia, así que $E_A \propto \phi$:
 $$ E_A = ${ea}\cdot ${fmt(k, 2)} = ${fmt(ea2, 1)}\ \text{V por fase} $$` };
-  } });
-  P.push({ id: "k19-2", clase: 19, tipo: "calculo", titulo: "Voltaje interno y velocidad", gen: () => {
+  }));
+  P.push(window.RU.K("k19-2", "c19", "Voltaje interno y velocidad", () => {
     const p = 4, f = pick([50, 60]), n = 120 * f / p, k = pick([0.8, 0.9, 1.1]), n2 = n * k, ea = pick([240, 250, 260]), ea2 = ea * k;
     return { enunciado: T`Un generador de $4$ polos gira a $${fmt(n, 0)}\ \text{r/min}$ con $E_A = ${ea}\ \text{V}$ (por fase). Con la misma corriente de campo gira ahora a $${fmt(n2, 0)}\ \text{r/min}$. ¿Cuánto vale $E_A$ y cuál es la nueva frecuencia?`,
       solucion: T`Con el mismo flujo, $E_A$ es proporcional a la velocidad:
 $$ E_A = ${ea}\cdot\frac{${fmt(n2, 0)}}{${fmt(n, 0)}} = ${fmt(ea2, 1)}\ \text{V} $$
 $$ f = \frac{4\cdot ${fmt(n2, 0)}}{120} = ${fmt(4 * n2 / 120, 1)}\ \text{Hz} $$` };
-  } });
-  P.push({ id: "k19-3", clase: 19, tipo: "calculo", titulo: "Voltaje interno bajo carga", gen: () => {
+  }));
+  P.push(window.RU.K("k19-3", "c19", "Voltaje interno bajo carga", () => {
     const VL = pick([400, 460, 480, 690]), IA = pick([30, 40, 50, 60, 80, 100]), XS = pick([1.0, 1.2, 1.5, 2.0]), RA = pick([0, 0.1, 0.2]);
     const [nombre, fp, sgn] = pick([["unitario", 1, 0], ["en atraso", 0.8, -1], ["en adelanto", 0.8, 1]]);
     const vph = VL / Math.sqrt(3), th = sgn * Math.acos(fp);
@@ -83,7 +79,7 @@ $$ f = \frac{4\cdot ${fmt(n2, 0)}}{120} = ${fmt(4 * n2 / 120, 1)}\ \text{Hz} $$`
         T`$$ E_A = V_\phi + (R_A + jX_S)\,I_A = ${fmt(vph, 1)} + ${fmt(dr, 1)} ${sg(di)} j${fmt(Math.abs(di), 1)} = ${fmt(er, 1)} ${sg(ei)} j${fmt(Math.abs(ei), 1)}\ \text{V} $$`,
         T`$$ |E_A| = ${fmt(ea, 1)}\ \text{V por fase}\ (${fmt(ea * Math.sqrt(3), 0)}\ \text{V de línea}),\qquad \delta = ${fmt(delta, 1)}^\circ $$`,
       ].join("\n") };
-  } });
+  }));
 
   // ---------- Clase 20: Generador síncrono (III) ----------
   P.push(S("c20-1", 20, "Velocidad constante", "¿Por qué el motor primario de un generador síncrono debe mantener velocidad constante sin importar la carga? ¿Qué pasaría si la velocidad variara?", T`Porque la frecuencia eléctrica depende de la velocidad del rotor:
@@ -106,12 +102,12 @@ $$ X_S \approx \frac{E_A}{I_{A,SC}} $$`));
 $$ R_A = \frac{V_{CC}}{2\,I_{CC}} $$`));
   P.push(S("c20-10", 20, "Saturación y reactancia", "¿Qué efecto tiene la saturación del hierro sobre la reactancia síncrona calculada con las pruebas?", T`$X_S$ se calcula con $E_A$ de la curva de circuito abierto y con $I_{A,SC}$ de la recta de cortocircuito, para el mismo $I_F$. Con $I_F$ bajo ($E_A$ en la zona lineal) se obtiene el valor no saturado; a $I_F$ nominal, donde la máquina se satura, $X_S$ es menor. Por eso se indica con qué $I_F$ se calculó.`));
 
-  P.push({ id: "k20-1", clase: 20, tipo: "calculo", titulo: "Potencia de salida", gen: () => {
+  P.push(window.RU.K("k20-1", "c20", "Potencia de salida", () => {
     const VL = pick([400, 460, 480, 690]), IA = pick([40, 60, 80, 100, 150]), fp = pick([0.8, 0.85, 0.9, 0.95]), P3 = Math.sqrt(3) * VL * IA * fp / 1000;
     return { enunciado: T`Un generador síncrono trifásico entrega $${VL}\ \text{V}$ de línea y $${IA}\ \text{A}$ con factor de potencia $${fmt(fp, 2)}$ en atraso. ¿Qué potencia activa entrega a la carga?`,
       solucion: T`$$ P_{sal} = \sqrt{3}\,V_L\,I_L\cos\theta = \sqrt{3}\cdot ${VL}\cdot ${IA}\cdot ${fmt(fp, 2)} = ${fmt(P3, 1)}\ \text{kW} $$` };
-  } });
-  P.push({ id: "k20-2", clase: 20, tipo: "calculo", titulo: "Pérdidas y eficiencia", gen: () => {
+  }));
+  P.push(window.RU.K("k20-2", "c20", "Pérdidas y eficiencia", () => {
     const VL = pick([460, 480, 690]), IA = pick([60, 80, 100, 120]), fp = pick([0.8, 0.9]), RA = pick([0.05, 0.08, 0.1]), pf = pick([1.5, 2, 3]), pnu = pick([1.0, 1.5, 2.5]), pm = pick([2, 3, 4]);
     const Psal = Math.sqrt(3) * VL * IA * fp / 1000, Pcu = 3 * IA * IA * RA / 1000, Pent = Psal + Pcu + pf + pnu + pm, eta = Psal / Pent * 100;
     return { enunciado: T`Un generador síncrono en estrella entrega $${VL}\ \text{V}$ y $${IA}\ \text{A}$ con $\cos\theta=${fmt(fp, 1)}$. Su resistencia de armadura es $R_A=${fmt(RA, 2)}\ \Omega$ por fase. Las pérdidas de fricción y ventilación son $${fmt(pf, 1)}\ \text{kW}$, las del núcleo $${fmt(pnu, 1)}\ \text{kW}$ y las dispersas $${fmt(pm, 1)}\ \text{kW}$ (desprecie las pérdidas del campo). Calcula la potencia de entrada y la eficiencia.`,
@@ -121,16 +117,16 @@ $$ R_A = \frac{V_{CC}}{2\,I_{CC}} $$`));
         T`$$ P_{ent} = P_{sal} + P_{cu} + P_{fv} + P_{nuc} + P_{disp} = ${fmt(Psal, 1)} + ${fmt(Pcu, 2)} + ${fmt(pf, 1)} + ${fmt(pnu, 1)} + ${fmt(pm, 1)} = ${fmt(Pent, 1)}\ \text{kW} $$`,
         T`$$ \eta = \frac{P_{sal}}{P_{ent}} = \frac{${fmt(Psal, 1)}}{${fmt(Pent, 1)}} = ${fmt(eta, 1)}\,\% $$`,
       ].join("\n") };
-  } });
-  P.push({ id: "k20-3", clase: 20, tipo: "calculo", titulo: "Torque inducido", gen: () => {
+  }));
+  P.push(window.RU.K("k20-3", "c20", "Torque inducido", () => {
     const p = pick([2, 4, 6]), f = pick([50, 60]), n = 120 * f / p, Pc = pick([50, 100, 200, 500]), w = 2 * Math.PI * n / 60, tau = Pc * 1000 / w;
     return { enunciado: T`Un generador de $${p}$ polos a $${f}\ \text{Hz}$ tiene una potencia convertida $P_{conv}=${Pc}\ \text{kW}$. ¿Cuál es el torque inducido en el eje?`,
       solucion: [
         T`$$ n = \frac{120\,f}{P} = ${fmt(n, 0)}\ \text{r/min} \quad\Rightarrow\quad \omega_m = \frac{2\pi\,n}{60} = ${fmt(w, 1)}\ \text{rad/s} $$`,
         T`$$ \tau_{ind} = \frac{P_{conv}}{\omega_m} = \frac{${Pc}\,000}{${fmt(w, 1)}} = ${fmt(tau, 0)}\ \text{N·m} $$`,
       ].join("\n") };
-  } });
-  P.push({ id: "k20-4", clase: 20, tipo: "calculo", titulo: "Potencia máxima", gen: () => {
+  }));
+  P.push(window.RU.K("k20-4", "c20", "Potencia máxima", () => {
     const VL = pick([460, 480, 690]), vph = VL / Math.sqrt(3), k = pick([1.2, 1.3, 1.5]), ea = vph * k, XS = pick([1.0, 1.5, 2.0]), d = pick([20, 30, 40]);
     const Pmax = 3 * vph * ea / XS / 1000, P2 = Pmax * Math.sin(d * Math.PI / 180);
     return { enunciado: T`Un generador síncrono trifásico en estrella de $${VL}\ \text{V}$ (línea) tiene $X_S=${fmt(XS, 1)}\ \Omega$ por fase y $R_A$ despreciable. Con una corriente de campo tal que $E_A=${fmt(ea, 1)}\ \text{V}$ por fase, calcula la potencia máxima que puede entregar y la potencia con $\delta=${d}^\circ$.`,
@@ -139,14 +135,14 @@ $$ R_A = \frac{V_{CC}}{2\,I_{CC}} $$`));
         T`$$ P_{max} = \frac{3\,V_\phi\,E_A}{X_S} = \frac{3\cdot ${fmt(vph, 1)}\cdot ${fmt(ea, 1)}}{${fmt(XS, 1)}} = ${fmt(Pmax, 1)}\ \text{kW}\quad(\delta=90^\circ) $$`,
         T`$$ P(\delta=${d}^\circ) = P_{max}\sin ${d}^\circ = ${fmt(P2, 1)}\ \text{kW} $$`,
       ].join("\n") };
-  } });
-  P.push({ id: "k20-5", clase: 20, tipo: "calculo", titulo: "Resistencia por prueba de CC", gen: () => {
+  }));
+  P.push(window.RU.K("k20-5", "c20", "Resistencia por prueba de CC", () => {
     const Vdc = pick([6, 8, 10, 12]), Idc = pick([20, 25, 30, 40]), RA = Vdc / (2 * Idc);
     return { enunciado: T`A un generador síncrono en estrella detenido se le aplica $${Vdc}\ \text{V}$ de CC entre dos terminales y circula $${Idc}\ \text{A}$. ¿Cuánto vale la resistencia de armadura por fase?`,
       solucion: T`Entre dos terminales hay dos fases en serie:
 $$ R_A = \frac{V_{CC}}{2\,I_{CC}} = \frac{${Vdc}}{2\cdot ${Idc}} = ${fmt(RA, 3)}\ \Omega $$` };
-  } });
-  P.push({ id: "k20-6", clase: 20, tipo: "calculo", titulo: "Reactancia síncrona por ensayos", gen: () => {
+  }));
+  P.push(window.RU.K("k20-6", "c20", "Reactancia síncrona por ensayos", () => {
     const VL = pick([420, 480, 540, 600]), Isc = pick([200, 250, 300, 350]), Vdc = pick([8, 10, 12]), Idc = pick([20, 25, 30]);
     const RA = Vdc / (2 * Idc), ea = VL / Math.sqrt(3), z = ea / Isc, xs = Math.sqrt(z * z - RA * RA);
     return { enunciado: T`Un generador síncrono en estrella con corriente de campo nominal da, en circuito abierto, $V_{T}=${VL}\ \text{V}$ de línea y, en cortocircuito con la misma $I_F$, $I_{L,SC}=${Isc}\ \text{A}$. Con CC se midió $${Vdc}\ \text{V}$ entre dos terminales con $${Idc}\ \text{A}$. Calcula $R_A$ y $X_S$ por fase.`,
@@ -156,8 +152,8 @@ $$ R_A = \frac{V_{CC}}{2\,I_{CC}} = \frac{${Vdc}}{2\cdot ${Idc}} = ${fmt(RA, 3)}
         T`$$ Z_S = \frac{E_A}{I_{A,SC}} = \frac{${fmt(ea, 1)}}{${Isc}} = ${fmt(z, 3)}\ \Omega $$`,
         T`$$ X_S = \sqrt{Z_S^2 - R_A^2} = \sqrt{${fmt(z, 3)}^2 - ${fmt(RA, 3)}^2} = ${fmt(xs, 3)}\ \Omega $$`,
       ].join("\n") };
-  } });
+  }));
 
   window.PREGUNTAS = P;
-  window.TOMBOLA_UTIL = R;
+  window.GRUPOS = [{ id: "c18", nombre: "Clase 18", corto: "C18" }, { id: "c19", nombre: "Clase 19", corto: "C19" }, { id: "c20", nombre: "Clase 20", corto: "C20" }];
 })();

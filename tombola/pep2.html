@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruleta PEP2 · Máquinas Eléctricas</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="ruleta.css">
+</head>
+<body>
+<nav class="top"><a href="./">← Todas las ruletas</a></nav>
+<header>
+  <h1>🎡 Ruleta PEP2</h1>
+  <p>Transformadores trifásicos y máquina de inducción. Gira la ruleta, responde y revisa la solución.</p>
+</header>
+<main>
+  <section class="panel">
+    <canvas id="cv" width="800" height="800"></canvas>
+    <div class="row">
+      <span class="hint">Tema:</span>
+      <span id="fgrupo" style="display:contents"></span>
+    </div>
+    <div class="row">
+      <span class="hint">Tipo:</span>
+      <button data-f="tipo" data-v="0" class="on">Todos</button>
+      <button data-f="tipo" data-v="concepto">Conceptos</button>
+      <button data-f="tipo" data-v="calculo">Cálculo</button>
+    </div>
+    <div class="row"><button class="go" id="spin">Girar la ruleta</button></div>
+    <div class="hint" id="left"></div>
+  </section>
+  <section class="panel" id="card">
+    <div id="meta" class="hint">Aún no ha salido ninguna pregunta. Pulsa «Girar la ruleta».</div>
+    <h2 id="titulo" style="margin:10px 0 0"></h2>
+    <div id="q"></div>
+    <div class="row" id="ctrl" style="display:none">
+      <span id="timer">02:00</span>
+      <button id="tgo">Iniciar</button>
+      <button id="reveal">Mostrar solución</button>
+      <button id="again">Otra pregunta</button>
+    </div>
+    <div id="sol" style="margin:8px 0"></div>
+    <details style="margin-top:14px"><summary class="hint">Historial de la sesión</summary><ol id="hist"></ol></details>
+  </section>
+</main>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script src="util.js"></script>
+<script src="preguntas-pep2.js"></script>
+<script src="ruleta.js"></script>
+</body>
+</html>

@@ -10,6 +10,10 @@ Material de apoyo del curso *Máquinas Eléctricas – Conversión de Energía E
 
 Las figuras (algunas animadas) están en la carpeta `img/` de cada síntesis.
 
-## Ruleta de ejercicios
+## Ruletas de ejercicios
 
-🎡 [Abrir la ruleta](https://baumnaranjo.github.io/maquinas-electricas/tombola/) — preguntas de concepto y de cálculo (con datos que cambian en cada giro) del generador síncrono, Clases 18, 19 y 20. Funciona en el navegador, con soluciones en LaTeX.
+Una ruleta por evaluación, con preguntas de concepto y de cálculo (los datos cambian en cada giro) y soluciones en LaTeX. Funcionan en el navegador:
+
+- 🎡 [PEP1](https://baumnaranjo.github.io/maquinas-electricas/tombola/pep1.html) — circuitos magnéticos, ley de Faraday y transformador monofásico.
+- 🎡 [PEP2](https://baumnaranjo.github.io/maquinas-electricas/tombola/pep2.html) — transformadores trifásicos y máquina de inducción.
+- 🎡 [PEP3](https://baumnaranjo.github.io/maquinas-electricas/tombola/pep3.html) — generador síncrono.
