@@ -78,7 +78,7 @@
 </article>
 <article class="ej" id="e5">
 <h3><span class="num">5</span> Lectura de diagramas fasoriales</h3>
-<p class="meta">Clase 18 · basado en las preguntas 4-2 a 4-4 de Chapman</p>
+<p class="meta">Clase 18 · basado en las preguntas del cap. 4 de Chapman</p>
 <div class="enun"><p>Un generador con $R_A$ despreciable mantiene fijos $V_\phi$ e $I_A$ (módulos) y cambia solo el factor de potencia de la carga: unitario, $0{,}8$ en atraso y $0{,}8$ en adelanto.</p>
 <ol type="a"><li>Ordene los tres casos de mayor a menor $E_A$ necesario.</li><li>¿Cuál exige más corriente de campo?</li>
 <li>Si $I_F$ y la velocidad quedan fijas y se conecta una carga inductiva, ¿el voltaje en terminales sube o baja?</li><li>¿Cómo se devuelve el voltaje a su valor sin cambiar la frecuencia?</li></ol></div>
@@ -125,7 +125,7 @@ $$X_S\approx\frac{V_{T,ca}/\sqrt3}{I_{A,cc}}$$
 </article>
 <article class="ej" id="e8">
 <h3><span class="num">8</span> Del eje a la red: flujo de potencia y eficiencia</h3>
-<p class="meta">Clase 19 · basado en Chapman 4-2 f) y 4-4 a)</p>
+<p class="meta">Clase 19 · basado en Chapman, sección 4.6</p>
 <div class="enun"><p>Un generador de $2$ MVA, $3{,}3$ kV, $50$ Hz, $4$ polos, conectado en Y, tiene $R_A=0{,}08\ \Omega$ por fase. Sus pérdidas son: fricción y ventilación $22$ kW, núcleo $18$ kW y misceláneas $5$ kW. Entrega potencia nominal con factor de potencia $0{,}85$ en atraso. Calcule:</p>
 <ol type="a"><li>la potencia de salida y las pérdidas en el cobre,</li><li>la potencia convertida y la potencia de entrada,</li><li>la eficiencia,</li><li>el par aplicado por la máquina motriz y el par inducido.</li></ol></div>
 <details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $1700$ kW y $29{,}38$ kW. b) $P_{conv}=1729$ kW y $P_{ent}=1774$ kW. c) $\eta=95{,}81\,\%$. d) $\tau_{ap}=11{,}3$ kN·m y $\tau_{ind}=11{,}01$ kN·m.</p></div></details>
@@ -152,7 +152,7 @@ $$X_S\approx\frac{V_{T,ca}/\sqrt3}{I_{A,cc}}$$
 </article>
 <article class="ej" id="e10">
 <h3><span class="num">10</span> Potencia máxima y margen de estabilidad</h3>
-<p class="meta">Clases 19 y 20 · basado en Chapman 4-5</p>
+<p class="meta">Clases 19 y 20 · basado en Chapman, sección 4.6</p>
 <div class="enun"><p>El generador de los ejercicios 4 y 6 opera a plena carga con factor de potencia $0{,}8$ en atraso: $V_\phi=3637$ V, $E_A=5260$ V, $\delta=19{,}54^\circ$ y $X_S=4\ \Omega$.</p>
 <ol type="a"><li>¿Cuál es la potencia máxima que puede entregar con esa corriente de campo?</li><li>¿Qué porcentaje de esa potencia usa a plena carga?</li>
 <li>La corriente de campo sube y $E_A$ aumenta un $15\,\%$, con los mismos $4{,}8$ MW. ¿Cuáles son la nueva potencia máxima y el nuevo $\delta$?</li><li>¿La máquina quedó más cerca o más lejos del límite de estabilidad?</li></ol></div>
@@ -167,23 +167,22 @@ $$X_S\approx\frac{V_{T,ca}/\sqrt3}{I_{A,cc}}$$
 <section class="nivel n-a" id="avanzado">
 <h2>Avanzado <small>4 ejercicios. Problemas completos, del largo de una pregunta de evaluación.</small></h2>
 <article class="ej" id="e11">
-<h3><span class="num">11</span> Generador aislado con una carga conocida</h3>
-<p class="meta">Clases 18 y 19 · basado en Chapman 4-3</p>
-<div class="enun"><p>Un generador conectado en Y, con $X_S=2{,}5\ \Omega$ y $R_A=0{,}1\ \Omega$ por fase, da $4160$ V de línea en vacío. Sin tocar la corriente de campo ni la velocidad, se le conecta una carga en Y de $8+j6\ \Omega$ por fase.</p>
-<ol type="a"><li>Calcule la corriente de armadura.</li><li>Calcule el voltaje de línea en los terminales con la carga conectada.</li><li>Calcule las potencias activa y reactiva entregadas.</li>
-<li>¿A qué valor hay que llevar $E_A$ para recuperar los $4160$ V? ¿En qué porcentaje cambia?</li><li>Si con esa nueva excitación se desconecta la carga de golpe, ¿qué voltaje de línea aparece?</li></ol></div>
-<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $I_A=204{,}6$ A. b) $V_T=3543$ V. c) $P=1004$ kW y $Q=753{,}2$ kvar. d) $E_A=2820$ V por fase, $17{,}4\,\%$ más. e) $4884$ V.</p></div></details>
-<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p>Lo que queda fijo es $E_A$, no $V_\phi$. En vacío no hay corriente, así que $E_A=\dfrac{4160}{\sqrt3}=2402$ V.</p>
-<p><b>a)</b> La carga y el generador forman un solo lazo por fase:</p>$$I_A=\frac{E_A}{|Z_{carga}+R_A+jX_S|}=\frac{2402}{|8{,}1+j8{,}5|}=\frac{2402}{11{,}74}=204{,}6\ \text{A}$$
-<p><b>b)</b> $V_\phi=I_A|Z_{carga}|=204{,}6\cdot10=2046$ V, y $V_T=\sqrt3\,V_\phi=3543$ V. Bajó de $4160$ V, como corresponde a una carga inductiva.</p>
-<p><b>c)</b> $P=3I_A^2R=3\cdot204{,}6^2\cdot8=1004$ kW y $Q=3I_A^2X=3\cdot204{,}6^2\cdot6=753{,}2$ kvar.</p>
-<p><b>d)</b> Para tener $V_\phi=2402$ V en la carga la corriente debe ser $I_A=\dfrac{2402}{10}=240{,}2$ A. Entonces:</p>$$E_A=240{,}2\cdot11{,}74=2820\ \text{V}\quad(+17{,}4\,\%)$$
-<p>Se logra aumentando la corriente de campo.</p>
-<p><b>e)</b> Sin corriente desaparecen las caídas y los terminales quedan a $E_A$: $\sqrt3\cdot2820=4884$ V. Es una sobretensión del $17{,}4\,\%$ hasta que se reduzca $I_F$.</p></div></details>
+<h3><span class="num">11</span> Un generador aislado con dos cargas distintas</h3>
+<p class="meta">Clases 18 y 19 · basado en Chapman, sección 4.8</p>
+<div class="enun"><p>Un generador conectado en Y, con $X_S=2{,}5\ \Omega$ y $R_A=0{,}1\ \Omega$ por fase, alimenta solo una carga en Y de $8+j6\ \Omega$ por fase. El voltaje de línea medido en los terminales es de $4160$ V.</p>
+<ol type="a"><li>Calcule la corriente de armadura y las potencias activa y reactiva que recibe la carga.</li><li>Calcule $E_A$ por fase y el ángulo de par.</li><li>Un interruptor desconecta la carga y nadie toca la corriente de campo ni la velocidad. ¿Qué voltaje de línea aparece?</li>
+<li>Con esa misma excitación se conecta una carga resistiva de $10\ \Omega$ por fase, también en Y. Calcule la corriente y el voltaje de línea.</li><li>Las dos cargas tienen $|Z|=10\ \Omega$. ¿Por qué una hace caer más el voltaje que la otra?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $240{,}2$ A, $1384$ kW y $1038$ kvar. b) $E_A=2820$ V, $\delta=9{,}51^\circ$. c) $4884$ V. d) $271$ A y $4694$ V. e) Por la dirección de $jX_S\mathbf{I}_A$.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p><b>a)</b> $V_\phi=\dfrac{4160}{\sqrt3}=2402$ V y $|Z|=\sqrt{8^2+6^2}=10\ \Omega$, luego $I_A=240{,}2$ A.</p>$$P=3I_A^2R=3\cdot240{,}2^2\cdot8=1384\ \text{kW},\qquad Q=3I_A^2X=3\cdot240{,}2^2\cdot6=1038\ \text{kvar}$$
+<p><b>b)</b> La carga y el generador forman un solo lazo por fase. La impedancia total es $(8+j6)+(0{,}1+j2{,}5)=8{,}1+j8{,}5=11{,}74\angle 46{,}38^\circ\ \Omega$:</p>$$E_A=I_A|Z_{total}|=240{,}2\cdot11{,}74=2820\ \text{V}$$
+<p>$\delta$ es la diferencia entre el ángulo de $Z_{total}$ y el de la carga: $46{,}38^\circ-36{,}87^\circ=9{,}51^\circ$.</p>
+<p><b>c)</b> Con $I_F$ y la velocidad fijas, $E_A$ no cambia. Sin corriente no hay caídas y los terminales quedan a $E_A$: $\sqrt3\cdot2820=4884$ V. Es una sobretensión del $17{,}4\,\%$ hasta que se reduzca $I_F$.</p>
+<p><b>d)</b> Lo que sigue fijo es $E_A$, no $V_\phi$:</p>$$I_A=\frac{E_A}{|10+0{,}1+j2{,}5|}=\frac{2820}{10{,}4}=271\ \text{A},\qquad V_T=\sqrt3\cdot10\cdot271=4694\ \text{V}$$
+<p><b>e)</b> Respecto del voltaje en vacío, la carga inductiva lo baja un $14{,}8\,\%$ y la resistiva solo un $3{,}89\,\%$. Con corriente en atraso, $jX_S\mathbf{I}_A$ apunta en parte en el sentido de $\mathbf{V}_\phi$ y se resta casi directamente de $E_A$. Con carga resistiva es <b>perpendicular</b> a $\mathbf{V}_\phi$: cambia sobre todo el ángulo $\delta$ y poco el módulo.</p></div></details>
 </article>
 <article class="ej" id="e12">
 <h3><span class="num">12</span> Análisis completo en condiciones nominales</h3>
-<p class="meta">Clases 18 y 19 · basado en Chapman 4-2</p>
+<p class="meta">Clases 18 y 19 · basado en Chapman, secciones 4.5 y 4.6</p>
 <div class="enun"><p>Un generador de $10$ MVA, $11$ kV, $50$ Hz, $6$ polos, conectado en Y, tiene $X_S=9\ \Omega$ y $R_A=0{,}12\ \Omega$ por fase. Las pérdidas mecánicas son de $95$ kW y las del núcleo de $70$ kW. Opera a valores nominales con factor de potencia $0{,}85$ en atraso.</p>
 <ol type="a"><li>Calcule $\mathbf{E}_A$ y $\delta$ considerando $R_A$.</li><li>Dibuje el diagrama fasorial.</li><li>Calcule la potencia convertida con $P_{conv}=3E_AI_A\cos\gamma$ y compruébela sumando las pérdidas en el cobre a la salida.</li>
 <li>Calcule la eficiencia y el par de la máquina motriz.</li><li>Calcule la potencia con la fórmula aproximada $\dfrac{3V_\phi E_A}{X_S}\text{sen}\,\delta$ y el error respecto de la salida real.</li></ol></div>
