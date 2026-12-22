@@ -10,6 +10,14 @@ Material de apoyo del curso *Máquinas Eléctricas – Conversión de Energía E
 
 Las figuras (algunas animadas) están en la carpeta `img/` de cada síntesis.
 
+## Guías de ejercicios
+
+Una guía por evaluación, ordenada de lo más básico a lo más difícil. La respuesta y el desarrollo de cada ejercicio están ocultos, y varios desarrollos incluyen animaciones. Se abren en el navegador:
+
+- 📘 [PEP1](https://baumnaranjo.github.io/maquinas-electricas/guias/pep1.html) — 15 ejercicios de circuitos magnéticos, ley de Faraday y transformador monofásico.
+- 📘 [PEP2](https://baumnaranjo.github.io/maquinas-electricas/guias/pep2.html) — 16 ejercicios de transformadores trifásicos y máquina de inducción.
+- 📘 [PEP3](https://baumnaranjo.github.io/maquinas-electricas/guias/pep3.html) — 14 ejercicios de generador síncrono.
+
 ## Ruletas de ejercicios
 
 Una ruleta por evaluación, con preguntas de concepto y de cálculo (los datos cambian en cada giro) y soluciones en LaTeX. Funcionan en el navegador:

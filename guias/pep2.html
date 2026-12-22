@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía de ejercicios PEP2 · Máquinas Eléctricas</title>
+<link rel="stylesheet" href="../tombola/katex/katex.min.css">
+<link rel="stylesheet" href="guia.css">
+</head>
+<body>
+<nav class="top"><a href="index.html">Guías</a> <a href="pep1.html">PEP1</a> <a href="pep3.html">PEP3</a> <a href="../tombola/pep2.html">Ruleta PEP2</a> <a href="https://github.com/baumnaranjo/maquinas-electricas/blob/main/PEP2-trafos-e-induccion/Sintesis_PEP2_Trafos_Trifasicos_e_Induccion.md">Síntesis PEP2</a></nav>
+<header>
+<h1>Guía de ejercicios PEP2</h1>
+<p class="sub">Transformadores trifásicos y máquina de inducción (Clases 9 a 16)</p>
+<p>Intente cada ejercicio antes de abrir la solución: primero compare su <b>respuesta</b> y, si no coincide, abra el <b>desarrollo</b>. Los cálculos usan todos los decimales y se muestran con cuatro cifras.</p>
+<div class="barra"><a href="#básico">Básico</a><a href="#intermedio">Intermedio</a><a href="#avanzado">Avanzado</a><button type="button" id="todo">Abrir todas las soluciones</button></div>
+</header>
+<main>
+<section class="nivel n-b" id="básico">
+<h2>Básico <small>6 ejercicios. Conceptos y una sola fórmula por paso.</small></h2>
+<article class="ej" id="e1">
+<h3><span class="num">1</span> Voltajes y corrientes en una conexión ΔY</h3>
+<p class="meta">Clase 9 · basado en Chapman, sección 2.10</p>
+<div class="enun"><p>Un transformador de distribución trifásico de $300$ kVA y $13{,}2$ kV / $380$ V está conectado en $\Delta$ en alta tensión y en Y en baja. Calcule:</p>
+<ol type="a"><li>el voltaje de fase en cada lado,</li><li>la relación de vueltas $a$ de cada fase,</li><li>las corrientes nominales de línea y de fase en ambos lados,</li><li>¿por qué se elige Y en el lado de baja?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $13\,200$ V y $219{,}4$ V. b) $a=60{,}17$. c) AT: línea $13{,}12$ A, fase $7{,}576$ A. BT: $455{,}8$ A en línea y fase. d) Para tener neutro.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p><b>a)</b> En $\Delta$ el devanado ve el voltaje de línea: $V_{\phi1}=13\,200$ V. En Y ve el de línea dividido por $\sqrt3$: $V_{\phi2}=\dfrac{380}{\sqrt3}=219{,}4$ V.</p>
+<p><b>b)</b> La relación de vueltas usa voltajes <b>de fase</b>: $a=\dfrac{13\,200}{219{,}4}=60{,}17$. Note que no es $13200/380=34{,}74$.</p>
+<p><b>c)</b> $I_L=\dfrac{S}{\sqrt3V_L}$ en ambos lados:</p>$$I_{L1}=\frac{300\,000}{\sqrt3\cdot13\,200}=13{,}12\ \text{A},\qquad I_{L2}=\frac{300\,000}{\sqrt3\cdot380}=455{,}8\ \text{A}$$
+<p>En $\Delta$, $I_{\phi1}=I_{L1}/\sqrt3=7{,}576$ A. En Y, $I_{\phi2}=I_{L2}$. Comprobación: $I_{\phi2}/I_{\phi1}=60{,}17=a$.</p>
+<p><b>d)</b> Los consumos necesitan <b>neutro</b> para disponer de $220$ V fase-neutro además de $380$ V entre fases.</p></div></details>
+</article>
+<article class="ej" id="e2">
+<h3><span class="num">2</span> Qué conexión conviene</h3>
+<p class="meta">Clase 9 · ejercicio propio</p>
+<div class="enun"><p>Elija la conexión (YY, Y$\Delta$, $\Delta$Y o $\Delta\Delta$, primario primero) y justifique:</p>
+<ol type="a"><li>Elevar de $13{,}8$ kV a $220$ kV a la salida de una central.</li><li>Bajar de $110$ kV a $12$ kV en una subestación.</li><li>Unir dos sistemas de $220$ kV y $110$ kV.</li><li>Alimentar una planta industrial de $6{,}6$ kV a $3{,}3$ kV sin necesidad de neutro.</li></ol>
+<p>Además, ¿en cuáles de ellas los voltajes de línea del primario y del secundario quedan desfasados?</p></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $\Delta$Y. b) Y$\Delta$. c) YY. d) $\Delta\Delta$. Hay desfase en a) y b).</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p>La regla es una sola: <b>Y en alta tensión</b>, porque cada devanado soporta solo $V_L/\sqrt3$, y <b>$\Delta$ en tensión baja</b>, porque cada devanado conduce solo $I_L/\sqrt3$.</p>
+<p><b>a)</b> $\Delta$Y, la elevadora típica. <b>b)</b> Y$\Delta$, la reductora típica. <b>c)</b> YY, porque ambos lados superan los $30$ kV. <b>d)</b> $\Delta\Delta$, porque ambos lados están bajo $30$ kV y no se pide neutro.</p>
+<p>En las conexiones mixtas (Y$\Delta$ y $\Delta$Y) aparece un desfase de $30^\circ$, o un múltiplo impar de $30^\circ$ según el grupo.</p></div></details>
+</article>
+<article class="ej" id="e3">
+<h3><span class="num">3</span> Leer un grupo de conexión</h3>
+<p class="meta">Clase 10 · ejercicio propio</p>
+<div class="enun"><p>El voltaje fase-neutro de alta tensión es $V_{a'}=63{,}5\angle0^\circ$ kV y el módulo del voltaje fase-neutro de baja tensión es $7{,}62$ kV. Para cada transformador indique las conexiones de AT y BT, cuánto atrasa la baja respecto de la alta y el fasor $V_{a''}$.</p>
+<ol type="a"><li>Yy0</li><li>Yd1</li><li>Yd5</li><li>Dy11</li><li>¿Puede existir un Yy3?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $7{,}62\angle0^\circ$. b) $7{,}62\angle-30^\circ$. c) $7{,}62\angle-150^\circ$. d) $7{,}62\angle-330^\circ=7{,}62\angle30^\circ$ kV. e) No.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><p>Mayúscula: conexión de AT. Minúscula: conexión de BT. El número por $30^\circ$ es cuánto <b>atrasa la BT</b> respecto de la AT. En el reloj, la AT apunta a las 12 y la BT a la hora indicada.</p>
+<figure class="anim" data-anim="reloj"><figcaption>Elija la hora: el fasor de baja tensión apunta a esa hora del reloj.</figcaption></figure>
+<p><b>a)</b> Y–y, $0^\circ$. <b>b)</b> Y–d, $30^\circ$. <b>c)</b> Y–d, $5\cdot30=150^\circ$. <b>d)</b> D–y, $11\cdot30=330^\circ$ de atraso, que equivale a $30^\circ$ de <b>adelanto</b>.</p>
+<p><b>e)</b> No. Las conexiones iguales (Yy y Dd) solo dan números <b>pares</b>; las mixtas (Yd y Dy) solo dan <b>impares</b>.</p></div></details>
+</article>
+<article class="ej" id="e4">
+<h3><span class="num">4</span> Campo magnético giratorio</h3>
+<p class="meta">Clase 12 · basado en las preguntas del cap. 3 de Chapman</p>
+<div class="enun"><p>Un estator trifásico se alimenta con corrientes equilibradas de $50$ Hz.</p>
+<ol type="a"><li>Calcule la velocidad del campo para $2$, $4$, $6$ y $8$ polos.</li><li>Si el campo máximo de una sola fase es $0{,}6$ T, ¿cuánto vale el campo resultante y cómo cambia en el tiempo?</li>
+<li>¿Qué ocurre al intercambiar dos de los tres conductores de alimentación?</li><li>¿Cuánto demora el campo de la máquina de $4$ polos en dar una vuelta?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $3000$, $1500$, $1000$ y $750$ r/min. b) $0{,}9$ T, constante en módulo. c) Gira en sentido contrario. d) $40$ ms.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><p><b>a)</b> $n_s=\dfrac{120f}{P}$: $\dfrac{6000}{2}=3000$, $\dfrac{6000}{4}=1500$, $\dfrac{6000}{6}=1000$ y $\dfrac{6000}{8}=750$ r/min.</p>
+<p><b>b)</b> $B_{neto}=1{,}5\,B_{máx}=1{,}5\cdot0{,}6=0{,}9$ T. El módulo es <b>constante</b>; lo que cambia es la dirección.</p>
+<figure class="anim" data-anim="campo"><figcaption>Los tres campos de fase solo crecen y se achican sobre su eje, pero su suma gira con módulo constante. Pruebe a intercambiar dos fases.</figcaption></figure>
+<p><b>c)</b> Se invierte la secuencia y el campo <b>gira al revés</b>. Así se cambia el sentido de giro de un motor trifásico.</p>
+<p><b>d)</b> A $1500$ r/min $=25$ vueltas por segundo, una vuelta toma $1/25=40$ ms, es decir, <b>dos</b> ciclos eléctricos de $20$ ms.</p></div></details>
+</article>
+<article class="ej" id="e5">
+<h3><span class="num">5</span> Deslizamiento y frecuencia del rotor</h3>
+<p class="meta">Clase 13 · basado en Chapman 6-1 y 6-3</p>
+<div class="enun"><p>Un motor de inducción de $50$ Hz gira a $995$ r/min casi sin carga y a $955$ r/min a plena carga.</p>
+<ol type="a"><li>¿Cuántos polos tiene?</li><li>Calcule el deslizamiento a plena carga.</li><li>Calcule la frecuencia de las corrientes del rotor a plena carga y en el instante de partida.</li><li>¿A qué velocidad gira el campo del rotor respecto del rotor, y respecto del estator?</li><li>¿Por qué no puede girar a $1000$ r/min por sí solo?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $6$ polos. b) $4{,}5\,\%$. c) $2{,}25$ Hz y $50$ Hz. d) $45$ r/min y $1000$ r/min. e) Porque no habría par.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p><b>a)</b> En vacío gira casi a la velocidad síncrona. La más cercana por arriba es $1000$ r/min: $P=\dfrac{120\cdot50}{1000}=6$ polos.</p>
+<p><b>b)</b> $s=\dfrac{n_s-n_m}{n_s}=\dfrac{1000-955}{1000}=0{,}045=4{,}5\,\%$.</p>
+<p><b>c)</b> $f_r=s f$: a plena carga $0{,}045\cdot50=2{,}25$ Hz. En la partida $s=1$ y $f_r=50$ Hz.</p>
+<p><b>d)</b> Respecto del rotor: $n=\dfrac{120f_r}{P}=\dfrac{120\cdot2{,}25}{6}=45$ r/min. Respecto del estator: $955+45=1000$ r/min. Los dos campos giran juntos, y por eso el par es constante.</p>
+<p><b>e)</b> A $1000$ r/min no hay movimiento relativo entre el campo y las barras. Sin él no hay voltaje inducido, ni corriente, ni <b>par</b>, y el roce frena el rotor.</p></div></details>
+</article>
+<article class="ej" id="e6">
+<h3><span class="num">6</span> Interpretar la placa de un motor</h3>
+<p class="meta">Clases 13, 14 y 16 · ejercicio propio</p>
+<div class="enun"><p>La placa de un motor trifásico dice: $2{,}2$ kW, $1430$ r/min, $50$ Hz, $\Delta/\text{Y}$ $220/380$ V, $8{,}7/5{,}0$ A, $\cos\varphi=0{,}81$. La red disponible es de $380$ V entre fases.</p>
+<ol type="a"><li>¿En qué conexión se instala y qué corriente de línea toma?</li><li>Calcule el número de polos y el deslizamiento nominal.</li><li>Calcule el par en el eje.</li><li>Calcule la potencia de entrada y la eficiencia.</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) En Y, $5{,}0$ A. b) $4$ polos, $s=4{,}667\,\%$. c) $14{,}69$ N·m. d) $2666$ W y $\eta=82{,}53\,\%$.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p><b>a)</b> Cada devanado soporta $220$ V. Con $380$ V entre fases hay que conectar en <b>Y</b>, porque $380/\sqrt3\approx220$ V. La corriente de línea es $5{,}0$ A.</p>
+<p><b>b)</b> La velocidad síncrona más cercana por arriba es $1500$ r/min: <b>4 polos</b>. $s=\dfrac{1500-1430}{1500}=4{,}667\,\%$.</p>
+<p><b>c)</b> La potencia de placa es la <b>mecánica en el eje</b>. Con $\omega_m=1430\cdot\dfrac{2\pi}{60}=149{,}7$ rad/s: $\tau=\dfrac{2200}{149{,}7}=14{,}69$ N·m.</p>
+<p><b>d)</b> $P_{ent}=\sqrt3V_LI_L\cos\varphi=\sqrt3\cdot380\cdot5\cdot0{,}81=2666$ W, y $\eta=\dfrac{2200}{2666}=82{,}53\,\%$.</p></div></details>
+</article>
+</section>
+<section class="nivel n-i" id="intermedio">
+<h2>Intermedio <small>5 ejercicios. Hay que combinar dos o más ideas.</small></h2>
+<article class="ej" id="e7">
+<h3><span class="num">7</span> Por unidad y regulación de un transformador Dy</h3>
+<p class="meta">Clase 11 · basado en Chapman 2-11</p>
+<div class="enun"><p>Un transformador trifásico $\Delta$Y de $1$ MVA y $13{,}2$ kV / $400$ V tiene una impedancia serie de $0{,}012+j0{,}055$ pu en su propia base.</p>
+<ol type="a"><li>Calcule la impedancia por fase en ohms, referida al lado de alta (en $\Delta$) y al de baja (en Y).</li><li>Calcule la regulación a plena carga con factor de potencia $0{,}85$ en atraso.</li><li>Repita para $0{,}85$ en adelanto.</li><li>¿Qué voltaje de línea hay que aplicar en alta para tener $400$ V en la carga del caso b)?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $6{,}273+j28{,}75\ \Omega$ y $1{,}92+j8{,}8\ \text{m}\Omega$. b) $4\,\%$. c) $-1{,}73\,\%$. d) $13{,}73$ kV.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p><b>a)</b> En $\Delta$ el voltaje de fase es el de línea, y la potencia por fase es $S/3$:</p>$$Z_{base,1}=\frac{3V_{\phi1}^2}{S}=\frac{3\cdot13\,200^2}{10^6}=522{,}7\ \Omega,\qquad Z_{base,2}=\frac{V_{L2}^2}{S}=\frac{400^2}{10^6}=0{,}16\ \Omega$$
+<p>Multiplicando por $0{,}012+j0{,}055$: $6{,}273+j28{,}75\ \Omega$ en alta y $0{,}00192+j0{,}0088\ \Omega$ en baja.</p>
+<p><b>b)</b> A plena carga y voltaje nominal, $V_2=1\angle0^\circ$ e $I=1\angle-31{,}79^\circ$ pu:</p>$$V_1=1+(0{,}012+j0{,}055)(1\angle-31{,}79^\circ)=1{,}04\angle 2{,}23^\circ\ \text{pu}$$
+<p>$\text{Reg}=\dfrac{1{,}04-1}{1}\cdot100=4\,\%$.</p>
+<p><b>c)</b> Con $I=1\angle31{,}79^\circ$: $V_1=0{,}9827\angle 3{,}10^\circ$ pu, y la regulación es $-1{,}73\,\%$. Es <b>negativa</b>: con carga capacitiva el secundario sube al cargar.</p>
+<p><b>d)</b> $1{,}04\cdot13{,}2=13{,}73$ kV. En por unidad no hizo falta la relación de vueltas ni distinguir $\Delta$ de Y.</p></div></details>
+</article>
+<article class="ej" id="e8">
+<h3><span class="num">8</span> Cambio de base con una carga conocida</h3>
+<p class="meta">Clase 11 · basado en Fitzgerald, cap. 2 (sistema por unidad)</p>
+<div class="enun"><p>Un transformador trifásico de $500$ kVA y $12$ kV / $400$ V tiene una impedancia de $0{,}015+j0{,}06$ pu en su propia base. Alimenta una carga de $320$ kW con factor de potencia $0{,}8$ en atraso, cuyo voltaje es de $390$ V. Trabaje en una base común de $1$ MVA y $400$ V en el lado de baja.</p>
+<ol type="a"><li>Convierta la impedancia del transformador a la base común.</li><li>Exprese en pu el voltaje, la potencia y la corriente de la carga.</li><li>Calcule el voltaje de línea en el lado de $12$ kV.</li><li>Calcule la potencia activa y el factor de potencia vistos desde el lado de alta.</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $0{,}03+j0{,}12$ pu. b) $V=0{,}975$, $P=0{,}32$, $I=0{,}4103\angle -36{,}87^\circ$ pu. c) $12{,}18$ kV. d) $325$ kW y $fp=0{,}781$ en atraso.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p><b>a)</b> El voltaje base no cambia, solo la potencia:</p>$$Z_{nueva}=Z_{vieja}\cdot\frac{S_{nueva}}{S_{vieja}}=(0{,}015+j0{,}06)\cdot\frac{1000}{500}=0{,}03+j0{,}12\ \text{pu}$$
+<p><b>b)</b> $V=\dfrac{390}{400}=0{,}975$ pu, $\;P=\dfrac{320}{1000}=0{,}32$ pu, y la corriente:</p>$$I=\frac{P}{V\cos\theta}=\frac{0{,}32}{0{,}975\cdot0{,}8}=0{,}4103\ \text{pu},\quad\text{con ángulo }-36{,}87^\circ$$
+<p><b>c)</b> $V_1=0{,}975+(0{,}03+j0{,}12)(0{,}4103\angle -36{,}87^\circ)=1{,}015\angle 1{,}81^\circ$ pu. En la base de alta ($12$ kV): $1{,}015\cdot12=12{,}18$ kV.</p>
+<p><b>d)</b> $S_1=V_1I^*=0{,}325+j0{,}2602$ pu, es decir $P_1=325$ kW y $fp=\cos(38{,}68^\circ)=0{,}781$ en atraso.</p>
+<p><b>Comprobación:</b> $I^2R=0{,}4103^2\cdot0{,}03=0{,}005049$ pu $=5{,}049$ kW, justo la diferencia con los $320$ kW.</p></div></details>
+</article>
+<article class="ej" id="e9">
+<h3><span class="num">9</span> Transformadores en paralelo con distinto grupo</h3>
+<p class="meta">Clase 10 · ejercicio propio</p>
+<div class="enun"><p>Dos transformadores de iguales voltajes nominales e impedancias en pu tienen sus primarios unidos a las mismas barras. El voltaje de línea del secundario es de $12$ kV.</p>
+<ol type="a"><li>Si A es Yd1 y B es Yd11, ¿qué voltaje aparece entre $a''_A$ y $a''_B$ antes de cerrar la conexión?</li><li>Si A es Dy11 y B es Yd3, ¿qué terminales deben unirse?</li><li>¿Se pueden poner en paralelo un Yd1 y un Yy0 cambiando el orden de los terminales?</li><li>Nombre las otras condiciones para el paralelo.</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $6{,}928$ kV. b) $a''_A$ con $c''_B$, $b''_A$ con $a''_B$ y $c''_A$ con $b''_B$. c) No. d) Mismos voltajes nominales, misma relación e impedancias en pu similares.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p><b>a)</b> $V_{a''}$ de A está en la 1 ($-30^\circ$) y el de B en las 11 ($+30^\circ$): los separan $60^\circ$. Con $V_{fn}=\dfrac{12}{\sqrt3}=6{,}928$ kV:</p>$$|\Delta V|=2V_{fn}\,\text{sen}\frac{60^\circ}{2}=V_{fn}=6{,}928\ \text{kV}$$<p>Cerrar así equivale a un cortocircuito.</p>
+<p><b>b)</b> En secuencia positiva $b$ atrasa $120^\circ$ (4 horas) a $a$, y $c$ atrasa 8 horas:</p>
+<table><tr><th></th><th>a''</th><th>b''</th><th>c''</th></tr><tr><th>A (Dy11)</th><td>11</td><td>3</td><td>7</td></tr><tr><th>B (Yd3)</th><td>3</td><td>7</td><td>11</td></tr></table>
+<p>Se unen los terminales que apuntan a la <b>misma hora</b>: $a''_A$–$c''_B$ (11), $b''_A$–$a''_B$ (3) y $c''_A$–$b''_B$ (7).</p>
+<p><b>c)</b> No. Cambiar el orden de los terminales mueve el fasor en pasos de 4 horas. De la hora 0 se llega a 4 y 8, nunca a la 1. Un grupo par y uno impar <b>nunca</b> coinciden.</p>
+<p><b>d)</b> Voltajes nominales primarios iguales, igual relación de transformación entre líneas e impedancias en pu (base propia) similares, para que la carga se reparta según la potencia de cada uno.</p></div></details>
+</article>
+<article class="ej" id="e10">
+<h3><span class="num">10</span> Flujo de potencia en un motor de inducción</h3>
+<p class="meta">Clase 14 · basado en Chapman 6-4 y 6-12</p>
+<div class="enun"><p>Un motor de $50$ Hz y $4$ polos toma $18{,}5$ kW de la red con un deslizamiento de $3{,}5\,\%$. Sus pérdidas son: cobre del estator $620$ W, núcleo $380$ W y mecánicas $290$ W. Calcule:</p>
+<ol type="a"><li>la potencia en el entrehierro,</li><li>las pérdidas en el cobre del rotor y la potencia convertida,</li><li>la potencia de salida y la eficiencia,</li><li>el par inducido y el par en el eje.</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $17{,}5$ kW. b) $612{,}5$ W y $16{,}89$ kW. c) $16{,}6$ kW y $89{,}72\,\%$. d) $111{,}4$ N·m y $109{,}5$ N·m.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><figure class="anim" data-anim="flujomi"><figcaption>Cambie el deslizamiento: la fracción $s$ de la potencia del entrehierro se vuelve calor en el rotor y el resto se convierte en potencia mecánica.</figcaption></figure>
+<p><b>a)</b> $P_{EH}=P_{ent}-P_{PCE}-P_{núcleo}=18\,500-620-380=17\,500$ W.</p>
+<p><b>b)</b> El deslizamiento reparte la potencia del entrehierro:</p>$$P_{PCR}=s\,P_{EH}=0{,}035\cdot17\,500=612{,}5\ \text{W},\qquad P_{conv}=(1-s)P_{EH}=16\,888\ \text{W}$$
+<p><b>c)</b> $P_{sal}=16\,888-290=16\,598$ W, $\;\eta=\dfrac{16\,598}{18\,500}\cdot100=89{,}72\,\%$.</p>
+<p><b>d)</b> $\omega_s=\dfrac{2\pi\cdot1500}{60}=157{,}1$ rad/s y $\omega_m=0{,}965\,\omega_s=151{,}6$ rad/s.</p>$$\tau_{ind}=\frac{P_{EH}}{\omega_s}=111{,}4\ \text{N·m},\qquad\tau_{carga}=\frac{P_{sal}}{\omega_m}=109{,}5\ \text{N·m}$$
+<p>La diferencia es el par que consumen las pérdidas mecánicas.</p></div></details>
+</article>
+<article class="ej" id="e11">
+<h3><span class="num">11</span> Parámetros a partir de los ensayos</h3>
+<p class="meta">Clase 15 · basado en Chapman, sección 6.11</p>
+<div class="enun"><p>Un motor conectado en Y de $400$ V y $50$ Hz se ensaya a frecuencia nominal. Los voltajes son de línea y las potencias trifásicas.</p>
+<table><tr><th>Ensayo</th><th>Voltaje</th><th>Corriente</th><th>Potencia</th></tr><tr><td>En vacío</td><td>400 V</td><td>9,5 A</td><td>960 W</td></tr><tr><td>Rotor bloqueado</td><td>72 V</td><td>30 A</td><td>1890 W</td></tr></table>
+<ol type="a"><li>Calcule $r_p$ y $X_m$.</li><li>Calcule $r_e$, $r_r'$, $X_e$ y $X_r'$ con la repartición en partes iguales.</li><li>¿Por qué se puede despreciar la rama serie en vacío y la rama paralela con el rotor bloqueado?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $r_p=166{,}7\ \Omega$ y $X_m=24{,}57\ \Omega$. b) $r_e=r_r'=0{,}35\ \Omega$ y $X_e=X_r'=0{,}5979\ \Omega$.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p>Primero, todo <b>por fase</b>: voltajes divididos por $\sqrt3$ y potencias divididas por $3$.</p>
+<p><b>a)</b> $V_1=\dfrac{400}{\sqrt3}=230{,}9$ V, $P_0=320$ W:</p>$$Q_0=\sqrt{(V_1I_0)^2-P_0^2}=\sqrt{(230{,}9\cdot9{,}5)^2-320^2}=2170\ \text{var}$$
+$$r_p=\frac{V_1^2}{P_0}=166{,}7\ \Omega,\qquad X_m=\frac{V_1^2}{Q_0}=24{,}57\ \Omega$$
+<p><b>b)</b> $V_{cc}=\dfrac{72}{\sqrt3}=41{,}57$ V, $P_{cc}=630$ W, $Q_{cc}=\sqrt{(41{,}57\cdot30)^2-630^2}=1076$ var:</p>$$R_{eq}=\frac{P_{cc}}{I^2}=0{,}7\ \Omega,\qquad X_{eq}=\frac{Q_{cc}}{I^2}=1{,}196\ \Omega$$
+<p>Repartiendo por mitades: $r_e=r_r'=0{,}35\ \Omega$ y $X_e=X_r'=0{,}5979\ \Omega$.</p>
+<figure class="fig"><img src="../PEP2-trafos-e-induccion/img/circuito_MI.svg" alt="Circuito equivalente por fase de la máquina de inducción"><figcaption>Circuito equivalente por fase.</figcaption></figure>
+<p><b>c)</b> En vacío $s\approx0$, así que $r_r'/s$ es enorme y por el rotor casi no circula corriente. La poca corriente de vacío casi no produce caída en la rama serie. Con el rotor bloqueado $s=1$: el voltaje es tan bajo que la rama paralela toma muy poca corriente frente a la nominal.</p></div></details>
+</article>
+</section>
+<section class="nivel n-a" id="avanzado">
+<h2>Avanzado <small>5 ejercicios. Problemas completos, del largo de una pregunta de evaluación.</small></h2>
+<article class="ej" id="e12">
+<h3><span class="num">12</span> Circuito equivalente completo</h3>
+<p class="meta">Clase 14 · basado en Chapman 6-5 y Fitzgerald 6.10</p>
+<div class="enun"><p>Un motor en Y de $400$ V, $50$ Hz y $4$ polos tiene, por fase y referidos al estator: $R_1=0{,}45\ \Omega$, $X_1=1{,}0\ \Omega$, $R_2=0{,}40\ \Omega$, $X_2=1{,}0\ \Omega$ y $X_M=32\ \Omega$. Las pérdidas mecánicas y del núcleo suman $420$ W y se descuentan juntas al final. Para $s=3\,\%$ calcule:</p>
+<ol type="a"><li>la impedancia de entrada por fase,</li><li>la corriente del estator y el factor de potencia,</li><li>las potencias de entrada, del entrehierro y convertida,</li><li>la potencia de salida y la eficiencia,</li><li>el par inducido y el par en el eje.</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $12{,}89\angle 29{,}39^\circ\ \Omega$. b) $17{,}92$ A, $fp=0{,}871$ en atraso. c) $10{,}82$, $10{,}38$ y $10{,}07$ kW. d) $9{,}653$ kW y $89{,}23\,\%$. e) $66{,}11$ y $63{,}35$ N·m.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><figure class="fig"><img src="../PEP2-trafos-e-induccion/img/circuito_MI.svg" alt="Circuito equivalente por fase de la máquina de inducción"><figcaption>Circuito equivalente por fase. Aquí las pérdidas del núcleo se agrupan con las mecánicas, así que no se usa $R_C$.</figcaption></figure>
+<p><b>a)</b> Rotor: $\dfrac{R_2}{s}+jX_2=\dfrac{0{,}40}{0{,}03}+j1=13{,}33+j1\ \Omega$. En paralelo con $jX_M$:</p>$$Z_f=\frac{(13{,}33+j1)(j32)}{13{,}33+j33}=10{,}78+j5{,}324\ \Omega$$
+$$Z_{ent}=0{,}45+j1+Z_f=11{,}23+j6{,}324=12{,}89\angle 29{,}39^\circ\ \Omega$$
+<p><b>b)</b> $V_\phi=\dfrac{400}{\sqrt3}=230{,}9$ V:</p>$$\mathbf{I}_1=\frac{230{,}9}{12{,}89\angle 29{,}39^\circ}=17{,}92\angle -29{,}39^\circ\ \text{A},\qquad fp=\cos(29{,}39^\circ)=0{,}871\text{ en atraso}$$
+<p><b>c)</b> $P_{ent}=3V_\phi I_1\cos\theta=10\,818$ W y $P_{PCE}=3I_1^2R_1=433{,}6$ W. Como el núcleo se descuenta al final:</p>$$P_{EH}=P_{ent}-P_{PCE}=10\,384\ \text{W},\qquad P_{conv}=(1-s)P_{EH}=10\,073\ \text{W}$$
+<p><b>Comprobación</b> con la corriente del rotor: $I_2=I_1\left|\dfrac{j32}{13{,}33+j33}\right|=16{,}11$ A, y $3I_2^2\dfrac{R_2}{s}=10\,384$ W.</p>
+<p><b>d)</b> $P_{sal}=10\,073-420=9652{,}7$ W y $\eta=89{,}23\,\%$.</p>
+<p><b>e)</b> $\tau_{ind}=\dfrac{P_{EH}}{\omega_s}=\dfrac{10\,384}{157{,}1}=66{,}11$ N·m y $\tau_{carga}=\dfrac{P_{sal}}{0{,}97\,\omega_s}=63{,}35$ N·m.</p></div></details>
+</article>
+<article class="ej" id="e13">
+<h3><span class="num">13</span> Curva par–velocidad: partida, voltaje y resistencia del rotor</h3>
+<p class="meta">Clase 16 · basado en Chapman 6-7 y 6-29</p>
+<div class="enun"><p>Use el motor del ejercicio 12, pero <b>desprecie la rama de magnetización</b>, como en la fórmula de par de la clase.</p>
+<ol type="a"><li>Calcule el par en la partida, con $s=20\,\%$ y con $s=3\,\%$.</li><li>¿Cuántas veces mayor es la corriente de partida que la corriente con $s=3\,\%$?</li><li>Un partidor suave aplica el $70\,\%$ del voltaje. ¿Cuánto valen ahora el par y la corriente de partida?</li><li>Si $R_2$ se duplica, ¿cuánto vale el par de partida a voltaje nominal?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $86{,}28$, $203{,}7$ y $70{,}01$ N·m. b) $6{,}41$ veces. c) $42{,}28$ N·m y $74{,}39$ A. d) $146{,}5$ N·m.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><p>Fórmula de la clase, con $X_1+X_2=2\ \Omega$ y $\omega_s=157{,}1$ rad/s:</p>$$I_2=\frac{V_\phi}{\sqrt{\left(R_1+\frac{R_2}{s}\right)^2+(X_1+X_2)^2}},\qquad\tau=\frac{3I_2^2R_2/s}{\omega_s}$$
+<p><b>a)</b></p><table><tr><th>$s$</th><th>$R_1+R_2/s$ [Ω]</th><th>$I_2$ [A]</th><th>$\tau$ [N·m]</th></tr><tr><td>$1$</td><td>$0{,}85$</td><td>$106{,}3$</td><td>$86{,}28$</td></tr><tr><td>$0{,}2$</td><td>$2{,}45$</td><td>$73{,}02$</td><td>$203{,}7$</td></tr><tr><td>$0{,}03$</td><td>$13{,}78$</td><td>$16{,}58$</td><td>$70{,}01$</td></tr></table>
+<figure class="anim" data-anim="parvel"><figcaption>Mueva el voltaje y la resistencia del rotor. El voltaje cambia la altura de toda la curva; $R_2$ corre el máximo hacia la partida sin cambiar su altura.</figcaption></figure>
+<p><b>b)</b> $\dfrac{106{,}3}{16{,}58}=6{,}41$. Por eso la partida directa exige tanto a la red.</p>
+<p><b>c)</b> El par depende de $V^2$ y la corriente de $V$: $\tau=0{,}7^2\cdot86{,}28=42{,}28$ N·m e $I=0{,}7\cdot106{,}3=74{,}39$ A. Se gana en corriente, pero se pierde la mitad del par.</p>
+<p><b>d)</b> Con $R_2=0{,}8\ \Omega$ y $s=1$: $I_2=\dfrac{230{,}9}{\sqrt{1{,}25^2+2^2}}=97{,}92$ A y $\tau=146{,}5$ N·m. El par <b>sube</b> $69{,}8\,\%$ aunque la corriente baja.</p></div></details>
+</article>
+<article class="ej" id="e14">
+<h3><span class="num">14</span> Resistencia externa en un rotor devanado</h3>
+<p class="meta">Clase 16 · basado en Chapman 6-8 y 6-27</p>
+<div class="enun"><p>Un motor de rotor devanado de $400$ V, $50$ Hz, $4$ polos, en Y, tiene $R_2=0{,}40\ \Omega$ y $X_1+X_2=2\ \Omega$ referidas al estator. Desprecie $R_1$ y la rama de magnetización.</p>
+<ol type="a"><li>Escriba el par en función de $x=R_2/s$ y encuentre el valor de $x$ que lo hace máximo.</li><li>Calcule el par máximo y el deslizamiento en que ocurre.</li><li>¿Qué resistencia externa por fase (referida al estator) hay que agregar para que el par máximo ocurra en la partida?</li>
+<li>Con la carga nominal el motor desarrolla su par con $s=4\,\%$. Si se deja conectada esa resistencia, ¿con qué deslizamiento entrega el mismo par y a qué velocidad gira?</li><li>¿Por qué se retira la resistencia una vez que el motor partió?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $x=X_1+X_2=2\ \Omega$. b) $254{,}6$ N·m con $s=20\,\%$. c) $1{,}6\ \Omega$. d) $s=20\,\%$, $1200$ r/min. e) Por las pérdidas en el rotor.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><p><b>a)</b> Con $R_1=0$ y $X=X_1+X_2$:</p>$$\tau=\frac{3V_\phi^2}{\omega_s}\cdot\frac{x}{x^2+X^2}=\frac{3V_\phi^2}{\omega_s}\cdot\frac{1}{x+X^2/x}$$
+<p>El par es máximo cuando el denominador $x+X^2/x$ es mínimo. Derivando: $1-X^2/x^2=0$, es decir $x=X$.</p>
+<p><b>b)</b> Reemplazando $x=X$:</p>$$\tau_{máx}=\frac{3V_\phi^2}{2\,\omega_sX}=\frac{3\cdot230{,}9^2}{2\cdot157{,}1\cdot2}=254{,}6\ \text{N·m},\qquad s=\frac{R_2}{X}=\frac{0{,}4}{2}=20\,\%$$
+<p>$\tau_{máx}$ <b>no depende de $R_2$</b>; el deslizamiento en que ocurre, sí.</p>
+<p><b>c)</b> Para $s=1$ se necesita $R_2+R_{ext}=X$, luego $R_{ext}=2-0{,}4=1{,}6\ \Omega$.</p>
+<figure class="anim" data-anim="rotordev"><figcaption>Agregue resistencia externa y observe cómo el máximo se desplaza hasta la partida.</figcaption></figure>
+<p><b>d)</b> El par depende solo de $x=R_2/s$. Para el mismo par, el cociente debe repetirse: $\dfrac{0{,}4}{0{,}04}=\dfrac{2}{s}$, de donde $s=0{,}20$. La velocidad baja de $1440$ a $1500(1-0{,}2)=1200$ r/min.</p>
+<p><b>e)</b> Las pérdidas en el circuito del rotor son $s\,P_{EH}$. Con $s=20\,\%$, un quinto de la potencia del entrehierro se pierde en calor, contra un $4\,\%$ sin la resistencia.</p></div></details>
+</article>
+<article class="ej" id="e15">
+<h3><span class="num">15</span> Fuera de la zona motora: generador y frenado</h3>
+<p class="meta">Clase 16 · basado en Fitzgerald 6.17</p>
+<div class="enun"><p>El motor del ejercicio 12 (sin rama de magnetización) opera ahora en dos situaciones extremas.</p>
+<ol type="a"><li>Una turbina eólica lo impulsa a $1545$ r/min. Calcule el deslizamiento, el par, la potencia mecánica que recibe y la potencia que entrega a la red. Ignore las pérdidas mecánicas y del núcleo.</li>
+<li>Gira a $1455$ r/min y de pronto se intercambian dos fases. Calcule el deslizamiento justo después del cambio, la corriente y el par.</li><li>En el caso b), ¿de dónde viene la energía que se disipa en el rotor?</li><li>¿Qué debe hacerse cuando el motor frenado llega a velocidad cero?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $s=-3\,\%$, $\tau=-79{,}9$ N·m, recibe $12{,}93$ kW y entrega $12{,}13$ kW. b) $s=1{,}97$, $109{,}8$ A y $46{,}72$ N·m de frenado. c) De la red y de la energía cinética. d) Desconectarlo.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><p><b>a)</b> $s=\dfrac{1500-1545}{1500}=-0{,}03$. Se usa la misma fórmula, con $R_2/s=-13{,}33\ \Omega$:</p>$$I_2=\frac{230{,}9}{\sqrt{(0{,}45-13{,}33)^2+2^2}}=17{,}71\ \text{A},\qquad\tau=\frac{3\cdot17{,}71^2\cdot(-13{,}33)}{157{,}1}=-79{,}9\ \text{N·m}$$
+<p>El signo negativo indica que el par se <b>opone</b> al giro: la turbina debe vencerlo. $P_{EH}=-12{,}55$ kW va del rotor al estator.</p>
+<p>Mecánica recibida: $|\tau|\,\omega_m=79{,}9\cdot1{,}03\cdot157{,}1=12{,}93$ kW. Entregada a la red: $12{,}55-3I_2^2R_1=12{,}13$ kW.</p>
+<p><b>b)</b> El campo ahora gira al revés: $n_s=-1500$ r/min respecto del sentido de giro del rotor.</p>$$s=\frac{-1500-1455}{-1500}=1{,}97$$
+<p>$I_2=\dfrac{230{,}9}{\sqrt{(0{,}45+0{,}203)^2+2^2}}=109{,}8$ A y $\tau=46{,}72$ N·m, en el sentido del campo, es decir, <b>frenando</b>.</p>
+<figure class="anim" data-anim="zonas"><figcaption>Recorra las tres zonas de la curva: frenado (s &gt; 1), motor (0 &lt; s &lt; 1) y generador (s &lt; 0).</figcaption></figure>
+<p><b>c)</b> $P_{EH}=7{,}339$ kW entra desde la red y el resto llega de la energía cinética. En total el rotor disipa $3I_2^2R_2=14{,}46$ kW: calienta mucho y no se puede mantener.</p>
+<p><b>d)</b> <b>Desconectarlo</b> al llegar a cero. Si no, parte en sentido contrario.</p></div></details>
+</article>
+<article class="ej" id="e16">
+<h3><span class="num">16</span> Variador de frecuencia o partidor suave</h3>
+<p class="meta">Clases 12 y 16 · basado en Fitzgerald 6.6 y Chapman 6-9</p>
+<div class="enun"><p>Una bomba usa un motor de $380$ V, $50$ Hz, $4$ polos, que a plena carga gira a $1455$ r/min. Se quiere que trabaje cerca de $900$ r/min durante la noche.</p>
+<ol type="a"><li>¿Un partidor suave permite esa operación? ¿Y un variador de frecuencia?</li><li>¿Qué frecuencia debe entregar el variador para que el campo gire a $900$ r/min, y con qué voltaje para mantener el flujo nominal?</li>
+<li>Si se mantiene $n_s-n_m$ igual que a plena carga, ¿a qué velocidad gira el motor y cuánto vale $s$? ¿Cambia la frecuencia del rotor?</li><li>¿Qué pasaría si se bajara la frecuencia a $30$ Hz sin bajar el voltaje?</li><li>¿Cuánto se reduce el par de partida si un partidor suave aplica la mitad del voltaje?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) Solo el variador. b) $30$ Hz y $228$ V. c) $855$ r/min, $s=5\,\%$; $f_r$ sigue en $1{,}5$ Hz. d) El núcleo se satura. e) A la cuarta parte.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p><b>a)</b> El partidor suave solo reduce el <b>voltaje</b> durante la partida; la velocidad síncrona no cambia. El variador cambia la <b>frecuencia</b> y con ella $n_s$.</p>
+<p><b>b)</b> $f=\dfrac{n_sP}{120}=\dfrac{900\cdot4}{120}=30$ Hz. El flujo es proporcional a $V/f$, así que se mantiene ese cociente:</p>$$V=380\cdot\frac{30}{50}=228\ \text{V}$$
+<p><b>c)</b> A plena carga $n_s-n_m=1500-1455=45$ r/min. Con el campo a $900$ r/min: $n_m=900-45=855$ r/min y $s=\dfrac{45}{900}=5\,\%$. La frecuencia del rotor es $f_r=sf=0{,}05\cdot30=1{,}5$ Hz, igual que antes ($0{,}03\cdot50=1{,}5$ Hz). Con el mismo flujo y la misma $f_r$ el par también es el mismo.</p>
+<p><b>d)</b> El flujo subiría en $\dfrac{50}{30}=1{,}67$ veces. El núcleo <b>se satura</b> y la corriente de magnetización crece mucho.</p>
+<p><b>e)</b> Con $\tau\propto V^2$: $0{,}5^2=0{,}25$, es decir, la <b>cuarta parte</b>. Sirve para bombas, pero no para cargas que exigen mucho par al partir.</p></div></details>
+</article>
+</section>
+</main>
+<footer><p>Los enunciados y los datos son propios. Cuando un ejercicio sigue la idea de un problema de un libro, se indica cuál: Chapman, <em>Máquinas eléctricas</em>, 5.ª ed.; Fitzgerald, Kingsley y Umans, <em>Electric Machinery</em>, 6.ª ed.</p></footer>
+<script src="../tombola/katex/katex.min.js"></script>
+<script src="../tombola/katex/auto-render.min.js"></script>
+<script src="guia.js"></script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía de ejercicios PEP3 · Máquinas Eléctricas</title>
+<link rel="stylesheet" href="../tombola/katex/katex.min.css">
+<link rel="stylesheet" href="guia.css">
+</head>
+<body>
+<nav class="top"><a href="index.html">Guías</a> <a href="pep1.html">PEP1</a> <a href="pep2.html">PEP2</a> <a href="../tombola/pep3.html">Ruleta PEP3</a> <a href="https://github.com/baumnaranjo/maquinas-electricas/blob/main/PEP3-generador-sincrono/Sintesis_PEP3_Generador_Sincrono.md">Síntesis PEP3</a></nav>
+<header>
+<h1>Guía de ejercicios PEP3</h1>
+<p class="sub">Generador síncrono (Clases 17 a 20)</p>
+<p>Intente cada ejercicio antes de abrir la solución: primero compare su <b>respuesta</b> y, si no coincide, abra el <b>desarrollo</b>. Los cálculos usan todos los decimales y se muestran con cuatro cifras.</p>
+<div class="barra"><a href="#básico">Básico</a><a href="#intermedio">Intermedio</a><a href="#avanzado">Avanzado</a><button type="button" id="todo">Abrir todas las soluciones</button></div>
+</header>
+<main>
+<section class="nivel n-b" id="básico">
+<h2>Básico <small>5 ejercicios. Conceptos y una sola fórmula por paso.</small></h2>
+<article class="ej" id="e1">
+<h3><span class="num">1</span> Velocidad, frecuencia y número de polos</h3>
+<p class="meta">Clase 17 · basado en Chapman 4-1</p>
+<div class="enun"><p>Un generador síncrono siempre entrega una frecuencia fijada por su velocidad y su número de polos.</p>
+<ol type="a"><li>La turbina de una central hidroeléctrica gira a $250$ r/min y la red es de $50$ Hz. ¿Cuántos polos tiene el generador?</li>
+<li>¿A qué velocidad gira un generador de $2$ polos conectado a la misma red?</li>
+<li>¿Qué frecuencia produce el generador de la parte a) si se acelera hasta $300$ r/min?</li>
+<li>¿Cuál de los dos usa rotor de polos salientes y cuál rotor cilíndrico?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $P=24$ polos. b) $n=3000$ r/min. c) $f=60$ Hz. d) El de 24 polos usa polos salientes; el de 2 polos, rotor cilíndrico.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><p>Todo sale de una sola relación:</p>$$n=\frac{120\,f}{P}$$
+<p><b>a)</b> $P=\dfrac{120f}{n}=\dfrac{120\cdot 50}{250}=24$ polos.</p>
+<p><b>b)</b> $n=\dfrac{120\cdot 50}{2}=3000$ r/min.</p>
+<p><b>c)</b> $f=\dfrac{nP}{120}=\dfrac{300\cdot 24}{120}=60$ Hz.</p>
+<p><b>d)</b> Las máquinas lentas (hidráulicas) necesitan muchos polos, y eso se construye con <b>polos salientes</b>. Las rápidas (turbinas de vapor), de 2 o 4 polos, llevan <b>rotor cilíndrico</b>, que resiste mejor la fuerza centrífuga.</p>
+<figure class="anim" data-anim="rotorgs"><figcaption>Cambie los polos y la velocidad. Cada par de polos que pasa frente a la bobina produce un ciclo completo de voltaje.</figcaption></figure></div></details>
+</article>
+<article class="ej" id="e2">
+<h3><span class="num">2</span> Cómo llega la corriente continua al rotor</h3>
+<p class="meta">Clase 17 · basado en las preguntas del cap. 4 de Chapman</p>
+<div class="enun"><p>Indique si cada afirmación es verdadera o falsa. Corrija las falsas.</p>
+<ol type="a"><li>El devanado de campo del generador síncrono se alimenta con corriente alterna.</li>
+<li>Los anillos rozantes están unidos eléctricamente al eje.</li>
+<li>En la excitatriz sin escobillas, el circuito de campo del excitador está en el estator y su armadura gira con el eje.</li>
+<li>El rectificador de la excitatriz sin escobillas está fijo en la carcasa.</li>
+<li>El campo magnético del rotor gira porque la corriente de campo es alterna.</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) F. b) F. c) V. d) F. e) F.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p><b>a) Falsa.</b> Se alimenta con corriente <b>continua</b>, para que el rotor sea un electroimán de polos fijos.</p>
+<p><b>b) Falsa.</b> Rodean el eje, pero están <b>aislados</b> de él. Cada extremo del devanado de campo va a un anillo.</p>
+<p><b>c) Verdadera.</b> Por eso basta una corriente continua pequeña en el estator para controlar la corriente de campo principal, sin contacto mecánico.</p>
+<p><b>d) Falsa.</b> El rectificador trifásico va <b>montado en el eje</b> y gira con él. Así entrega corriente continua directamente al campo principal.</p>
+<p><b>e) Falsa.</b> El campo es constante respecto del rotor. Gira porque <b>el rotor gira</b>, movido por la máquina motriz.</p></div></details>
+</article>
+<article class="ej" id="e3">
+<h3><span class="num">3</span> De qué depende el voltaje interno</h3>
+<p class="meta">Clase 18 · basado en Fitzgerald 5.4</p>
+<div class="enun"><p>Un generador de $4$ polos produce en vacío $E_A=3810$ V por fase a $1500$ r/min.</p>
+<ol type="a"><li>¿Qué frecuencia entrega?</li><li>La velocidad baja a $1350$ r/min con la misma corriente de campo. Calcule $E_A$ y la frecuencia.</li>
+<li>De vuelta a $1500$ r/min, el flujo sube un $10\,\%$. Calcule $E_A$ y la frecuencia.</li>
+<li>¿Por qué un $10\,\%$ más de corriente de campo no siempre da un $10\,\%$ más de flujo?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $50$ Hz. b) $E_A=3429$ V y $45$ Hz. c) $E_A=4191$ V y $50$ Hz. d) Por la saturación del núcleo.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p>El voltaje interno es proporcional al flujo y a la velocidad:</p>$$E_A=K\,\phi\,\omega$$
+<p><b>a)</b> $f=\dfrac{nP}{120}=\dfrac{1500\cdot 4}{120}=50$ Hz.</p>
+<p><b>b)</b> Con $\phi$ constante, $E_A$ cambia igual que la velocidad:</p>$$E_A=3810\cdot\frac{1350}{1500}=3429\ \text{V},\qquad f=\frac{1350\cdot 4}{120}=45\ \text{Hz}$$
+<p><b>c)</b> Con $\omega$ constante, $E_A$ cambia igual que el flujo: $E_A=1{,}1\cdot 3810=4191$ V. La frecuencia no cambia, porque solo depende de la velocidad: $50$ Hz.</p>
+<p><b>d)</b> La relación entre $I_F$ y $\phi$ sigue la curva de magnetización. Es recta al principio y se aplana cuando el núcleo <b>se satura</b>.</p></div></details>
+</article>
+<article class="ej" id="e4">
+<h3><span class="num">4</span> Datos de placa: de línea a fase</h3>
+<p class="meta">Clases 18 y 19 · ejercicio propio</p>
+<div class="enun"><p>Un generador trifásico conectado en Y tiene en su placa $6$ MVA, $6{,}3$ kV y factor de potencia $0{,}8$ en atraso. Calcule en condiciones nominales:</p>
+<ol type="a"><li>el voltaje de fase $V_\phi$,</li><li>la corriente de armadura $I_A$ (módulo y ángulo respecto de $V_\phi$),</li><li>las potencias activa y reactiva.</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $V_\phi=3637$ V. b) $I_A=549{,}9\angle -36{,}87^\circ$ A. c) $P=4{,}8$ MW y $Q=3{,}6$ Mvar.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p>El voltaje y la potencia de placa son <b>de línea</b> y <b>trifásica</b>. El circuito equivalente trabaja <b>por fase</b>.</p>
+<p><b>a)</b> En Y: $V_\phi=\dfrac{V_T}{\sqrt3}=\dfrac{6300}{\sqrt3}=3637$ V.</p>
+<p><b>b)</b> En Y la corriente de línea es la de fase:</p>$$I_A=\frac{S}{\sqrt3\,V_T}=\frac{6\cdot10^6}{\sqrt3\cdot 6300}=549{,}9\ \text{A}$$
+<p>El ángulo es $-\cos^{-1}(0{,}8)=-36{,}87^\circ$, negativo porque la corriente atrasa.</p>
+<p><b>c)</b> $P=S\cos\theta=6\cdot 0{,}8=4{,}8$ MW y $Q=S\,\text{sen}\,\theta=6\cdot 0{,}6=3{,}6$ Mvar.</p></div></details>
+</article>
+<article class="ej" id="e5">
+<h3><span class="num">5</span> Lectura de diagramas fasoriales</h3>
+<p class="meta">Clase 18 · basado en las preguntas 4-2 a 4-4 de Chapman</p>
+<div class="enun"><p>Un generador con $R_A$ despreciable mantiene fijos $V_\phi$ e $I_A$ (módulos) y cambia solo el factor de potencia de la carga: unitario, $0{,}8$ en atraso y $0{,}8$ en adelanto.</p>
+<ol type="a"><li>Ordene los tres casos de mayor a menor $E_A$ necesario.</li><li>¿Cuál exige más corriente de campo?</li>
+<li>Si $I_F$ y la velocidad quedan fijas y se conecta una carga inductiva, ¿el voltaje en terminales sube o baja?</li><li>¿Cómo se devuelve el voltaje a su valor sin cambiar la frecuencia?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) Atraso, unitario, adelanto. b) La carga en atraso. c) Baja. d) Aumentando $I_F$, con la velocidad constante.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><p>Con $R_A\approx0$: $\;\mathbf{E}_A=\mathbf{V}_\phi+jX_S\mathbf{I}_A$.</p>
+<p><b>a)</b> El fasor $jX_S\mathbf{I}_A$ va $90^\circ$ adelantado respecto de $\mathbf{I}_A$. Con corriente en atraso apunta en parte en el mismo sentido que $\mathbf{V}_\phi$ y alarga $\mathbf{E}_A$. Con corriente en adelanto apunta en parte en sentido contrario y la acorta. Por eso: <b>atraso &gt; unitario &gt; adelanto</b>.</p>
+<p><b>b)</b> $E_A$ depende del flujo, y el flujo de $I_F$: la carga <b>en atraso</b> necesita más corriente de campo.</p>
+<p><b>c)</b> Es lo mismo mirado al revés: con $E_A$ fijo, la carga inductiva hace que $V_\phi$ <b>baje</b>.</p>
+<p><b>d)</b> Se <b>aumenta $I_F$</b>. La velocidad no se toca, porque fija la frecuencia.</p>
+<figure class="anim" data-anim="fasorgs"><figcaption>Mueva el factor de potencia y observe cuánto debe crecer o achicarse $E_A$ para mantener $V_\phi$.</figcaption></figure></div></details>
+</article>
+</section>
+<section class="nivel n-i" id="intermedio">
+<h2>Intermedio <small>5 ejercicios. Hay que combinar dos o más ideas.</small></h2>
+<article class="ej" id="e6">
+<h3><span class="num">6</span> Voltaje interno para tres factores de potencia</h3>
+<p class="meta">Clase 18 · basado en Chapman 4-7</p>
+<div class="enun"><p>El generador del ejercicio 4 ($6$ MVA, $6{,}3$ kV, Y) tiene $X_S=4\ \Omega$ por fase y $R_A$ despreciable. Entrega su corriente nominal a voltaje nominal. Calcule $\mathbf{E}_A$ y el ángulo de par $\delta$ con factor de potencia</p>
+<ol type="a"><li>$0{,}8$ en atraso,</li><li>unitario,</li><li>$0{,}8$ en adelanto.</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $5260\angle 19{,}54^\circ$ V. b) $4251\angle 31{,}16^\circ$ V. c) $2910\angle 37{,}21^\circ$ V.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><figure class="fig"><img src="../PEP3-generador-sincrono/img/circuito_equivalente.svg" alt="Circuito equivalente por fase del generador síncrono"><figcaption>Circuito equivalente por fase. Aquí $R_A=0$.</figcaption></figure>
+<p>Datos por fase: $V_\phi=3637\angle0^\circ$ V e $I_A=549{,}9$ A. La caída en la reactancia tiene siempre el mismo módulo: $X_SI_A=4\cdot549{,}9=2199$ V. Solo cambia su dirección.</p>
+<p><b>a)</b> $\mathbf{E}_A=3637+j4\,(549{,}9\angle-36{,}87^\circ)=4957+j1760=5260\angle 19{,}54^\circ$ V</p>
+<p><b>b)</b> $\mathbf{E}_A=3637+j4\,(549{,}9\angle0^\circ)=3637+j2199=4251\angle 31{,}16^\circ$ V</p>
+<p><b>c)</b> $\mathbf{E}_A=3637+j4\,(549{,}9\angle36{,}87^\circ)=2318+j1760=2910\angle 37{,}21^\circ$ V</p>
+<p><b>Comprobación:</b> en los tres casos $E_A\,\text{sen}\,\delta=X_SI_A\cos\theta$. En a) $5260\cdot\text{sen}(19{,}54^\circ)=1760$ V y $2199\cdot0{,}8=1760$ V.</p></div></details>
+</article>
+<article class="ej" id="e7">
+<h3><span class="num">7</span> Ensayos de circuito abierto, cortocircuito y CC</h3>
+<p class="meta">Clase 19 · basado en Chapman 4-14 y Fitzgerald 5.9</p>
+<div class="enun"><p>A un generador de $500$ kVA, $3{,}3$ kV, conectado en Y, se le hacen los tres ensayos a velocidad nominal. En la prueba de CC se aplican $12$ V entre dos terminales y circulan $20$ A.</p>
+<table><tr><th>Corriente de campo $I_F$ [A]</th><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td></tr>
+<tr><th>Voltaje de línea en vacío [V]</th><td>950</td><td>1900</td><td>2700</td><td>3300</td><td>3700</td></tr>
+<tr><th>Corriente de cortocircuito [A]</th><td>37</td><td>74</td><td>111</td><td>148</td><td>185</td></tr></table>
+<ol type="a"><li>Calcule $R_A$.</li><li>Calcule $X_S$ aproximada con $I_F=2$ A y con $I_F=8$ A.</li><li>¿Por qué no dan lo mismo, y cuál usaría para operar a voltaje nominal?</li><li>¿Cuánto error comete al despreciar $R_A$ en el segundo caso?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $R_A=0{,}3\ \Omega$. b) $X_S=14{,}82\ \Omega$ y $X_S=12{,}87\ \Omega$. c) Por la saturación; se usa $12{,}87\ \Omega$. d) Menos de $0{,}1\,\%$.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><p><b>a)</b> En Y, la corriente continua atraviesa <b>dos</b> fases en serie:</p>$$R_A=\frac{V_{CC}}{2I_{CC}}=\frac{12}{2\cdot20}=0{,}3\ \Omega$$
+<p><b>b)</b> Para una misma $I_F$, el ensayo en vacío entrega $E_A$ y el de cortocircuito entrega $I_A$. Hay que pasar el voltaje a <b>fase</b>:</p>
+$$X_S\approx\frac{V_{T,ca}/\sqrt3}{I_{A,cc}}$$
+<p>$I_F=2$ A: $\dfrac{950/\sqrt3}{37}=14{,}82\ \Omega$. $\qquad I_F=8$ A: $\dfrac{3300/\sqrt3}{148}=12{,}87\ \Omega$.</p>
+<figure class="anim" data-anim="occ"><figcaption>Deslice $I_F$. La curva de cortocircuito es recta, pero la de vacío se dobla: por eso el cociente $X_S$ baja al saturarse el núcleo.</figcaption></figure>
+<p><b>c)</b> En cortocircuito el flujo neto es pequeño y no hay saturación: $I_A$ crece en línea recta. En vacío, sobre unos $4$ A, el núcleo empieza a saturarse y el voltaje crece menos. Para operar a voltaje nominal ($3300$ V) corresponde el valor obtenido con $I_F=8$ A.</p>
+<p><b>d)</b> Sin despreciar $R_A$: $X_S=\sqrt{(E_A/I_A)^2-R_A^2}=\sqrt{12{,}87^2-0{,}3^2}=12{,}87\ \Omega$. La diferencia es de $0{,}03\,\%$, por eso la clase usa la forma aproximada.</p></div></details>
+</article>
+<article class="ej" id="e8">
+<h3><span class="num">8</span> Del eje a la red: flujo de potencia y eficiencia</h3>
+<p class="meta">Clase 19 · basado en Chapman 4-2 f) y 4-4 a)</p>
+<div class="enun"><p>Un generador de $2$ MVA, $3{,}3$ kV, $50$ Hz, $4$ polos, conectado en Y, tiene $R_A=0{,}08\ \Omega$ por fase. Sus pérdidas son: fricción y ventilación $22$ kW, núcleo $18$ kW y misceláneas $5$ kW. Entrega potencia nominal con factor de potencia $0{,}85$ en atraso. Calcule:</p>
+<ol type="a"><li>la potencia de salida y las pérdidas en el cobre,</li><li>la potencia convertida y la potencia de entrada,</li><li>la eficiencia,</li><li>el par aplicado por la máquina motriz y el par inducido.</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $1700$ kW y $29{,}38$ kW. b) $P_{conv}=1729$ kW y $P_{ent}=1774$ kW. c) $\eta=95{,}81\,\%$. d) $\tau_{ap}=11{,}3$ kN·m y $\tau_{ind}=11{,}01$ kN·m.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><p>Se recorre el diagrama desde la salida hacia el eje, sumando pérdidas.</p>
+<figure class="anim" data-anim="flujogs"><figcaption>La potencia entra por el eje y pierde una parte en cada etapa. Solo la potencia convertida cruza de mecánica a eléctrica.</figcaption></figure>
+<p><b>a)</b> $P_{sal}=S\cos\theta=2000\cdot0{,}85=1700$ kW. Con $I_A=\dfrac{2\cdot10^6}{\sqrt3\cdot3300}=349{,}9$ A:</p>$$P_{cu}=3I_A^2R_A=3\cdot349{,}9^2\cdot0{,}08=29{,}38\ \text{kW}$$
+<p><b>b)</b> $P_{conv}=1700+29{,}38=1729$ kW. Antes de convertirse, la potencia mecánica cubre las otras pérdidas:</p>$$P_{ent}=1729+18+22+5=1774\ \text{kW}$$
+<p><b>c)</b> $\eta=\dfrac{1700}{1774}\cdot100=95{,}81\,\%$.</p>
+<p><b>d)</b> $n=1500$ r/min, o sea $\omega_m=1500\cdot\dfrac{2\pi}{60}=157{,}1$ rad/s.</p>$$\tau_{ap}=\frac{P_{ent}}{\omega_m}=11{,}3\ \text{kN·m},\qquad \tau_{ind}=\frac{P_{conv}}{\omega_m}=11{,}01\ \text{kN·m}$$</div></details>
+</article>
+<article class="ej" id="e9">
+<h3><span class="num">9</span> Potencia a partir del ángulo de par</h3>
+<p class="meta">Clases 19 y 20 · basado en Chapman 4-6</p>
+<div class="enun"><p>Un generador conectado en Y, $50$ Hz y $4$ polos, tiene $X_S=3\ \Omega$ y $R_A$ despreciable. Su voltaje interno es de $7{,}6$ kV y el de terminales de $6{,}6$ kV (ambos de línea). El ángulo de par es $\delta=22^\circ$. Calcule:</p>
+<ol type="a"><li>la potencia activa que entrega,</li><li>la corriente de armadura y el factor de potencia,</li><li>la potencia reactiva,</li><li>el par que debe aplicar la máquina motriz sin considerar pérdidas.</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $P=6{,}263$ MW. b) $I_A=554{,}6\angle -8{,}92^\circ$ A y $fp=0{,}988$ en atraso. c) $Q=0{,}9825$ Mvar entregados. d) $\tau=39{,}87$ kN·m.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p>Por fase: $E_A=\dfrac{7600}{\sqrt3}=4388$ V y $V_\phi=\dfrac{6600}{\sqrt3}=3811$ V.</p>
+<p><b>a)</b></p>$$P=\frac{3V_\phi E_A}{X_S}\,\text{sen}\,\delta=\frac{3\cdot3811\cdot4388}{3}\,\text{sen}\,22^\circ=6{,}263\ \text{MW}$$
+<p><b>b)</b> Se despeja la corriente del circuito:</p>$$\mathbf{I}_A=\frac{\mathbf{E}_A-\mathbf{V}_\phi}{jX_S}=\frac{4388\angle22^\circ-3811\angle0^\circ}{j3}=554{,}6\angle -8{,}92^\circ\ \text{A}$$
+<p>El ángulo es negativo: la corriente atrasa y $fp=\cos(8{,}92^\circ)=0{,}988$ en atraso.</p>
+<p><b>c)</b> De la proyección horizontal, $E_A\cos\delta=V_\phi+X_SI_A\,\text{sen}\,\theta$, se obtiene $X_SI_A\,\text{sen}\,\theta=4068-3811=257{,}8$ V. Entonces $Q=3V_\phi I_A\,\text{sen}\,\theta=0{,}9825$ Mvar.</p>
+<p><b>d)</b> $\omega_m=\dfrac{2\pi\cdot1500}{60}=157{,}1$ rad/s, y $\tau=\dfrac{P}{\omega_m}=39{,}87$ kN·m.</p>
+<p><b>Comprobación:</b> $P=3V_\phi I_A\cos\theta=3\cdot3811\cdot554{,}6\cdot0{,}9879=6{,}263$ MW.</p></div></details>
+</article>
+<article class="ej" id="e10">
+<h3><span class="num">10</span> Potencia máxima y margen de estabilidad</h3>
+<p class="meta">Clases 19 y 20 · basado en Chapman 4-5</p>
+<div class="enun"><p>El generador de los ejercicios 4 y 6 opera a plena carga con factor de potencia $0{,}8$ en atraso: $V_\phi=3637$ V, $E_A=5260$ V, $\delta=19{,}54^\circ$ y $X_S=4\ \Omega$.</p>
+<ol type="a"><li>¿Cuál es la potencia máxima que puede entregar con esa corriente de campo?</li><li>¿Qué porcentaje de esa potencia usa a plena carga?</li>
+<li>La corriente de campo sube y $E_A$ aumenta un $15\,\%$, con los mismos $4{,}8$ MW. ¿Cuáles son la nueva potencia máxima y el nuevo $\delta$?</li><li>¿La máquina quedó más cerca o más lejos del límite de estabilidad?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $P_{máx}=14{,}35$ MW. b) $33{,}5\,\%$. c) $16{,}5$ MW y $\delta=16{,}91^\circ$. d) Más lejos.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><p><b>a)</b> La potencia es máxima con $\delta=90^\circ$, porque $\text{sen}\,90^\circ=1$:</p>$$P_{máx}=\frac{3V_\phi E_A}{X_S}=\frac{3\cdot3637\cdot5260}{4}=14{,}35\ \text{MW}$$
+<p><b>b)</b> $\dfrac{4{,}8}{14{,}35}\cdot100=33{,}5\,\%$. Coincide con $\text{sen}(19{,}54^\circ)=0{,}335$.</p>
+<p><b>c)</b> $P_{máx}$ es proporcional a $E_A$: $1{,}15\cdot14{,}35=16{,}5$ MW. El ángulo baja:</p>$$\delta=\text{sen}^{-1}\!\left(\frac{4{,}8}{16{,}5}\right)=16{,}91^\circ$$
+<figure class="anim" data-anim="pdelta"><figcaption>El punto muestra la operación con 4,8 MW. Al subir $E_A$ la curva crece y el mismo trabajo se hace con un ángulo menor.</figcaption></figure>
+<p><b>d)</b> <b>Más lejos.</b> A igual potencia, más excitación significa menor $\delta$ y más reserva antes de llegar a $90^\circ$, donde la máquina pierde el sincronismo.</p></div></details>
+</article>
+</section>
+<section class="nivel n-a" id="avanzado">
+<h2>Avanzado <small>4 ejercicios. Problemas completos, del largo de una pregunta de evaluación.</small></h2>
+<article class="ej" id="e11">
+<h3><span class="num">11</span> Generador aislado con una carga conocida</h3>
+<p class="meta">Clases 18 y 19 · basado en Chapman 4-3</p>
+<div class="enun"><p>Un generador conectado en Y, con $X_S=2{,}5\ \Omega$ y $R_A=0{,}1\ \Omega$ por fase, da $4160$ V de línea en vacío. Sin tocar la corriente de campo ni la velocidad, se le conecta una carga en Y de $8+j6\ \Omega$ por fase.</p>
+<ol type="a"><li>Calcule la corriente de armadura.</li><li>Calcule el voltaje de línea en los terminales con la carga conectada.</li><li>Calcule las potencias activa y reactiva entregadas.</li>
+<li>¿A qué valor hay que llevar $E_A$ para recuperar los $4160$ V? ¿En qué porcentaje cambia?</li><li>Si con esa nueva excitación se desconecta la carga de golpe, ¿qué voltaje de línea aparece?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $I_A=204{,}6$ A. b) $V_T=3543$ V. c) $P=1004$ kW y $Q=753{,}2$ kvar. d) $E_A=2820$ V por fase, $17{,}4\,\%$ más. e) $4884$ V.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p>Lo que queda fijo es $E_A$, no $V_\phi$. En vacío no hay corriente, así que $E_A=\dfrac{4160}{\sqrt3}=2402$ V.</p>
+<p><b>a)</b> La carga y el generador forman un solo lazo por fase:</p>$$I_A=\frac{E_A}{|Z_{carga}+R_A+jX_S|}=\frac{2402}{|8{,}1+j8{,}5|}=\frac{2402}{11{,}74}=204{,}6\ \text{A}$$
+<p><b>b)</b> $V_\phi=I_A|Z_{carga}|=204{,}6\cdot10=2046$ V, y $V_T=\sqrt3\,V_\phi=3543$ V. Bajó de $4160$ V, como corresponde a una carga inductiva.</p>
+<p><b>c)</b> $P=3I_A^2R=3\cdot204{,}6^2\cdot8=1004$ kW y $Q=3I_A^2X=3\cdot204{,}6^2\cdot6=753{,}2$ kvar.</p>
+<p><b>d)</b> Para tener $V_\phi=2402$ V en la carga la corriente debe ser $I_A=\dfrac{2402}{10}=240{,}2$ A. Entonces:</p>$$E_A=240{,}2\cdot11{,}74=2820\ \text{V}\quad(+17{,}4\,\%)$$
+<p>Se logra aumentando la corriente de campo.</p>
+<p><b>e)</b> Sin corriente desaparecen las caídas y los terminales quedan a $E_A$: $\sqrt3\cdot2820=4884$ V. Es una sobretensión del $17{,}4\,\%$ hasta que se reduzca $I_F$.</p></div></details>
+</article>
+<article class="ej" id="e12">
+<h3><span class="num">12</span> Análisis completo en condiciones nominales</h3>
+<p class="meta">Clases 18 y 19 · basado en Chapman 4-2</p>
+<div class="enun"><p>Un generador de $10$ MVA, $11$ kV, $50$ Hz, $6$ polos, conectado en Y, tiene $X_S=9\ \Omega$ y $R_A=0{,}12\ \Omega$ por fase. Las pérdidas mecánicas son de $95$ kW y las del núcleo de $70$ kW. Opera a valores nominales con factor de potencia $0{,}85$ en atraso.</p>
+<ol type="a"><li>Calcule $\mathbf{E}_A$ y $\delta$ considerando $R_A$.</li><li>Dibuje el diagrama fasorial.</li><li>Calcule la potencia convertida con $P_{conv}=3E_AI_A\cos\gamma$ y compruébela sumando las pérdidas en el cobre a la salida.</li>
+<li>Calcule la eficiencia y el par de la máquina motriz.</li><li>Calcule la potencia con la fórmula aproximada $\dfrac{3V_\phi E_A}{X_S}\text{sen}\,\delta$ y el error respecto de la salida real.</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $\mathbf{E}_A=9744\angle 24{,}12^\circ$ V. c) $P_{conv}=8{,}599$ MW. d) $\eta=96{,}99\,\%$ y $\tau=83{,}69$ kN·m. e) $8{,}43$ MW, error de $-0{,}83\,\%$.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><figure class="fig"><img src="../PEP3-generador-sincrono/img/circuito_equivalente.svg" alt="Circuito equivalente por fase del generador síncrono"><figcaption>Circuito equivalente por fase.</figcaption></figure>
+<p><b>a)</b> $V_\phi=\dfrac{11000}{\sqrt3}=6351$ V, $\;\mathbf{I}_A=524{,}9\angle -31{,}79^\circ$ A.</p>
+$$\begin{aligned}\mathbf{E}_A&=\mathbf{V}_\phi+(R_A+jX_S)\mathbf{I}_A\\&=6351+(0{,}12+j9)(524{,}9\angle -31{,}79^\circ)\\&=8893+j3982=9744\angle 24{,}12^\circ\ \text{V}\end{aligned}$$
+<p>El ángulo de par es $\delta=24{,}12^\circ$.</p>
+<p><b>b)</b> Se dibuja $\mathbf{V}_\phi$ horizontal, $\mathbf{I}_A$ atrasada $31{,}79^\circ$, luego $R_A\mathbf{I}_A$ paralelo a $\mathbf{I}_A$ (muy corto) y $jX_S\mathbf{I}_A$ perpendicular a $\mathbf{I}_A$. El cierre es $\mathbf{E}_A$.</p>
+<figure class="anim" data-anim="fasorgs12"><figcaption>Diagrama a escala de este ejercicio, armado en orden: $V_\phi$, $I_A$, $R_AI_A$, $jX_SI_A$ y $E_A$.</figcaption></figure>
+<p><b>c)</b> $\gamma$ es el ángulo entre $\mathbf{E}_A$ e $\mathbf{I}_A$: $\gamma=24{,}12^\circ+31{,}79^\circ=55{,}91^\circ$.</p>$$P_{conv}=3\cdot9744\cdot524{,}9\cdot\cos(55{,}91^\circ)=8{,}599\ \text{MW}$$
+<p>Comprobación: $P_{sal}=8{,}5$ MW y $P_{cu}=3I_A^2R_A=99{,}17$ kW. La suma es $8{,}599$ MW.</p>
+<p><b>d)</b> $P_{ent}=8{,}599+0{,}095+0{,}070=8{,}764$ MW, $\;\eta=\dfrac{8{,}5}{8{,}764}\cdot100=96{,}99\,\%$. Con $n=\dfrac{120\cdot50}{6}=1000$ r/min, $\omega_m=104{,}7$ rad/s y $\tau=\dfrac{P_{ent}}{\omega_m}=83{,}69$ kN·m.</p>
+<p><b>e)</b> $\dfrac{3\cdot6351\cdot9744}{9}\,\text{sen}(24{,}12^\circ)=8{,}43$ MW. El error es de $-0{,}83\,\%$: despreciar $R_A$ es razonable porque $X_S$ es 75 veces mayor.</p></div></details>
+</article>
+<article class="ej" id="e13">
+<h3><span class="num">13</span> Límites de la máquina: misma potencia, distinta excitación</h3>
+<p class="meta">Clase 20 · basado en Chapman 4-8 e), f)</p>
+<div class="enun"><p>Un generador en Y con $X_S=4\ \Omega$ y $R_A$ despreciable está conectado a una red de $6{,}6$ kV que mantiene fijos el voltaje y la frecuencia. La máquina motriz entrega siempre $3$ MW. Se cambia solo la corriente de campo.</p>
+<ol type="a"><li>¿Cuánto vale $E_A\,\text{sen}\,\delta$ y por qué no cambia?</li><li>Calcule $E_A$ y $\delta$ para operar con factor de potencia unitario.</li><li>Repita para entregar $2$ Mvar y para absorber $2$ Mvar.</li>
+<li>¿Cuál es el menor $E_A$ con el que todavía puede entregar los $3$ MW?</li><li>En ese límite, ¿cuánta potencia reactiva intercambia con la red y cuánta corriente circula?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $1050$ V. b) $3952$ V y $15{,}40^\circ$. c) Entrega: $4631$ V y $13{,}10^\circ$. Absorbe: $3283$ V y $18{,}65^\circ$. d) $1050$ V. e) Absorbe $10{,}89$ Mvar con $I_A=988{,}1$ A.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><p>Las dos proyecciones de $\mathbf{E}_A=\mathbf{V}_\phi+jX_S\mathbf{I}_A$ separan la potencia activa de la reactiva:</p>
+$$E_A\,\text{sen}\,\delta=X_SI_A\cos\theta=\frac{X_S\,P}{3V_\phi}\qquad\qquad E_A\cos\delta=V_\phi+X_SI_A\,\text{sen}\,\theta=V_\phi+\frac{X_S\,Q}{3V_\phi}$$
+<p><b>a)</b> $V_\phi=3811$ V. $\;E_A\,\text{sen}\,\delta=\dfrac{4\cdot3\cdot10^6}{3\cdot3811}=1050$ V. Es constante porque $P$, $X_S$ y $V_\phi$ lo son. En el diagrama, la punta de $\mathbf{E}_A$ se mueve sobre una <b>recta horizontal</b>.</p>
+<figure class="anim" data-anim="limites"><figcaption>Cambie la excitación con P = 3 MW fija. A la derecha entrega reactivos, a la izquierda los absorbe, y en $\delta=90^\circ$ llega al límite.</figcaption></figure>
+<p><b>b)</b> Con $Q=0$: $E_A\cos\delta=V_\phi$.</p>$$E_A=\sqrt{3811^2+1050^2}=3952\ \text{V},\qquad\delta=\tan^{-1}\frac{1050}{3811}=15{,}40^\circ$$
+<p><b>c)</b> El término reactivo vale $\dfrac{4\cdot2\cdot10^6}{3\cdot3811}=699{,}8$ V.</p>
+<p>Entregando: $E_A\cos\delta=4510$ V, luego $E_A=4631$ V y $\delta=13{,}10^\circ$ (sobreexcitado).</p>
+<p>Absorbiendo: $E_A\cos\delta=3111$ V, luego $E_A=3283$ V y $\delta=18{,}65^\circ$ (subexcitado).</p>
+<p><b>d)</b> El límite es $\delta=90^\circ$. Ahí $E_A=E_A\,\text{sen}\,\delta=1050$ V. Con menos excitación la máquina no puede entregar $3$ MW y pierde el sincronismo.</p>
+<p><b>e)</b> Con $\cos\delta=0$: $0=V_\phi+\dfrac{X_SQ}{3V_\phi}$, entonces $Q=-\dfrac{3V_\phi^2}{X_S}=-10{,}89$ Mvar (absorbe). La corriente es $I_A=\dfrac{\sqrt{P^2+Q^2}}{3V_\phi}=988{,}1$ A.</p></div></details>
+</article>
+<article class="ej" id="e14">
+<h3><span class="num">14</span> Turbogenerador con datos en por unidad</h3>
+<p class="meta">Clases 18 a 20, con el sistema por unidad de la Clase 11 · basado en Chapman 4-7</p>
+<div class="enun"><p>La placa de un turbogenerador indica $60$ MVA, $13{,}8$ kV, $50$ Hz, $2$ polos, conexión Y, $X_S=1{,}1$ pu y $R_A=0{,}01$ pu.</p>
+<ol type="a"><li>Calcule $X_S$ y $R_A$ en ohms.</li><li>Calcule $E_A$ (en pu y en volts por fase) y $\delta$ en condiciones nominales con factor de potencia $0{,}9$ en atraso. Desprecie $R_A$.</li>
+<li>Calcule la potencia máxima con esa excitación, en pu y en MW.</li><li>Calcule el par de la máquina motriz a plena carga, sin pérdidas.</li><li>¿Está dentro del rango de $\delta$ habitual a plena carga (20 a 30 grados)? ¿Qué lo explica?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $X_S=3{,}491\ \Omega$ y $R_A=0{,}03174\ \Omega$. b) $E_A=1{,}78$ pu $=14{,}18$ kV por fase, $\delta=33{,}79^\circ$. c) $1{,}618$ pu $=97{,}1$ MW. d) $171{,}9$ kN·m. e) No, es algo mayor, porque $X_S$ es grande.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p><b>a)</b> $Z_{base}=\dfrac{V_{L,base}^2}{S_{3\phi,base}}=\dfrac{13800^2}{60\cdot10^6}=3{,}174\ \Omega$. Entonces $X_S=1{,}1\cdot3{,}174=3{,}491\ \Omega$ y $R_A=0{,}01\cdot3{,}174=0{,}03174\ \Omega$.</p>
+<p><b>b)</b> En condiciones nominales $V=1\angle0^\circ$ e $I=1\angle -25{,}84^\circ$ pu:</p>$$\mathbf{E}_A=1+j1{,}1\,(1\angle -25{,}84^\circ)=1{,}479+j0{,}99=1{,}78\angle 33{,}79^\circ\ \text{pu}$$
+<p>En volts por fase: $1{,}78\cdot\dfrac{13800}{\sqrt3}=14\,180$ V.</p>
+<p><b>c)</b> En por unidad desaparece el 3: $P_{máx}=\dfrac{V E_A}{X_S}=\dfrac{1\cdot1{,}78}{1{,}1}=1{,}618$ pu, es decir $1{,}618\cdot60=97{,}1$ MW.</p>
+<p><b>d)</b> $P=0{,}9\cdot60=54$ MW y $\omega_m=\dfrac{2\pi\cdot3000}{60}=314{,}2$ rad/s: $\tau=171{,}9$ kN·m.</p>
+<p><b>e)</b> $\delta=33{,}79^\circ$ queda sobre el rango habitual. Con $X_S=1{,}1$ pu la caída $X_SI_A$ es mayor que el propio voltaje terminal, y eso abre el ángulo. Aun así usa solo el $55{,}6\,\%$ de la potencia máxima.</p></div></details>
+</article>
+</section>
+</main>
+<footer><p>Los enunciados y los datos son propios. Cuando un ejercicio sigue la idea de un problema de un libro, se indica cuál: Chapman, <em>Máquinas eléctricas</em>, 5.ª ed.; Fitzgerald, Kingsley y Umans, <em>Electric Machinery</em>, 6.ª ed.</p></footer>
+<script src="../tombola/katex/katex.min.js"></script>
+<script src="../tombola/katex/auto-render.min.js"></script>
+<script src="guia.js"></script>
+</body>
+</html>

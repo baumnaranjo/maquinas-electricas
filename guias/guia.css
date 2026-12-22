@@ -1,0 +1,48 @@
+:root{--bg:#f6f5f0;--ink:#1b1d21;--mute:#5f626a;--card:#fff;--line:#d9d7cd;--b:#1f7a5a;--i:#2459c4;--a:#b8480f;--soft:#f1f0ea}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+nav.top,header,main,footer{max-width:860px;margin:auto;padding:0 20px}
+nav.top{padding-top:14px;font-size:.92rem;display:flex;flex-wrap:wrap;gap:4px 16px}
+a{color:var(--i)}
+h1{font-size:1.7rem;margin:18px 0 2px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 10px}
+.barra{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:14px 0 6px}
+button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--i);outline-offset:2px}
+.nivel>h2{margin:38px 0 12px;font-size:1.35rem;border-bottom:3px solid var(--c);padding-bottom:6px}
+.nivel>h2 small{font-weight:400;font-size:.88rem;color:var(--mute);margin-left:6px}
+.n-b{--c:var(--b)} .n-i{--c:var(--i)} .n-a{--c:var(--a)}
+.ej{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 18px;min-width:0}
+.ej h3{margin:0;font-size:1.12rem;text-wrap:balance}
+.num{color:var(--c);font-variant-numeric:tabular-nums;margin-right:4px}
+.meta{margin:2px 0 10px;color:var(--mute);font-size:.85rem}
+ol{padding-left:1.5em;margin:.5em 0} li{margin:.25em 0}
+details{border:1px solid var(--line);border-radius:8px;margin-top:10px;background:var(--soft)}
+summary{cursor:pointer;padding:9px 14px;font-weight:600;color:var(--c)}
+details .cont{padding:2px 16px 12px;background:#fff;border-top:1px solid var(--line);border-radius:0 0 8px 8px}
+.chip{font-weight:400;font-size:.8rem;color:var(--mute);margin-left:6px}
+table{border-collapse:collapse;margin:10px 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--line);padding:5px 12px;text-align:center;font-variant-numeric:tabular-nums} th{background:var(--soft);font-weight:600}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:3px 0;margin:.7em 0}
+.cont p,.enun p{overflow-x:auto;overflow-y:hidden;padding:4px 0 7px;margin:.45em 0}
+@counter-style inciso{system:extends lower-alpha;suffix:") "}
+ol[type=a]{list-style:inciso}
+figure{margin:14px 0} figcaption{color:var(--mute);font-size:.88rem;margin-top:4px}
+.fig svg{width:100%;max-width:400px;display:block;margin:auto;font:14px system-ui,sans-serif} .fig img{width:100%;max-width:620px;display:block;margin:auto} .fig figcaption{text-align:center}
+.fe{fill:#c9ced6;stroke:#5b6573;stroke-width:1.5} .gap{fill:#fff} .cu{fill:none;stroke:#b8480f;stroke-width:4;stroke-linecap:round}
+.eje path{stroke:#5b6573;fill:none} .onda{stroke:#2459c4;stroke-width:3;fill:none} .gui path{stroke:#9aa1ab;stroke-dasharray:4 4;fill:none}
+.anim{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fcfbf8}
+.anim canvas{width:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:.9rem;margin-top:6px}
+.ctl label{display:flex;gap:8px;align-items:center;flex:1 1 210px;min-width:0} .ctl input[type=range]{flex:1;min-width:60px;width:60px;accent-color:var(--c)}
+.ctl output{min-width:5.2em;font-variant-numeric:tabular-nums;font-weight:600}
+.lec{font-size:.95rem;margin:6px 0 0;font-variant-numeric:tabular-nums;min-height:3em}
+footer{color:var(--mute);font-size:.85rem;padding:20px 20px 40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:20px 0}
+.cards a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;color:inherit;text-decoration:none} .cards a:hover{border-color:var(--i)} .cards h2{margin:0 0 6px;font-size:1.2rem} .cards p{margin:0;color:var(--mute);font-size:.93rem}
+@media(max-width:520px){.ej{padding:14px 13px}details .cont{padding:2px 11px 10px}nav.top,header,main,footer{padding-left:12px;padding-right:12px}}
+@media print{nav.top,.barra,.ctl{display:none}.ej{break-inside:avoid;border-color:#999}body{background:#fff}}
+sub{line-height:0;font-size:.75em}

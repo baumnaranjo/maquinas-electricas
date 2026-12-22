@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía de ejercicios PEP1 · Máquinas Eléctricas</title>
+<link rel="stylesheet" href="../tombola/katex/katex.min.css">
+<link rel="stylesheet" href="guia.css">
+</head>
+<body>
+<nav class="top"><a href="index.html">Guías</a> <a href="pep2.html">PEP2</a> <a href="pep3.html">PEP3</a> <a href="../tombola/pep1.html">Ruleta PEP1</a> <a href="https://github.com/baumnaranjo/maquinas-electricas/blob/main/PEP1-circuitos-magneticos-y-trafo-monofasico/Sintesis_PEP1_Circuitos_Magneticos_y_Trafo_Monofasico.md">Síntesis PEP1</a></nav>
+<header>
+<h1>Guía de ejercicios PEP1</h1>
+<p class="sub">Circuitos magnéticos, ley de Faraday y transformador monofásico (Clases 2 a 8)</p>
+<p>Intente cada ejercicio antes de abrir la solución: primero compare su <b>respuesta</b> y, si no coincide, abra el <b>desarrollo</b>. Los cálculos usan todos los decimales y se muestran con cuatro cifras.</p>
+<div class="barra"><a href="#básico">Básico</a><a href="#intermedio">Intermedio</a><a href="#avanzado">Avanzado</a><button type="button" id="todo">Abrir todas las soluciones</button></div>
+</header>
+<main>
+<section class="nivel n-b" id="básico">
+<h2>Básico <small>6 ejercicios. Conceptos y una sola fórmula por paso.</small></h2>
+<article class="ej" id="e1">
+<h3><span class="num">1</span> De la corriente al flujo en un toroide</h3>
+<p class="meta">Clases 2 y 3 · basado en Chapman, sección 1.4</p>
+<div class="enun"><p>Un núcleo toroidal tiene una longitud media de $50$ cm, una sección de $6$ cm² y $\mu_r=2000$. La bobina es de $250$ vueltas y conduce $0{,}8$ A. Calcule:</p>
+<ol type="a"><li>la fuerza magnetomotriz y la intensidad de campo $H$,</li><li>la densidad de flujo $B$,</li><li>el flujo $\phi$.</li><li>Si la corriente se triplica, ¿se puede asegurar que $B$ también se triplica?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $200$ A·v y $H=400$ A·v/m. b) $B=1{,}005$ T. c) $\phi=0{,}6032$ mWb. d) No, por la saturación.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p><b>a)</b> $\mathcal F=Ni=250\cdot0{,}8=200$ A·v. Por la ley de Ampère, $Hl=Ni$:</p>$$H=\frac{200}{0{,}5}=400\ \text{A·v/m}$$
+<p><b>b)</b> $B=\mu_r\mu_0H=2000\cdot4\pi\cdot10^{-7}\cdot400=1{,}005$ T.</p>
+<p><b>c)</b> $\phi=BA=1{,}005\cdot6\cdot10^{-4}=0{,}6032$ mWb.</p>
+<p><b>d)</b> No. $B$ llegaría a unos $3$ T, algo imposible en el acero. Sobre $1{,}5$ a $1{,}8$ T el material <b>se satura</b>, $\mu_r$ baja y hay que usar la curva B–H.</p></div></details>
+</article>
+<article class="ej" id="e2">
+<h3><span class="num">2</span> Reluctancias en serie</h3>
+<p class="meta">Clase 3 · basado en Chapman 1-5</p>
+<div class="enun"><figure class="fig"><svg viewBox="0 0 360 200" role="img" aria-label="Núcleo de dos secciones"><path class="fe" fill-rule="evenodd" d="M60 25H300V175H60zM96 61H280V139H96z"/><path d="M60 72q18 -5 36 0" class="cu"/><path d="M60 85q18 -5 36 0" class="cu"/><path d="M60 98q18 -5 36 0" class="cu"/><path d="M60 111q18 -5 36 0" class="cu"/><path d="M60 124q18 -5 36 0" class="cu"/><text x="20" y="104">N</text><text x="150" y="48">tramo 1</text><text x="306" y="104">tramo 2</text></svg><figcaption>El tramo 1 agrupa las tres partes gruesas; el tramo 2 es la columna delgada.</figcaption></figure><p>El tramo 1 mide $50$ cm con sección de $20$ cm². El tramo 2 mide $20$ cm con sección de $10$ cm². Todo el núcleo tiene $\mu_r=1500$ y la bobina $300$ vueltas. Se necesita un flujo de $1{,}2$ mWb.</p>
+<ol type="a"><li>Dibuje el circuito eléctrico análogo y calcule cada reluctancia.</li><li>Calcule la corriente necesaria.</li><li>Calcule $B$ en cada tramo. ¿Cuál se satura primero?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $\mathcal R_1=132{,}6$ y $\mathcal R_2=106{,}1$ kA·v/Wb. b) $i=0{,}9549$ A. c) $0{,}6$ T y $1{,}2$ T; el tramo 2.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p><b>a)</b> El circuito es una fuente $Ni$ con dos resistencias en serie, $\mathcal R_1$ y $\mathcal R_2$, por las que pasa el mismo flujo.</p>$$\mathcal R=\frac{l}{\mu_r\mu_0A}\ \Rightarrow\ \mathcal R_1=\frac{0{,}5}{1500\cdot4\pi10^{-7}\cdot20\cdot10^{-4}}=132{,}6\ \text{kA·v/Wb},\quad\mathcal R_2=106{,}1\ \text{kA·v/Wb}$$
+<p><b>b)</b> $Ni=\phi(\mathcal R_1+\mathcal R_2)=1{,}2\cdot10^{-3}\cdot238{,}7\cdot10^3=286{,}5$ A·v, luego $i=\dfrac{286{,}5}{300}=0{,}9549$ A.</p>
+<p><b>c)</b> $B_1=\dfrac{1{,}2\cdot10^{-3}}{20\cdot10^{-4}}=0{,}6$ T y $B_2=\dfrac{1{,}2\cdot10^{-3}}{10\cdot10^{-4}}=1{,}2$ T. El flujo es el mismo, pero el tramo <b>más delgado</b> tiene mayor densidad y se satura primero.</p></div></details>
+</article>
+<article class="ej" id="e3">
+<h3><span class="num">3</span> El peso del entrehierro</h3>
+<p class="meta">Clases 3 y 4 · basado en Fitzgerald 1.1 y 1.2</p>
+<div class="enun"><figure class="fig"><svg viewBox="0 0 360 200" role="img" aria-label="Núcleo con entrehierro"><path class="fe" fill-rule="evenodd" d="M60 25H300V175H60zM96 61H264V139H96z"/><rect x="262" y="95" width="40" height="10" class="gap"/><path d="M60 72q18 -5 36 0" class="cu"/><path d="M60 85q18 -5 36 0" class="cu"/><path d="M60 98q18 -5 36 0" class="cu"/><path d="M60 111q18 -5 36 0" class="cu"/><path d="M60 124q18 -5 36 0" class="cu"/><text x="20" y="104">N</text><text x="308" y="105">g</text></svg><figcaption>Núcleo con un entrehierro de longitud g.</figcaption></figure><p>El núcleo tiene longitud media de $40$ cm, sección de $9$ cm² y $\mu_r=3000$. El entrehierro es de $1$ mm y la bobina de $400$ vueltas. Se busca $B=1$ T. Desprecie el efecto de borde.</p>
+<ol type="a"><li>Calcule la reluctancia del núcleo y la del entrehierro.</li><li>Calcule la corriente con y sin entrehierro.</li><li>¿Qué porcentaje de la fuerza magnetomotriz se gasta en el entrehierro?</li><li>Si por el efecto de borde el área del entrehierro es un $5\,\%$ mayor, ¿la corriente sube o baja, para el mismo flujo?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $117{,}9$ y $884{,}2$ kA·v/Wb. b) $2{,}255$ A con entrehierro y $0{,}2653$ A sin él. c) $88{,}2\,\%$. d) Baja a $2{,}16$ A.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><p><b>a)</b></p>$$\mathcal R_c=\frac{0{,}4}{3000\,\mu_0\cdot9\cdot10^{-4}}=117{,}9\ \text{kA·v/Wb},\qquad\mathcal R_g=\frac{10^{-3}}{\mu_0\cdot9\cdot10^{-4}}=884{,}2\ \text{kA·v/Wb}$$
+<p><b>b)</b> $\phi=BA=0{,}9$ mWb. Con entrehierro: $i=\dfrac{\phi(\mathcal R_c+\mathcal R_g)}{N}=2{,}255$ A. Sin él: $i=\dfrac{\phi\,\mathcal R_c}{N}=0{,}2653$ A.</p>
+<figure class="anim" data-anim="entrehierro"><figcaption>Agrande el entrehierro con B = 1 T fija y compare la corriente necesaria. Un milímetro de aire pesa como tres metros de acero.</figcaption></figure>
+<p><b>c)</b> $\dfrac{\mathcal R_g}{\mathcal R_c+\mathcal R_g}=88{,}2\,\%$. Un milímetro de aire equivale a $\mu_r\cdot1\text{ mm}=3$ m de acero.</p>
+<p><b>d)</b> Con más área, $\mathcal R_g$ <b>baja</b> a $842{,}1$ kA·v/Wb y la corriente también: $2{,}16$ A.</p></div></details>
+</article>
+<article class="ej" id="e4">
+<h3><span class="num">4</span> Voltaje inducido a partir de una onda de flujo</h3>
+<p class="meta">Clase 4 · basado en Chapman, sección 1.5</p>
+<div class="enun"><p>Una bobina de $200$ vueltas enlaza el flujo de la figura.</p><figure class="fig"><svg viewBox="0 0 400 190" role="img" aria-label="Flujo en función del tiempo"><g class="eje"><path d="M40 10V170M30 100H390"/></g><path class="onda" d="M40 100L100 40H160L280 160L340 100H380"/><g class="gui"><path d="M100 40V100M160 40V100M280 100V160M40 40H100M40 160H280"/></g><text x="6" y="16">φ [mWb]</text><text x="20" y="44">3</text><text x="14" y="164">-3</text><text x="94" y="116">10</text><text x="154" y="116">20</text><text x="272" y="94">40</text><text x="334" y="116">50</text><text x="356" y="94">t [ms]</text></svg><figcaption>Flujo que atraviesa la bobina.</figcaption></figure>
+<ol type="a"><li>Calcule el módulo y el signo de $e=N\,d\phi/dt$ en cada intervalo.</li><li>Dibuje $e(t)$.</li><li>¿Por qué el voltaje es cero entre $10$ y $20$ ms, si ahí el flujo es máximo?</li><li>¿Qué indica el signo negativo de $e=-N\,d\phi/dt$?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $+60$ V, $0$, $-60$ V, $+60$ V. c) Porque el flujo no cambia. d) La ley de Lenz.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><p><b>a)</b> El voltaje es $N$ por la <b>pendiente</b> del flujo:</p>
+<table><tr><th>Intervalo</th><th>Cambio de flujo</th><th>$e=N\,\Delta\phi/\Delta t$</th></tr><tr><td>0 a 10 ms</td><td>$0\to3$ mWb</td><td>$200\cdot\dfrac{3\cdot10^{-3}}{10\cdot10^{-3}}=+60$ V</td></tr><tr><td>10 a 20 ms</td><td>constante</td><td>$0$</td></tr><tr><td>20 a 40 ms</td><td>$3\to-3$ mWb</td><td>$200\cdot\dfrac{-6\cdot10^{-3}}{20\cdot10^{-3}}=-60$ V</td></tr><tr><td>40 a 50 ms</td><td>$-3\to0$ mWb</td><td>$+60$ V</td></tr></table>
+<p><b>b)</b></p><figure class="anim" data-anim="faraday"><figcaption>El cursor recorre el tiempo. Mire la pendiente del flujo arriba y el voltaje abajo.</figcaption></figure>
+<p><b>c)</b> El voltaje no depende del valor del flujo, sino de <b>su cambio</b>. Flujo constante, voltaje cero. Por eso un transformador no funciona con corriente continua.</p>
+<p><b>d)</b> Es la <b>ley de Lenz</b>: el voltaje inducido haría circular una corriente cuyo flujo se opone al cambio que la produce. En los cálculos se suele omitir y la polaridad se fija por inspección.</p></div></details>
+</article>
+<article class="ej" id="e5">
+<h3><span class="num">5</span> Pérdidas en el núcleo</h3>
+<p class="meta">Clases 2, 4 y 5 · basado en las preguntas del cap. 1 de Chapman</p>
+<div class="enun"><p>Responda en una o dos frases.</p><ol type="a"><li>¿Por qué los núcleos de los transformadores se hacen con láminas aisladas de $0{,}3$ a $0{,}7$ mm?</li><li>¿Para qué se agrega silicio al acero?</li><li>¿Qué representa el área del ciclo de histéresis?</li><li>Un inductor se alimenta con corriente continua constante. ¿Tiene pérdidas en el núcleo?</li><li>¿Las láminas se ponen paralelas o perpendiculares al flujo?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) Para reducir las corrientes parásitas. b) Para aumentar la resistividad. c) La energía perdida por ciclo y por unidad de volumen. d) No. e) Paralelas.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p><b>a)</b> El flujo variable induce voltajes <b>dentro del propio núcleo</b>, que hacen circular corrientes parásitas. Las láminas aisladas acortan esos caminos: hay menos flujo por lazo, menos voltaje y menos pérdidas $I^2R$.</p>
+<p><b>b)</b> El silicio <b>sube la resistividad</b>. Con el mismo voltaje inducido circula menos corriente.</p>
+<p><b>c)</b> La energía que se gasta en reorientar los dominios magnéticos en cada ciclo, por unidad de volumen. A mayor frecuencia, más ciclos por segundo y más potencia perdida.</p>
+<p><b>d)</b> No. Con flujo constante no hay voltaje inducido ni ciclos de histéresis. Solo quedan las pérdidas en el cobre.</p>
+<p><b>e)</b> <b>Paralelas</b> al flujo. Así el aislante corta el camino de las corrientes parásitas, que circulan en planos perpendiculares al flujo, sin interrumpir el paso del flujo.</p></div></details>
+</article>
+<article class="ej" id="e6">
+<h3><span class="num">6</span> Transformador ideal con carga</h3>
+<p class="meta">Clases 5 y 6 · basado en Chapman 2-3</p>
+<div class="enun"><p>Un transformador ideal de $25$ kVA y $3300/220$ V alimenta, en baja tensión, una carga de $2{,}5\angle30^\circ\ \Omega$. El primario está a voltaje nominal.</p>
+<ol type="a"><li>Calcule la relación de vueltas y las corrientes en ambos lados.</li><li>Calcule la impedancia que ve la fuente.</li><li>Calcule la potencia activa en la carga y en la fuente.</li><li>¿Está sobrecargado?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $a=15$, $I_2=88\angle -30{,}00^\circ$ A, $I_1=5{,}867\angle -30{,}00^\circ$ A. b) $562{,}5\angle 30{,}00^\circ\ \Omega$. c) $16{,}77$ kW en ambos lados. d) No, usa $19{,}36$ kVA.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p><b>a)</b> $a=\dfrac{3300}{220}=15$.</p>$$I_2=\frac{220\angle0^\circ}{2{,}5\angle30^\circ}=88\angle -30{,}00^\circ\ \text{A},\qquad I_1=\frac{I_2}{a}=5{,}867\angle -30{,}00^\circ\ \text{A}$$
+<p><b>b)</b> Una impedancia del secundario se ve desde el primario multiplicada por $a^2$: $Z'=15^2\cdot2{,}5\angle30^\circ=562{,}5\angle 30{,}00^\circ\ \Omega$. Comprobación: $3300/5{,}867=562{,}5\ \Omega$.</p>
+<p><b>c)</b> $P_2=220\cdot88\cdot\cos30^\circ=16{,}77$ kW. En el primario, $3300\cdot5{,}867\cdot\cos30^\circ=16{,}77$ kW. En un transformador ideal son iguales.</p>
+<p><b>d)</b> La potencia aparente es $220\cdot88=19{,}36$ kVA, menor que $25$ kVA. No está sobrecargado.</p></div></details>
+</article>
+</section>
+<section class="nivel n-i" id="intermedio">
+<h2>Intermedio <small>6 ejercicios. Hay que combinar dos o más ideas.</small></h2>
+<article class="ej" id="e7">
+<h3><span class="num">7</span> Diseño del número de vueltas</h3>
+<p class="meta">Clases 4 y 6 · basado en Fitzgerald 2.1 y 2.2</p>
+<div class="enun"><p>Se quiere bobinar un transformador de $220/24$ V, $50$ Hz, sobre un núcleo de $14$ cm² de sección neta. La densidad de flujo máxima no debe superar $1{,}25$ T.</p>
+<ol type="a"><li>Calcule el mínimo número entero de vueltas del primario.</li><li>Calcule las vueltas del secundario.</li><li>Con esas vueltas, ¿qué densidad de flujo se alcanza a $220$ V y $40$ Hz?</li><li>¿Hasta qué voltaje se puede subir a $60$ Hz sin que $B$ supere el valor de $50$ Hz?</li><li>¿Cambia el flujo máximo al conectar la carga?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $N_1=567$. b) $N_2\approx62$. c) $1{,}561$ T. d) $264$ V. e) Prácticamente no.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><p>Con voltaje sinusoidal: $V_{rms}=4{,}44\,f\,N\,\phi_{máx}=4{,}44\,f\,N\,A\,B_{máx}$.</p>
+<p><b>a)</b></p>$$N_1=\frac{220}{4{,}44\cdot50\cdot14\cdot10^{-4}\cdot1{,}25}=566{,}3\ \Rightarrow\ N_1=567$$<p>Se redondea hacia arriba para no superar $1{,}25$ T.</p>
+<p><b>b)</b> $N_2=567\cdot\dfrac{24}{220}=61{,}85\approx62$ vueltas.</p>
+<p><b>c)</b> El flujo depende de $V/f$. Al bajar a $40$ Hz sube $50/40=1{,}25$ veces: $1{,}248\cdot1{,}25=1{,}561$ T, ya en la zona de <b>saturación</b>.</p>
+<figure class="anim" data-anim="vf"><figcaption>Cambie voltaje y frecuencia. El voltaje va 90° adelantado al flujo, y el flujo máximo depende de V/f.</figcaption></figure>
+<p><b>d)</b> Para mantener $V/f$: $V=220\cdot\dfrac{60}{50}=264$ V, siempre que la aislación lo permita.</p>
+<p><b>e)</b> Casi no cambia. Lo fija el voltaje aplicado. Al conectar carga, el primario toma la corriente extra que compensa la fmm del secundario.</p></div></details>
+</article>
+<article class="ej" id="e8">
+<h3><span class="num">8</span> Núcleo de tres columnas</h3>
+<p class="meta">Clases 3 y 4 · basado en Chapman 1-6</p>
+<div class="enun"><figure class="fig"><svg viewBox="0 0 380 200" role="img" aria-label="Núcleo de tres columnas"><path class="fe" fill-rule="evenodd" d="M30 25H350V175H30zM62 57H172V143H62zM208 57H318V143H208z"/><rect x="28" y="95" width="36" height="9" class="gap"/><path d="M172 72q18 -5 36 0" class="cu"/><path d="M172 85q18 -5 36 0" class="cu"/><path d="M172 98q18 -5 36 0" class="cu"/><path d="M172 111q18 -5 36 0" class="cu"/><path d="M172 124q18 -5 36 0" class="cu"/><text x="68" y="104">g</text><text x="150" y="104">N</text><text x="36" y="192">izquierda</text><text x="170" y="192">centro</text><text x="300" y="192">derecha</text></svg><figcaption>La bobina está en la columna central. Solo la columna izquierda tiene entrehierro.</figcaption></figure><p>La sección es de $16$ cm² en todo el núcleo y $\mu_r=2000$. El camino central mide $25$ cm y cada camino lateral $60$ cm. El entrehierro es de $0{,}8$ mm. La bobina tiene $500$ vueltas y conduce $0{,}6$ A. Desprecie el efecto de borde.</p>
+<ol type="a"><li>Dibuje el circuito análogo y calcule las reluctancias.</li><li>Calcule la reluctancia equivalente que ve la bobina.</li><li>Calcule el flujo en las tres columnas.</li><li>Calcule la densidad de flujo en cada columna. ¿Es razonable suponer $\mu_r$ constante?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $\mathcal R_c=62{,}17$, $\mathcal R_l=149{,}2$, $\mathcal R_g=397{,}9$ kA·v/Wb. b) $179{,}4$ kA·v/Wb. c) Centro $1{,}672$, izquierda $0{,}3583$, derecha $1{,}314$ mWb. d) $1{,}05$, $0{,}224$ y $0{,}821$ T; sí.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><p><b>a)</b> Es una fuente $Ni=300$ A·v en serie con $\mathcal R_c$, que se divide en dos ramas en paralelo: la izquierda ($\mathcal R_l+\mathcal R_g$) y la derecha ($\mathcal R_l$).</p>
+$$\mathcal R_c=\frac{0{,}25}{\mu_r\mu_0A}=62{,}17,\quad\mathcal R_l=\frac{0{,}6}{\mu_r\mu_0A}=149{,}2,\quad\mathcal R_g=\frac{0{,}8\cdot10^{-3}}{\mu_0A}=397{,}9\ \text{kA·v/Wb}$$
+<p><b>b)</b> $\mathcal R_{eq}=62{,}17+\dfrac{547{,}1\cdot149{,}2}{547{,}1+149{,}2}=179{,}4$ kA·v/Wb.</p>
+<p><b>c)</b> $\phi_c=\dfrac{300}{179{,}4\cdot10^3}=1{,}672$ mWb. Con el divisor de flujo, igual al divisor de corriente:</p>$$\phi_{izq}=\phi_c\frac{\mathcal R_l}{(\mathcal R_l+\mathcal R_g)+\mathcal R_l}=0{,}3583\ \text{mWb},\qquad\phi_{der}=1{,}672-0{,}3583=1{,}314\ \text{mWb}$$
+<figure class="anim" data-anim="tres"><figcaption>Los puntos representan el flujo. Al agrandar el entrehierro, casi todo el flujo se va por la columna derecha.</figcaption></figure>
+<p><b>d)</b> $B_c=1{,}05$ T, $B_{izq}=0{,}224$ T y $B_{der}=0{,}821$ T. Las tres están bajo $1{,}5$ T, en la zona casi recta de la curva B–H, así que <b>sí</b> es razonable. La central es la primera que se saturaría si se aumenta la corriente.</p></div></details>
+</article>
+<article class="ej" id="e9">
+<h3><span class="num">9</span> Dos bobinas en el mismo núcleo</h3>
+<p class="meta">Clases 3 y 6 · basado en Chapman 1-7</p>
+<div class="enun"><figure class="fig"><svg viewBox="0 0 360 200" role="img" aria-label="Núcleo con dos bobinas"><path class="fe" fill-rule="evenodd" d="M60 25H300V175H60zM96 61H264V139H96z"/><path d="M60 72q18 -5 36 0" class="cu"/><path d="M60 85q18 -5 36 0" class="cu"/><path d="M60 98q18 -5 36 0" class="cu"/><path d="M60 111q18 -5 36 0" class="cu"/><path d="M60 124q18 -5 36 0" class="cu"/><path d="M264 72q18 -5 36 0" class="cu"/><path d="M264 85q18 -5 36 0" class="cu"/><path d="M264 98q18 -5 36 0" class="cu"/><path d="M264 111q18 -5 36 0" class="cu"/><path d="M264 124q18 -5 36 0" class="cu"/><text x="14" y="104">N₁, i₁</text><text x="306" y="104">N₂, i₂</text></svg><figcaption>Dos bobinas sobre un mismo núcleo.</figcaption></figure><p>El núcleo tiene longitud media de $80$ cm, sección de $12$ cm² y $\mu_r=1800$. Las bobinas son $N_1=400$ con $i_1=0{,}6$ A y $N_2=160$ con $i_2=1$ A.</p>
+<ol type="a"><li>Calcule el flujo si las dos fuerzas magnetomotrices se suman.</li><li>Calcule el flujo si se restan.</li><li>¿Qué corriente $i_2$ anula el flujo en el segundo caso?</li><li>¿Qué relación tiene el resultado de c) con las corrientes de un transformador ideal?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $1{,}357$ mWb. b) $0{,}2714$ mWb. c) $1{,}5$ A. d) Es $N_1i_1=N_2i_2$.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p>$\mathcal R=\dfrac{0{,}8}{1800\,\mu_0\cdot12\cdot10^{-4}}=294{,}7$ kA·v/Wb. Las fmm son $N_1i_1=240$ A·v y $N_2i_2=160$ A·v.</p>
+<p><b>a)</b> $\phi=\dfrac{240+160}{294{,}7\cdot10^3}=1{,}357$ mWb, con $B=1{,}13$ T.</p>
+<p><b>b)</b> $\phi=\dfrac{240-160}{294{,}7\cdot10^3}=0{,}2714$ mWb, con $B=0{,}226$ T.</p>
+<p><b>c)</b> $N_2i_2=240$ A·v, luego $i_2=\dfrac{240}{160}=1{,}5$ A.</p>
+<p><b>d)</b> En el transformador ideal la reluctancia es cero, entonces $N_1i_1-N_2i_2=\mathcal R\phi=0$ <b>aunque haya flujo</b>. De ahí sale $\dfrac{i_1}{i_2}=\dfrac{N_2}{N_1}=\dfrac1a$. Aquí la reluctancia no es cero, y esa misma condición exige que el flujo sea nulo.</p></div></details>
+</article>
+<article class="ej" id="e10">
+<h3><span class="num">10</span> Corriente en vacío y reactancia de magnetización</h3>
+<p class="meta">Clase 7 · basado en Chapman, sección 2.5</p>
+<div class="enun"><p>Un transformador con $330$ vueltas en el primario se conecta a $220$ V y $50$ Hz con el secundario abierto. Toma $0{,}9$ A y $70$ W. Desprecie la rama serie.</p>
+<ol type="a"><li>Separe la corriente en vacío en su componente de pérdidas y su componente de magnetización.</li><li>Calcule $r_p$ y $X_m$.</li><li>Calcule la inductancia de magnetización y la reluctancia del núcleo.</li><li>¿Cuál de las dos componentes desaparece si el núcleo no tiene pérdidas? ¿Y si además su permeabilidad es infinita?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $I_p=0{,}3182$ A e $I_m=0{,}8419$ A. b) $r_p=691{,}4\ \Omega$ y $X_m=261{,}3\ \Omega$. c) $L_m=0{,}8318$ H y $\mathcal R=130{,}9$ kA·v/Wb.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p><b>a)</b> La componente en fase con el voltaje produce las pérdidas: $I_p=\dfrac{P_0}{V}=\dfrac{70}{220}=0{,}3182$ A. La otra atrasa $90^\circ$ y crea el flujo:</p>$$I_m=\sqrt{I_0^2-I_p^2}=\sqrt{0{,}9^2-0{,}3182^2}=0{,}8419\ \text{A}$$
+<p>La corriente total atrasa $69{,}30^\circ$ respecto del voltaje.</p>
+<p><b>b)</b> $r_p=\dfrac{220}{0{,}3182}=691{,}4\ \Omega$ y $X_m=\dfrac{220}{0{,}8419}=261{,}3\ \Omega$.</p>
+<p><b>c)</b> $L_m=\dfrac{X_m}{2\pi f}=0{,}8318$ H. Como $L_m=\dfrac{N_1^2}{\mathcal R}$: $\mathcal R=\dfrac{330^2}{0{,}8318}=130{,}9$ kA·v/Wb.</p>
+<p><b>d)</b> Sin pérdidas desaparece $I_p$ ($r_p\to\infty$). Con permeabilidad infinita $\mathcal R\to0$, $X_m\to\infty$ y desaparece también $I_m$: queda el transformador ideal.</p></div></details>
+</article>
+<article class="ej" id="e11">
+<h3><span class="num">11</span> Circuito equivalente a partir de los ensayos</h3>
+<p class="meta">Clase 8 · basado en Fitzgerald 2.15 y Chapman, sección 2.5</p>
+<div class="enun"><p>Un transformador monofásico de $30$ kVA, $3300/220$ V, $50$ Hz, se ensaya con estos resultados:</p>
+<table><tr><th>Ensayo</th><th>Voltaje</th><th>Corriente</th><th>Potencia</th></tr><tr><td>Circuito abierto (lado de $220$ V)</td><td>220 V</td><td>4,2 A</td><td>190 W</td></tr><tr><td>Cortocircuito (lado de $3300$ V)</td><td>125 V</td><td>9,09 A</td><td>430 W</td></tr></table>
+<ol type="a"><li>Calcule los parámetros de cada rama e indique a qué lado quedan referidos.</li><li>Dibuje el circuito equivalente aproximado referido al lado de alta.</li><li>¿Por qué cada ensayo se hace en ese lado?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) Baja: $r_p=254{,}7\ \Omega$, $X_m=53{,}52\ \Omega$. Alta: $R_{eq}=5{,}204\ \Omega$, $X_{eq}=12{,}73\ \Omega$. b) En alta: $r_p=57{,}32$ k$\Omega$ y $X_m=12{,}04$ k$\Omega$.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p><b>a) Circuito abierto</b> (medido en baja, resultados referidos a baja):</p>$$Q_0=\sqrt{(220\cdot4{,}2)^2-190^2}=904{,}3\ \text{var},\quad r_p=\frac{220^2}{190}=254{,}7\ \Omega,\quad X_m=\frac{220^2}{904{,}3}=53{,}52\ \Omega$$
+<p><b>Cortocircuito</b> (medido en alta, resultados referidos a alta):</p>$$Q_c=\sqrt{(125\cdot9{,}09)^2-430^2}=1052\ \text{var},\quad R_{eq}=\frac{430}{9{,}09^2}=5{,}204\ \Omega,\quad X_{eq}=\frac{1052}{9{,}09^2}=12{,}73\ \Omega$$
+<p><b>b)</b> Los parámetros deben quedar en un mismo lado. Con $a=15$, la rama paralela pasa a alta multiplicada por $a^2=225$: $r_p=57{,}32$ k$\Omega$ y $X_m=12{,}04$ k$\Omega$. En el circuito aproximado esa rama va a la entrada, seguida de $5{,}204+j12{,}73\ \Omega$ en serie.</p>
+<figure class="fig"><img src="../PEP1-circuitos-magneticos-y-trafo-monofasico/img/circuito_trafo_real.svg" alt="Circuito equivalente del transformador real"><figcaption>Circuito equivalente. En el aproximado, la rama paralela se lleva a la entrada y las dos impedancias serie se juntan.</figcaption></figure>
+<p><b>c)</b> El ensayo de circuito abierto necesita voltaje nominal: es más fácil y seguro aplicar $220$ V que $3300$ V. El de cortocircuito necesita corriente nominal: es más fácil dar $9{,}09$ A a $125$ V que unos $136$ A a pocos volts.</p></div></details>
+</article>
+<article class="ej" id="e12">
+<h3><span class="num">12</span> El mismo transformador en por unidad</h3>
+<p class="meta">Clase 8 · basado en Chapman 2-1 b)</p>
+<div class="enun"><p>Use los parámetros del ejercicio 11 y como base los valores nominales del transformador.</p>
+<ol type="a"><li>Calcule la impedancia base y la corriente base en cada lado.</li><li>Calcule $R_{eq}$, $X_{eq}$, $r_p$ y $X_m$ en pu.</li><li>Muestre que $R_{eq}$ en pu da lo mismo calculada desde el lado de baja.</li><li>¿Qué porcentaje del voltaje nominal hubo que aplicar en el ensayo de cortocircuito? Compárelo con $|Z_{eq}|$ en pu.</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $363\ \Omega$ y $9{,}091$ A en alta; $1{,}613\ \Omega$ y $136{,}4$ A en baja. b) $0{,}01434+j0{,}03507$ pu, $r_p=157{,}9$ pu, $X_m=33{,}18$ pu. d) $3{,}788\,\%$, igual a $|Z_{eq}|$.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p><b>a)</b> $Z_{base}=V_{base}^2/S_{base}$ e $I_{base}=S_{base}/V_{base}$:</p>$$Z_{b1}=\frac{3300^2}{30\,000}=363\ \Omega,\ I_{b1}=9{,}091\ \text{A};\qquad Z_{b2}=\frac{220^2}{30\,000}=1{,}613\ \Omega,\ I_{b2}=136{,}4\ \text{A}$$
+<p><b>b)</b> Cada parámetro se divide por la base <b>del lado al que está referido</b>: $R_{eq}=\dfrac{5{,}204}{363}=0{,}01434$, $X_{eq}=\dfrac{12{,}73}{363}=0{,}03507$, $r_p=\dfrac{254{,}7}{1{,}613}=157{,}9$ y $X_m=\dfrac{53{,}52}{1{,}613}=33{,}18$ pu.</p>
+<p><b>c)</b> En baja, $R_{eq}=\dfrac{5{,}204}{225}=0{,}02313\ \Omega$, y $\dfrac{0{,}02313}{1{,}613}=0{,}01434$ pu. Es lo mismo porque la impedancia y su base cambian ambas en $a^2$.</p>
+<p><b>d)</b> $\dfrac{125}{3300}=3{,}788\,\%$, y $|Z_{eq}|=\sqrt{0{,}01434^2+0{,}03507^2}=0{,}03788$ pu. Coinciden porque en el ensayo circula la corriente nominal ($1$ pu). Es el valor que la placa llama impedancia de cortocircuito.</p></div></details>
+</article>
+</section>
+<section class="nivel n-a" id="avanzado">
+<h2>Avanzado <small>3 ejercicios. Problemas completos, del largo de una pregunta de evaluación.</small></h2>
+<article class="ej" id="e13">
+<h3><span class="num">13</span> Regulación según el factor de potencia</h3>
+<p class="meta">Clase 8 · basado en Chapman 2-1 c) y Fitzgerald 2.17</p>
+<div class="enun"><p>El transformador del ejercicio 11 entrega corriente nominal a $220$ V. Use el circuito aproximado.</p>
+<ol type="a"><li>Calcule la regulación con factor de potencia $0{,}8$ en atraso, unitario y $0{,}8$ en adelanto.</li><li>Dibuje los tres diagramas fasoriales.</li><li>¿Con qué factor de potencia la regulación es cero?</li><li>En el caso de $0{,}8$ en atraso, ¿qué voltaje hay que aplicar en alta?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $3{,}27\,\%$, $1{,}49\,\%$, $-0{,}889\,\%$. c) $fp\approx0{,}918$ en adelanto. d) $3408$ V.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><p>En pu, a plena carga, $V_2=1\angle0^\circ$ e $|I|=1$. Con $Z_{eq}=0{,}01434+j0{,}03507$ pu:</p>$$\mathbf V_1=1+Z_{eq}\,\mathbf I,\qquad\text{Reg}=\frac{|\mathbf V_1|-1}{1}\cdot100$$
+<p><b>a)</b></p><table><tr><th>Factor de potencia</th><th>$\mathbf V_1$ [pu]</th><th>Regulación</th></tr><tr><td>$0{,}8$ en atraso</td><td>$1{,}0327\angle1{,}08^\circ$</td><td>$3{,}27\,\%$</td></tr><tr><td>$1$ (unitario)</td><td>$1{,}0149\angle1{,}98^\circ$</td><td>$1{,}49\,\%$</td></tr><tr><td>$0{,}8$ en adelanto</td><td>$0{,}99111\angle2{,}12^\circ$</td><td>$-0{,}889\,\%$</td></tr></table>
+<p><b>b)</b> El triángulo $R_{eq}I$, $X_{eq}I$ no cambia de tamaño: gira junto con la corriente.</p><figure class="anim" data-anim="regfasor"><figcaption>Mueva el factor de potencia. El círculo marca |V₂|: si V₁ queda fuera, la regulación es positiva; si queda dentro, negativa. Las caídas están ampliadas.</figcaption></figure>
+<p><b>c)</b> Se busca $|\mathbf V_1|=1$. De $|1+Z_{eq}\mathbf I|^2=1$ resulta $2(R\cos\theta-X\,\text{sen}\,\theta)+|Z_{eq}|^2=0$. Si se desprecia $|Z_{eq}|^2$, queda $\tan\theta=\dfrac{R}{X}=0{,}4088$, es decir $\theta=22{,}2^\circ$. Sin despreciarlo, $\theta=23{,}3^\circ$ y $fp=0{,}918$ en adelanto.</p>
+<p><b>d)</b> $1{,}0327\cdot3300=3408$ V.</p></div></details>
+</article>
+<article class="ej" id="e14">
+<h3><span class="num">14</span> Eficiencia y punto de máxima eficiencia</h3>
+<p class="meta">Clase 8 · basado en Fitzgerald 2.17 y Chapman 2-1 e)</p>
+<div class="enun"><p>Use el transformador del ejercicio 11 con carga de factor de potencia $0{,}85$ en atraso y voltaje nominal. Suponga pérdidas en el fierro constantes.</p>
+<ol type="a"><li>Calcule las pérdidas en el cobre a corriente nominal.</li><li>Calcule la eficiencia a plena carga y a media carga.</li><li>¿A qué fracción de la carga nominal es máxima la eficiencia y cuánto vale?</li>
+<li>En un día trabaja $8$ h a plena carga, $10$ h al $40\,\%$ y $6$ h en vacío. Calcule la energía entregada, la energía perdida y la eficiencia del día.</li><li>¿Por qué en un transformador de distribución interesa que las pérdidas en el fierro sean bajas?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $430{,}1$ W. b) $97{,}63\,\%$ y $97{,}72\,\%$. c) Al $66{,}5\,\%$ de la carga, con $97{,}81\,\%$. d) $306$ kWh entregados, $8{,}689$ kWh perdidos, $97{,}24\,\%$.</p></div></details>
+<details class="des"><summary>Ver desarrollo <span class="chip">con animación</span></summary><div class="cont"><p><b>a)</b> $I_{1n}=9{,}091$ A y $P_{cu}=I_{1n}^2R_{eq}=430{,}1$ W. Casi igual a los $430$ W del ensayo, que se hizo a corriente nominal.</p>
+<p><b>b)</b> Con $x$ = fracción de carga, el fierro queda fijo y el cobre cambia con $x^2$:</p>$$\eta(x)=\frac{x\,S\cos\theta}{x\,S\cos\theta+P_{fe}+x^2P_{cu}}\cdot100$$
+<p>$\eta(1)=\dfrac{25\,500}{25\,500+190+430{,}1}=97{,}63\,\%$, $\qquad\eta(0{,}5)=\dfrac{12\,750}{12\,750+190+107{,}5}=97{,}72\,\%$.</p>
+<p><b>c)</b> El máximo ocurre cuando las pérdidas del cobre igualan a las del fierro:</p>$$x^2P_{cu}=P_{fe}\ \Rightarrow\ x=\sqrt{\frac{190}{430{,}1}}=0{,}6647,\qquad\eta_{máx}=97{,}81\,\%$$
+<figure class="anim" data-anim="eficiencia"><figcaption>Recorra la carga: la eficiencia es máxima justo donde se cruzan las pérdidas del cobre y las del fierro.</figcaption></figure>
+<p><b>d)</b> Entregada: $25{,}5\,(8\cdot1+10\cdot0{,}4)=306$ kWh. Perdida: fierro $24\cdot0{,}19=4{,}56$ kWh, más cobre $0{,}4301\,(8\cdot1^2+10\cdot0{,}4^2)=4{,}129$ kWh, en total $8{,}689$ kWh. La eficiencia del día es $97{,}24\,\%$.</p>
+<p><b>e)</b> Porque está conectado las <b>24 horas</b>. Aquí el fierro pierde más energía al día que el cobre, aunque a plena carga su potencia sea menos de la mitad.</p></div></details>
+</article>
+<article class="ej" id="e15">
+<h3><span class="num">15</span> Alimentador, transformador y carga</h3>
+<p class="meta">Clases 5 a 8 · basado en Chapman 2-2 y Fitzgerald 2.13</p>
+<div class="enun"><p>Una fuente alimenta, por una línea de $6+j14\ \Omega$, el lado de alta del transformador del ejercicio 11. La carga en baja consume $24$ kW a $220$ V con factor de potencia $0{,}8$ en atraso. Para los voltajes desprecie la corriente de la rama paralela.</p>
+<ol type="a"><li>Calcule la corriente en la carga y en la línea.</li><li>Calcule el voltaje en los terminales de alta del transformador.</li><li>Calcule el voltaje de la fuente.</li><li>Calcule la eficiencia del conjunto, incluidas las pérdidas en el fierro.</li><li>Si la misma línea llevara esa potencia a $220$ V, ¿cuánto se perdería en ella? ¿Qué concluye?</li></ol></div>
+<details class="resp"><summary>Ver respuesta</summary><div class="cont"><p>a) $136{,}4$ A y $9{,}091$ A. b) $3408$ V. c) $3530$ V. d) $95{,}51\,\%$. e) $111{,}6$ kW, más que toda la carga: es inviable.</p></div></details>
+<details class="des"><summary>Ver desarrollo</summary><div class="cont"><p><b>a)</b> $I_2=\dfrac{24\,000}{220\cdot0{,}8}=136{,}4$ A. En alta: $I_1=\dfrac{I_2}{15}=9{,}091\angle-36{,}87^\circ$ A.</p>
+<p><b>b)</b> Todo referido a alta: $V_2'=15\cdot220=3300$ V.</p>$$\mathbf V_1=3300+(5{,}204+j12{,}73)(9{,}091\angle-36{,}87^\circ)=3408\angle 1{,}08^\circ\ \text{V}$$
+<p><b>c)</b> Se suma la caída en la línea:</p>$$\mathbf V_s=\mathbf V_1+(6+j14)(9{,}091\angle-36{,}87^\circ)=3530\angle 2{,}16^\circ\ \text{V}$$
+<p><b>d)</b> Línea: $9{,}091^2\cdot6=495{,}9$ W. Cobre: $9{,}091^2\cdot5{,}204=430{,}1$ W. Fierro: $\dfrac{3408^2}{57{,}32\cdot10^3}=202{,}6$ W.</p>$$\eta=\frac{24\,000}{24\,000+495{,}9+430{,}1+202{,}6}\cdot100=95{,}51\,\%$$
+<p><b>e)</b> Con $136{,}4$ A en la línea se perderían $136{,}4^2\cdot6=111{,}6$ kW. Subir el voltaje $15$ veces baja la corriente $15$ veces y las pérdidas $15^2=225$ veces. Esa es la razón de ser de los transformadores en la transmisión.</p></div></details>
+</article>
+</section>
+</main>
+<footer><p>Los enunciados y los datos son propios. Cuando un ejercicio sigue la idea de un problema de un libro, se indica cuál: Chapman, <em>Máquinas eléctricas</em>, 5.ª ed.; Fitzgerald, Kingsley y Umans, <em>Electric Machinery</em>, 6.ª ed.</p></footer>
+<script src="../tombola/katex/katex.min.js"></script>
+<script src="../tombola/katex/auto-render.min.js"></script>
+<script src="guia.js"></script>
+</body>
+</html>
