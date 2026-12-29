@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 490" width="940" height="490" font-family="Arial, sans-serif" font-size="14">
+<defs><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1565c0"/></marker><marker id="r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c62828"/></marker><marker id="g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2e7d32"/></marker><marker id="k" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<rect width="940" height="490" fill="#fff"/>
+<text x="470" y="24" text-anchor="middle" font-size="16" font-weight="bold">Generador en barra infinita (200 kVA, 480 V; ejes en kW y kvar)</text>
+<line x1="24.2" y1="425" x2="425.4" y2="425" stroke="#555" stroke-width="1.5" marker-end="url(#k)"/>
+<line x1="245" y1="440" x2="245" y2="86.2" stroke="#555" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="428.4" y="430" fill="#333" text-anchor="start" font-size="14" >Q</text>
+<text x="238" y="94.2" fill="#333" text-anchor="end" font-size="14" >P</text>
+<line x1="69" y1="422" x2="69" y2="428" stroke="#555" stroke-width="1.2" />
+<text x="69" y="443" fill="#555" text-anchor="middle" font-size="12" >−200</text>
+<line x1="157" y1="422" x2="157" y2="428" stroke="#555" stroke-width="1.2" />
+<text x="157" y="443" fill="#555" text-anchor="middle" font-size="12" >−100</text>
+<line x1="333" y1="422" x2="333" y2="428" stroke="#555" stroke-width="1.2" />
+<text x="333" y="443" fill="#555" text-anchor="middle" font-size="12" >100</text>
+<text x="235" y="52" fill="#333" text-anchor="middle" font-size="15" font-weight="bold">Caso I: P constante, cambia E<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan></text>
+<line x1="33.8" y1="284.2" x2="394.6" y2="284.2" stroke="#b26a00" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="392.6" y="260.2" fill="#b26a00" text-anchor="end" font-size="14" >P = 160 kW</text>
+<line x1="46.2" y1="425" x2="350.6" y2="284.2" stroke="#c62828" stroke-width="2.5" marker-end="url(#r)"/>
+<circle cx="350.6" cy="284.2" r="5" fill="#c62828"/>
+<line x1="46.2" y1="425" x2="245" y2="284.2" stroke="#c62828" stroke-width="2.5" marker-end="url(#r)"/>
+<circle cx="245" cy="284.2" r="5" fill="#c62828"/>
+<line x1="46.2" y1="425" x2="157" y2="284.2" stroke="#c62828" stroke-width="2.5" marker-end="url(#r)"/>
+<circle cx="157" cy="284.2" r="5" fill="#c62828"/>
+<line x1="46.2" y1="425" x2="46.2" y2="284.2" stroke="#c62828" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="46.2" cy="284.2" r="5" fill="#ad1457"/>
+<text x="40.9" y="273.6" fill="#ad1457" text-anchor="start" font-size="13" >δ = 90°</text>
+<text x="158.8" y="273.6" fill="#333" text-anchor="middle" font-size="13" >1</text>
+<text x="236.2" y="273.6" fill="#333" text-anchor="end" font-size="13" >2</text>
+<text x="355.9" y="300" fill="#333" text-anchor="start" font-size="13" >3</text>
+<text x="235" y="470" fill="#555" text-anchor="middle" font-size="13" >Más I<tspan dy="4" font-size="75%">F</tspan><tspan dy="-4">&#8203;</tspan>: el punto va hacia +Q y δ baja.</text>
+<line x1="484.2" y1="425" x2="885.4" y2="425" stroke="#555" stroke-width="1.5" marker-end="url(#k)"/>
+<line x1="705" y1="440" x2="705" y2="86.2" stroke="#555" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="888.4" y="430" fill="#333" text-anchor="start" font-size="14" >Q</text>
+<text x="698" y="94.2" fill="#333" text-anchor="end" font-size="14" >P</text>
+<line x1="529" y1="422" x2="529" y2="428" stroke="#555" stroke-width="1.2" />
+<text x="529" y="443" fill="#555" text-anchor="middle" font-size="12" >−200</text>
+<line x1="617" y1="422" x2="617" y2="428" stroke="#555" stroke-width="1.2" />
+<text x="617" y="443" fill="#555" text-anchor="middle" font-size="12" >−100</text>
+<line x1="793" y1="422" x2="793" y2="428" stroke="#555" stroke-width="1.2" />
+<text x="793" y="443" fill="#555" text-anchor="middle" font-size="12" >100</text>
+<text x="695" y="52" fill="#333" text-anchor="middle" font-size="15" font-weight="bold">Caso II: E<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan> constante, cambia P</text>
+<path d="M841.6,425 A335.4,335.4 0 0 0 494.5,89.8" fill="none" stroke="#c62828" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="506.2" y1="425" x2="841.6" y2="425" stroke="#c62828" stroke-width="2.5" marker-end="url(#r)"/>
+<circle cx="841.6" cy="425" r="5" fill="#c62828"/>
+<line x1="506.2" y1="425" x2="834.1" y2="354.6" stroke="#c62828" stroke-width="2.5" marker-end="url(#r)"/>
+<circle cx="834.1" cy="354.6" r="5" fill="#c62828"/>
+<text x="843.1" y="357.6" fill="#b26a00" text-anchor="start" font-size="13" >80 kW</text>
+<line x1="506.2" y1="425" x2="810.6" y2="284.2" stroke="#c62828" stroke-width="2.5" marker-end="url(#r)"/>
+<circle cx="810.6" cy="284.2" r="5" fill="#c62828"/>
+<text x="819.6" y="287.2" fill="#b26a00" text-anchor="start" font-size="13" >160 kW</text>
+<circle cx="506.2" cy="89.6" r="5" fill="#ad1457"/>
+<text x="516.8" y="81.7" fill="#ad1457" text-anchor="start" font-size="13" >P<tspan dy="4" font-size="75%">max</tspan><tspan dy="-4">&#8203;</tspan> (δ = 90°)</text>
+<text x="695" y="470" fill="#555" text-anchor="middle" font-size="13" >Más P: el punto sube por el arco, δ crece y Q baja.</text>
+<line x1="470" y1="45" x2="470" y2="480" stroke="#ccc" stroke-width="1" />
+</svg>

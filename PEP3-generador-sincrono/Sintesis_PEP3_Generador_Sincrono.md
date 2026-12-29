@@ -1,7 +1,7 @@
 # Síntesis PEP3 — Generador síncrono
 
 **Máquinas Eléctricas – Conversión de Energía Eléctrica**
-Fuente principal: Chapman, *Máquinas Eléctricas* (5ª ed. en español), **Capítulo 4, pp. 147–199** (equivalente en la 4ª ed. en inglés: *Synchronous Generators*, cap. 5). Apoyo: clases 18–21 (Generador síncrono I–IV).
+Fuente principal: Chapman, *Máquinas Eléctricas* (5ª ed. en español), **Capítulo 4, pp. 147–199** (equivalente en la 4ª ed. en inglés: *Synchronous Generators*, cap. 5). Apoyo: clases 17–20 (Generador síncrono I–IV).
 
 > **Convención de este documento:** todo es **por fase** y con carga **balanceada**, salvo que se indique lo contrario. Se modela el rotor como **cilíndrico** (polos no salientes); el efecto de polos salientes queda fuera del curso.
 
@@ -11,14 +11,15 @@ Fuente principal: Chapman, *Máquinas Eléctricas* (5ª ed. en español), **Cap�
 
 | Entra | No entra (en esta síntesis) |
 |---|---|
-| Construcción, tipos de rotor, excitación (Cap. 4.1) | Operación en paralelo / sincronización (4.9) |
+| Construcción, tipos de rotor, excitación (Cap. 4.1) | Conexión en paralelo y sincronización, reparto de carga (4.9) |
 | Velocidad y frecuencia (4.2) | Transitorios, cortocircuito súbito, estabilidad transitoria (4.10) |
 | Voltaje interno generado (4.3) | Polos salientes, ejes d–q (Apéndice C) |
 | Circuito equivalente y diagrama fasorial (4.4–4.5) | Cargas desbalanceadas |
 | Potencia, pérdidas, eficiencia y par (4.6) | |
 | Ensayos de vacío, cortocircuito y resistencia DC; SCR (4.7) | |
 | Operación aislada, regulación de voltaje, ajuste de $`I_{F}`$ (4.8) | |
-| Valores nominales y curva de capacidad (4.11) | |
+| Generador en barra infinita, diagrama PQ y cuadrantes (Clase 20) | |
+| Valores nominales, límites de operación y curva de capacidad (4.11) | |
 
 ---
 
@@ -172,7 +173,8 @@ P_sal = 3·V_φ·I_A·cosθ
 \end{aligned}
 ```
 
-- Con $`V_{\varphi }`$ constante: $`P \propto I_{A}\cdot \cos \theta  \propto E_{A}\cdot \operatorname{sen} \delta`$ y $`Q \propto I_{A}\cdot \operatorname{sen} \theta`$. Útil para dibujar fasoriales cuando cambia la carga.
+- Con $`V_{\varphi }`$ constante: $`P \propto I_{A}\cdot \cos \theta  \propto E_{A}\cdot \operatorname{sen} \delta`$ y $`Q \propto I_{A}\cdot \operatorname{sen} \theta`$. Útil para dibujar fasoriales cuando cambia la carga. La fórmula de $`Q`$ en función de $`\delta`$ está en la sección 10.1.
+- **Efecto de la excitación:** $`P_{\text{máx}}`$ es proporcional a $`E_{A}`$. Con la misma $`P`$, más $`I_{F}`$ significa menor $`\delta`$ y más margen de estabilidad.
 - En máquinas reales, $`\delta`$ a plena carga es típicamente **20°–30°**, por lo que la reserva de potencia/par instantáneo máximo es al menos el doble de la nominal.
 
 ---
@@ -286,9 +288,98 @@ Procedimiento para hallar la $`I_{F}`$ requerida con carga: calcular $`E_{A} = V
 
 ---
 
-## 10. Valores nominales y curva de capacidad
+## 10. Generador en barra infinita y diagrama PQ
 
-### 10.1 Valores de placa
+En esta sección $`R_{A} \approx 0`$ y las potencias son **trifásicas** (factor 3). Las láminas de la Clase 20 usan otros símbolos para lo mismo: $`E_{g} = E_{A}`$, $`V = V_{\varphi }`$, $`I = I_{A}`$, $`\varphi  = \theta`$; además escriben las potencias **por fase** (sin el 3).
+
+### 10.1 P y Q a partir del diagrama fasorial
+
+Con $`V_{\varphi }`$ como referencia, $`E_{A} = V_{\varphi } + j X_{S}\cdot I_{A}`$ tiene dos proyecciones:
+
+```math
+\begin{aligned}
+& E_{A}\cdot \operatorname{sen} \delta  = X_{S}\cdot I_{A}\cdot \cos \theta \\
+& E_{A}\cdot \cos \delta  = V_{\varphi } + X_{S}\cdot I_{A}\cdot \operatorname{sen} \theta
+\end{aligned}
+```
+
+Al despejar $`I_{A}\cdot \cos \theta`$ e $`I_{A}\cdot \operatorname{sen} \theta`$ y multiplicar por $`3V_{\varphi }`$:
+
+```math
+\begin{aligned}
+& P = \frac{3\cdot V_{\varphi }\cdot E_{A}}{X_{S}}\cdot \operatorname{sen} \delta \\
+& Q = \frac{3\cdot V_{\varphi }\cdot (E_{A}\cdot \cos \delta  - V_{\varphi })}{X_{S}}
+\end{aligned}
+```
+
+- **Sobreexcitado:** $`E_{A}\cdot \cos \delta  > V_{\varphi }`$ → $`Q > 0`$, **entrega** reactivos ($`I_{A}`$ en atraso).
+- **Subexcitado:** $`E_{A}\cdot \cos \delta  < V_{\varphi }`$ → $`Q < 0`$, **absorbe** reactivos ($`I_{A}`$ en adelanto).
+- Si $`E_{A}\cdot \cos \delta  = V_{\varphi }`$ → $`Q = 0`$ y FP unitario. Ojo: se compara $`E_{A}\cdot \cos \delta`$, no $`E_{A}`$.
+
+### 10.2 Del fasorial al diagrama PQ
+
+Se multiplican los tres lados del triángulo de voltajes por $`3V_{\varphi }/X_{S}`$:
+
+| Lado del fasorial [V] | Lado en el diagrama PQ [kVA] |
+|---|---|
+| $`V_{\varphi }`$ | $`3V_{\varphi }^{2}/X_{S}`$ |
+| $`E_{A}`$ | $`3V_{\varphi }E_{A}/X_{S}`$ |
+| $`X_{S}I_{A}`$ | $`3V_{\varphi }I_{A} = S`$ |
+
+![Del diagrama fasorial al diagrama PQ](img/diagrama_pq.svg)
+
+- El origen de los ejes PQ queda en la punta de $`V_{\varphi }`$. El vértice del triángulo, donde se mide $`\delta`$, queda en $`P = 0`$, $`Q = -3V_{\varphi }^{2}/X_{S}`$.
+- La punta de $`E_{A}`$ es el **punto de operación** $`(P, Q)`$. El ángulo $`\theta`$ se ve entre $`S`$ y el eje $`P`$.
+
+### 10.3 Los cuatro cuadrantes
+
+Con $`P`$ y $`Q`$ positivas cuando la máquina las **entrega**:
+
+| | $`Q < 0`$ (absorbe) | $`Q > 0`$ (entrega) |
+|---|---|---|
+| $`P > 0`$, $`\delta  > 0`$ | Generador subexcitado | Generador sobreexcitado |
+| $`P < 0`$, $`\delta  < 0`$ | Motor subexcitado (inductivo) | Motor sobreexcitado (capacitivo) |
+
+![Los cuatro cuadrantes del diagrama PQ](img/cuadrantes_pq.svg)
+
+En los motores la corriente **entra** a la máquina: $`V_{\varphi } = E_{A} + j X_{S}\cdot I_{A}`$.
+
+### 10.4 Barra infinita: qué se controla y con qué
+
+Una barra infinita es una red tan grande que **$`V_{\varphi }`$ y $`\omega`$ son constantes**, haga lo que haga el generador. Solo quedan dos mandos:
+
+| Mando | Cambia | Controla |
+|---|---|---|
+| Par del motor primario | $`P_{\mathrm{mec}}`$ | **$`P`$** |
+| Corriente de campo $`I_{F}`$ | $`E_{A}`$ | **$`Q`$** |
+
+Diferencia con el generador aislado (sección 9): ahí $`I_{F}`$ ajusta el **voltaje**; en barra infinita el voltaje no cambia y $`I_{F}`$ ajusta los **reactivos**.
+
+### 10.5 Caso I: P constante, $`E_{A}`$ variable
+
+Se mueve solo $`I_{F}`$. Como $`P`$, $`V_{\varphi }`$ y $`X_{S}`$ son constantes, **$`E_{A}\cdot \operatorname{sen} \delta`$ es constante**: el punto recorre una **recta horizontal** en el diagrama PQ.
+
+- Más $`I_{F}`$ → sube $`E_{A}`$, baja $`\delta`$, sube $`Q`$: más lejos del límite de estabilidad.
+- Con $`Q = 0`$ la corriente $`I_{A}`$ es **mínima**, porque $`I_{A} = \sqrt{P^{2}+Q^{2}}/(3V_{\varphi })`$.
+- $`E_{A}`$ no puede bajar de $`E_{A,\text{mín}} = P\cdot X_{S}/(3V_{\varphi })`$: ahí $`\delta  = 90^{\circ}`$ y se pierde el sincronismo. Tampoco puede superar su valor máximo (límite de campo).
+
+### 10.6 Caso II: $`E_{A}`$ constante, P variable
+
+Se mueve solo el par, $`\tau  = P/\omega _{m}`$. El punto recorre una **circunferencia** de radio $`3V_{\varphi }E_{A}/X_{S}`$ centrada en $`Q = -3V_{\varphi }^{2}/X_{S}`$.
+
+- Más $`P`$ → sube $`\delta`$ y **$`Q`$ baja sin que nadie la controle**. El FP también cambia.
+- Con $`\delta`$ pequeño, $`\cos \delta  \approx 1`$ y $`Q \approx 3V_{\varphi }(E_{A} - V_{\varphi })/X_{S} \approx`$ constante.
+- El máximo es $`P_{\text{máx}} = 3V_{\varphi }E_{A}/X_{S}`$ en $`\delta  = 90^{\circ}`$.
+
+![Casos I y II de un generador en barra infinita](img/barra_infinita_casos.svg)
+
+Los puntos 1, 2 y 3 de la figura se calculan en el Ejemplo 5, y los del Caso II en el Ejemplo 6.
+
+---
+
+## 11. Valores nominales y curva de capacidad
+
+### 11.1 Valores de placa
 
 Voltaje, frecuencia, velocidad, **potencia aparente (kVA/MVA)**, **factor de potencia**, corriente de campo, factor de servicio.
 
@@ -300,32 +391,28 @@ Voltaje, frecuencia, velocidad, **potencia aparente (kVA/MVA)**, **factor de pot
 - El eje es mecánicamente mucho más fuerte que el límite térmico en régimen permanente. Un generador puede entregar breve y temporalmente mucho más que su nominal (incluso hasta 300 %), pero la sobrecarga prolongada quema el aislamiento (clases A, B, F, H; regla empírica: +10 °C reduce a la mitad la vida útil).
 - **Factor de servicio** = potencia máxima real / potencia nominal (p. ej. 1,15 → puede operar al 115 % indefinidamente).
 
-### 10.2 Curva de capacidad (plano P–Q, $`V_{\varphi }`$ constante en valor nominal)
+### 11.2 Límites de operación y curva de capacidad
 
-Se obtiene del diagrama fasorial multiplicando los lados por $`3V_{\varphi }/X_{S}`$:
-
-```math
-\begin{aligned}
-& P = 3\cdot V_{\varphi }\cdot I_{A}\cdot \cos \theta \quad Q = 3\cdot V_{\varphi }\cdot I_{A}\cdot \operatorname{sen} \theta
-\end{aligned}
-```
+Es el diagrama PQ de la sección 10.2 ($`V_{\varphi }`$ constante en su valor nominal) con los límites de la máquina dibujados encima. **$`P`$ va en el eje vertical y $`Q`$ en el horizontal**, como en la Clase 20.
 
 | Límite | Figura en el plano P–Q | Fórmula |
 |---|---|---|
 | **Corriente de armadura** ($`\vert I_{A}\vert \le I_{A,\mathrm{nom}}`$) | Círculo con centro en el origen | Radio $`S = 3\cdot V_{\varphi }\cdot I_{A,\mathrm{nom}}`$ |
 | **Corriente de campo** ($`E_{A} \le E_{A,\text{máx}}`$) | Círculo con centro en $`Q = -3\cdot V_{\varphi }^{2}/X_{S}`$ | Radio $`3\cdot E_{A,\text{máx}}\cdot V_{\varphi } / X_{S}`$ |
-| **Potencia del motor primario** | Recta vertical | $`P_{\text{máx},\mathrm{sal}} \approx P_{\text{máx},\mathrm{entr}} - P_{\mathrm{mec}} - P_{\text{núcleo}}`$ |
-| (Estabilidad estática) | | $`\delta  = 90^{\circ}`$, rara vez se acerca |
+| **Potencia del motor primario** (par máximo) | Recta horizontal | $`P_{\text{máx},\mathrm{sal}} \approx P_{\text{máx},\mathrm{entr}} - P_{\mathrm{mec}} - P_{\text{núcleo}}`$ |
+| **Estabilidad** | Recta por el vértice, con ángulo $`\delta`$ respecto del eje $`Q`$ | Teórico $`\delta  = 90^{\circ}`$; práctico $`\delta  < 75^{\circ}`$, menor con polos salientes |
 
 ![Curva de capacidad del Ejemplo 4-8: límites de armadura, campo y motor primario](img/curva_capacidad.svg)
 
-Punto de operación seguro: **dentro de todos los límites a la vez**.
-Para el punto $`(P, Q)`$ con $`P`$ fijo: $`Q_{\text{máx}}`$ se lee donde la recta $`P =\text{ cte}`$ corta el límite más restrictivo (a bajo $`P`$ y mucha reactiva, suele mandar el campo; con mucho $`P`$, la armadura o el motor primario).
-Para $`P = 0`$: $`Q_{\text{máx}} = 3\cdot E_{A,\text{máx}}\cdot V_{\varphi }/X_{S} - 3\cdot V_{\varphi }^{2}/X_{S}`$.
+- Punto de operación seguro: **dentro de todos los límites a la vez**.
+- Operación normal: $`0^{\circ} < \delta  < 40^{\circ}`$. El campo también tiene un mínimo, $`E_{A,\text{mín}}`$, que evita acercarse a la pérdida de sincronismo.
+- Qué protege cada límite: inducido → calentamiento del **estator**; campo → calentamiento del **rotor**; motor primario → par disponible en el eje.
+- Con $`P`$ fijo: $`Q_{\text{máx}}`$ se lee donde la recta $`P =\text{ cte}`$ corta el límite más restrictivo (a bajo $`P`$ y mucha reactiva, suele mandar el campo; con mucho $`P`$, la armadura o el motor primario).
+- Con $`P = 0`$: $`Q_{\text{máx}} = 3\cdot E_{A,\text{máx}}\cdot V_{\varphi }/X_{S} - 3\cdot V_{\varphi }^{2}/X_{S}`$.
 
 ---
 
-## 11. Receta paso a paso para problemas tipo PEP
+## 12. Receta paso a paso para problemas tipo PEP
 
 **A. Datos de partida**
 1. Identificar conexión del estator (Y o Δ) y pasar todo a **valores por fase** ($`V_{\varphi }`$, $`I_{A}`$).
@@ -338,7 +425,7 @@ Para $`P = 0`$: $`Q_{\text{máx}} = 3\cdot E_{A,\text{máx}}\cdot V_{\varphi }/X
 3. Fasorial: $`V_{\varphi }`$ como referencia, $`R_{A}\cdot I_{A}`$ en fase con $`I_{A}`$, $`j X_{S}\cdot I_{A}`$ a +90° de $`I_{A}`$, $`E_{A}`$ es la suma.
 
 **C. Dado $`V_{\varphi }`$, $`I_{A}`$ y FP → hallar $`E_{A}`$, $`\delta`$, $`I_{F}`$**
-1. $`\theta  = \pm \arccos (\mathrm{FP})`$ (− atraso, + adelanto) → $`I_{A} = \vert I_{A}\vert \angle (-\theta )`$ (en atraso).
+1. $`\theta  = \pm \arccos (\mathrm{FP})`$ (+ atraso, − adelanto) → $`I_{A} = \vert I_{A}\vert \angle (-\theta )`$.
 2. $`E_{A} = V_{\varphi } + R_{A}\cdot I_{A} + j X_{S}\cdot I_{A}`$ → módulo y ángulo $`\delta`$.
 3. $`I_{F}`$ desde la OCC con $`E_{A}`$ (recordar $`V_{T,\mathrm{oc}} = \sqrt{3}\cdot E_{A}`$ en Y).
 
@@ -354,6 +441,18 @@ Para $`P = 0`$: $`Q_{\text{máx}} = 3\cdot E_{A,\text{máx}}\cdot V_{\varphi }/X
 4. Corriente nominal: $`I_{\mathrm{nom}} = S_{\mathrm{nom}} / (\sqrt{3}\cdot V_{L,\mathrm{nom}})`$; con FP dado, $`I_{A} = I_{\mathrm{nom}} \angle \mp \arccos (\mathrm{FP})`$.
 5. Circuito en p.u.: $`E_{A,\mathrm{pu}} = V_{\mathrm{pu}} + (R_{A,\mathrm{pu}} + j X_{S,\mathrm{pu}})\cdot I_{\mathrm{pu}}`$ con $`V_{\mathrm{pu}} = 1\angle 0^{\circ}`$, $`I_{\mathrm{pu}} = 1\angle -\arccos (\mathrm{FP})`$ a plena carga.
 
+**F. Generador en barra infinita ($`R_{A} \approx 0`$)**
+1. Calcular $`V_{\varphi }`$, el vértice $`-3V_{\varphi }^{2}/X_{S}`$ y ver qué queda fijo.
+2. **Cambia $`I_{F}`$ (Caso I):** $`P`$ fija → $`\operatorname{sen} \delta _{2} = \operatorname{sen} \delta _{1}\cdot E_{A1}/E_{A2}`$.
+3. **Cambia el par (Caso II):** $`E_{A}`$ fijo → $`\operatorname{sen} \delta _{2} = \operatorname{sen} \delta _{1}\cdot P_{2}/P_{1}`$.
+4. Con el nuevo $`\delta`$: $`Q = 3V_{\varphi }(E_{A}\cdot \cos \delta  - V_{\varphi })/X_{S}`$. Luego $`S`$, $`I_{A} = S/(3V_{\varphi })`$ y FP $`= P/S`$.
+
+**G. ¿Puede operar en un punto (P, Q)?**
+1. Inducido: $`\sqrt{P^{2}+Q^{2}} \le S_{\mathrm{nom}}`$.
+2. Motor primario: $`P \le P_{\text{máx},\mathrm{sal}}`$ (restar pérdidas mecánicas y de núcleo).
+3. Campo: $`\sqrt{P^{2} + (Q + 3V_{\varphi }^{2}/X_{S})^{2}} \le 3V_{\varphi }E_{A,\text{máx}}/X_{S}`$, con $`E_{A,\text{máx}}`$ del punto nominal.
+4. $`Q_{\text{máx}}`$ con $`P`$ dado: $`\sqrt{(3V_{\varphi }E_{A,\text{máx}}/X_{S})^{2} - P^{2}} - 3V_{\varphi }^{2}/X_{S}`$, y comprobar que el inducido no limite antes.
+
 **Errores comunes**
 - Mezclar valores de **línea** y de **fase** (olvidar $`\sqrt{3}`$) y confundir Y con Δ.
 - Usar $`V_{T}`$ de línea en vez de $`V_{\varphi }`$ al calcular $`E_{A}`$.
@@ -362,10 +461,13 @@ Para $`P = 0`$: $`Q_{\text{máx}} = 3\cdot E_{A,\text{máx}}\cdot V_{\varphi }/X
 - Calcular $`X_{S}`$ con $`E_{A}`$ e $`I_{\mathrm{sc}}`$ de **distinta** $`I_{F}`$.
 - Olvidar que la **eficiencia** usa $`P_{\mathrm{entr}} = P_{\mathrm{sal}} +\text{ todas las pérdidas}`$ y que $`\tau _{\mathrm{ap}}`$ usa $`P_{\mathrm{entr}}`$ (no $`P_{\mathrm{conv}}`$).
 - Signo del FP: **atraso → $`I_{A}`$ retrasa a $`V_{\varphi }`$** ($`E_{A}`$ es mayor); adelanto → $`E_{A}`$ menor.
+- Medir el límite de campo desde el **origen**: su centro es $`Q = -3V_{\varphi }^{2}/X_{S}`$.
+- Creer que en barra infinita $`I_{F}`$ cambia el voltaje o la potencia activa: cambia $`Q`$ (y $`\delta`$).
+- Olvidar el factor 3 al pasar de las potencias por fase de las láminas a las trifásicas.
 
 ---
 
-## 12. Ejemplos resueltos
+## 13. Ejemplos resueltos
 
 ### Ejemplo 1 — Ensayos para obtener $`R_{A}`$ y $`X_{S}`$ (Chapman, Ej. 4-1)
 
@@ -409,20 +511,57 @@ Generador de 200 kVA, 480 V, 50 Hz, Y, $`I_{F}`$ nominal 5 A. Ensayos: $`V_{T,\m
 
 ![Ejemplo 3: diagrama fasorial](img/ejemplo3_fasorial.svg)
 
-### Ejemplo 4 — Curva de capacidad (Chapman, Ej. 4-8, resumen)
+### Ejemplo 4 — Curva de capacidad (Chapman, Ej. 4-8)
 
 6 polos, 480 V, 50 Hz, Y, 50 kVA FP 0,8 atraso, $`X_{S} = 1{,}0 \Omega`$, turbina de 45 kW, pérdidas mecánicas 1,5 kW y de núcleo 1,0 kW.
 
-- $`V_{\varphi } = 277\,\mathrm{V}`$; $`I_{A,\text{máx}} = 50\,\mathrm{kVA}/(3\cdot 277) = 60\,\mathrm{A}`$.
-- Centro del círculo de campo: $`Q = -3\cdot 277^{2}/1{,}0 = -230 \mathrm{kVAR}`$.
-- $`E_{A,\text{máx}} = 277 + j 1{,}0\cdot 60\angle -36{,}87^{\circ} = 317\angle 8{,}7^{\circ}\,\mathrm{V}`$ → radio $`3\cdot 317\cdot 277/1{,}0 = 263 \mathrm{kVAR}`$.
+**a) Límites de la curva** (figura de la sección 11.2)
+
+- $`V_{\varphi } = 480/\sqrt{3} = 277{,}1\,\mathrm{V}`$; $`I_{A,\text{máx}} = 50\,\mathrm{kVA}/(3\cdot 277{,}1) = 60{,}1\,\mathrm{A}`$ → círculo del inducido de radio 50 kVA.
+- Centro del círculo de campo: $`Q = -3\cdot 277{,}1^{2}/1{,}0 = -230{,}4\,\mathrm{kvar}`$.
+- $`E_{A,\text{máx}} = 277{,}1 + j 1{,}0\cdot 60{,}1\angle -36{,}87^{\circ} = 316{,}9\angle 8{,}7^{\circ}\,\mathrm{V}`$ → radio $`3\cdot 277{,}1\cdot 316{,}9/1{,}0 = 263{,}5\,\mathrm{kVA}`$.
 - Límite del motor primario: $`P_{\text{máx},\mathrm{sal}} \approx 45 - 1{,}5 - 1{,}0 = 42{,}5\,\mathrm{kW}`$.
-- $`Q_{\text{máx}}`$ a $`P = 0`$: $`263 - 230 = 33 \mathrm{kVAR}`$.
-- ¿56 A con FP 0,7 atraso? $`P = 32{,}6\,\mathrm{kW}`$, $`Q = 33{,}2 \mathrm{kVAR}`$ → dentro del círculo de armadura pero **fuera** del de campo → **no es seguro**.
+
+**b) ¿56 A con FP 0,7 en atraso?**
+
+- $`S = 3\cdot 277{,}1\cdot 56 = 46{,}6\,\mathrm{kVA}`$, $`P = 32{,}6\,\mathrm{kW}`$, $`Q = 33{,}2\,\mathrm{kvar}`$.
+- Inducido: 56 A < 60,1 A, cumple. Motor primario: 32,6 kW < 42,5 kW, cumple.
+- Campo: la distancia al centro es $`\sqrt{32{,}6^{2} + (33{,}2 + 230{,}4)^{2}} = 265{,}7\,\mathrm{kVA} > 263{,}5`$ → **no cumple**. No puede operar ahí.
+
+**c) Reactivos máximos:** con $`P = 0`$, $`Q_{\text{máx}} = 263{,}5 - 230{,}4 = 33{,}1\,\mathrm{kvar}`$.
+
+**d) Reactivos máximos con 30 kW:** $`Q_{\text{máx}} = \sqrt{263{,}5^{2} - 30^{2}} - 230{,}4 \approx 31{,}3\,\mathrm{kvar}`$ (con todos los decimales). Comprobación: $`S = \sqrt{30^{2} + 31{,}3^{2}} = 43{,}4\,\mathrm{kVA} < 50`$, así que manda el campo.
+
+### Ejemplo 5 — Barra infinita, Caso I: se cambia la excitación
+
+El generador del Ejemplo 1 (200 kVA, 480 V, Y, $`X_{S} = 1{,}02 \Omega`$, $`R_{A}`$ despreciable) entrega 160 kW a una barra infinita de 480 V. Se varía solo $`I_{F}`$.
+
+- $`V_{\varphi } = 277{,}1\,\mathrm{V}`$ y $`3V_{\varphi }^{2}/X_{S} = 225{,}9\,\mathrm{kvar}`$.
+- $`E_{A}\cdot \operatorname{sen} \delta  = P\cdot X_{S}/(3V_{\varphi }) = 160\,000\cdot 1{,}02/(3\cdot 277{,}1) = 196{,}3\,\mathrm{V}`$, igual en todos los puntos.
+- $`E_{A}\cdot \cos \delta  = V_{\varphi } + Q\cdot X_{S}/(3V_{\varphi })`$. Por ejemplo, con $`Q = 120\,\mathrm{kvar}`$: $`277{,}1 + 147{,}2 = 424{,}4\,\mathrm{V}`$ → $`E_{A} = \sqrt{196{,}3^{2} + 424{,}4^{2}} = 467{,}6\,\mathrm{V}`$ y $`\delta  = 24{,}8^{\circ}`$.
+
+| Punto | $`Q`$ [kvar] | $`E_{A}`$ [V] | $`\delta`$ | $`I_{A}`$ [A] | FP |
+|---|---|---|---|---|---|
+| 3. Sobreexcitado | 120 | 467,6 | 24,8° | 240,6 | 0,80 en atraso |
+| 2. FP unitario | 0 | 339,6 | 35,3° | **192,5** (mínima) | 1,00 |
+| 1. Subexcitado | −100 | 249,8 | 51,8° | 226,9 | 0,85 en adelanto |
+| Límite de estabilidad | −225,9 | 196,3 | 90° | 332,9 | 0,58 en adelanto |
+
+El último punto es solo teórico: además de perder el sincronismo, excede la corriente nominal del inducido (240,6 A).
+
+### Ejemplo 6 — Barra infinita, Caso II: se cambia el par
+
+El mismo generador parte de 160 kW y 120 kvar ($`E_{A} = 467{,}6\,\mathrm{V}`$). Se baja el par de la turbina hasta 80 kW **sin tocar** $`I_{F}`$.
+
+- Radio: $`P_{\text{máx}} = 3\cdot 277{,}1\cdot 467{,}6/1{,}02 = 381{,}1\,\mathrm{kW}`$.
+- $`\delta  = \arcsin (80/381{,}1) = 12{,}1^{\circ}`$ (antes 24,8°).
+- $`Q = 381{,}1\cdot \cos 12{,}1^{\circ} - 225{,}9 = 146{,}7\,\mathrm{kvar}`$: **subió de 120 a 146,7 kvar** aunque nadie movió el campo.
+- $`S = \sqrt{80^{2} + 146{,}7^{2}} = 167{,}1\,\mathrm{kVA}`$ → $`I_{A} = 201\,\mathrm{A}`$, FP = 0,48 en atraso.
+- Si la potencia baja a 0: $`Q = 381{,}1 - 225{,}9 = 155{,}2\,\mathrm{kvar}`$. De 80 a 0 kW, $`Q`$ cambia solo 8,5 kvar: con $`\delta`$ pequeño es casi constante.
 
 ---
 
-## 13. Preguntas de autoevaluación
+## 14. Preguntas de autoevaluación
 
 1. ¿Por qué un generador de 60 Hz, 2 polos gira a 3600 r/min y qué ocurre con la frecuencia si el motor primario se frena?
 2. ¿Qué tres efectos explican que $`V_{\varphi } \ne E_{A}`$? ¿Cuáles se agrupan en $`X_{S}`$?
@@ -432,6 +571,22 @@ Generador de 200 kVA, 480 V, 50 Hz, Y, $`I_{F}`$ nominal 5 A. Ensayos: $`V_{T,\m
 6. ¿Por qué los generadores se especifican en kVA y no en kW?
 7. ¿Qué límite aparece en la curva de capacidad cuando el generador entrega mucha potencia reactiva inductiva? ¿Y cuando entrega mucha potencia activa?
 8. Un generador de 60 Hz, 480 V se llevará a operar a 50 Hz. ¿A qué voltaje máximo puede operar?
+9. Un generador en barra infinita aumenta su corriente de campo sin tocar la turbina. ¿Qué pasa con $`E_{A}`$, $`\delta`$, $`P`$ y $`Q`$? ¿Cómo se mueve el punto en el diagrama PQ?
+10. ¿Qué cambia al mover $`I_{F}`$ en un generador aislado y qué cambia en uno conectado a barra infinita?
+11. ¿Por qué un generador muy subexcitado está más cerca de perder el sincronismo?
+12. Con $`P`$ constante, ¿para qué factor de potencia es mínima la corriente del inducido? Justifique con el diagrama PQ.
+13. Dibuje la curva de capacidad con sus límites e indique qué parte de la máquina protege cada uno.
+14. El generador del Ejemplo 5 entrega 120 kW con $`E_{A} = 400\,\mathrm{V}`$. Calcule $`\delta`$, $`Q`$, $`I_{A}`$ y el FP. ¿Está sobreexcitado o subexcitado?
+15. ¿Puede el generador del Ejemplo 4 entregar 40 kW con FP 0,9 en atraso? Revise los tres límites.
+
+<details>
+<summary>Respuestas de los ejercicios 14 y 15</summary>
+
+**14.** $`P_{\text{máx}} = 326{,}0\,\mathrm{kW}`$ → $`\delta  = 21{,}6^{\circ}`$; $`Q = 77{,}3\,\mathrm{kvar}`$ (sobreexcitado); $`I_{A} = 171{,}7\,\mathrm{A}`$; FP = 0,84 en atraso.
+
+**15.** $`S = 40/0{,}9 = 44{,}4\,\mathrm{kVA} < 50`$; $`P = 40\,\mathrm{kW} < 42{,}5`$; $`Q = 19{,}4\,\mathrm{kvar}`$ y $`\sqrt{40^{2} + (19{,}4 + 230{,}4)^{2}} = 253{,}0\,\mathrm{kVA} < 263{,}5`$. Cumple los tres límites: **sí puede**.
+
+</details>
 
 ---
 
@@ -439,5 +594,5 @@ Generador de 200 kVA, 480 V, 50 Hz, Y, $`I_{F}`$ nominal 5 A. Ensayos: $`V_{T,\m
 
 - Chapman, S. *Máquinas Eléctricas*, 5ª ed. (español), Cap. 4: 4.1–4.8 (pp. 147–173) y 4.11 (pp. 191–198). Ejemplos 4-1, 4-2, 4-8.
 - Chapman, S. *Electric Machinery Fundamentals*, 4ª ed. (inglés), cap. *Synchronous Generators*.
-- Clases 18 a 21, "Generador síncrono I–IV".
+- Clases 17 a 20, "Generador síncrono I–IV". La sección 10 y los Ejemplos 5 y 6 siguen la Clase 20 (diagrama PQ y barra infinita).
 - Problemas tipo: PEP3 2026-1 (problemas 1 y 2).

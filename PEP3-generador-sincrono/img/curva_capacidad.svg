@@ -1,40 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 600" width="520" height="600" font-family="Arial, sans-serif" font-size="13">
-<defs>
-<clipPath id="cf"><circle cx="170" cy="518" r="420.8"/></clipPath>
-<clipPath id="cp"><rect x="170" y="0" width="68" height="600"/></clipPath>
-</defs>
-<rect width="520" height="600" fill="#fff"/>
-<text x="260" y="22" text-anchor="middle" font-size="15" font-weight="bold">Curva de capacidad (Chapman, Ej. 4-8)</text>
-<!-- region segura -->
-<g clip-path="url(#cf)"><g clip-path="url(#cp)"><circle cx="170" cy="150" r="80" fill="#c8e6c9"/></g></g>
-<!-- ejes -->
-<line x1="170" y1="44" x2="170" y2="590" stroke="#666"/><line x1="100" y1="150" x2="300" y2="150" stroke="#666"/>
-<text x="304" y="154">P, kW</text><text x="176" y="38">Q, kVAR</text>
-<g font-size="11" fill="#555">
-<line x1="218" y1="146" x2="218" y2="154" stroke="#666"/><text x="218" y="168" text-anchor="middle">30</text>
-<line x1="266" y1="146" x2="266" y2="154" stroke="#666"/><text x="266" y="168" text-anchor="middle">60</text>
-<line x1="166" y1="110" x2="174" y2="110" stroke="#666"/><text x="162" y="114" text-anchor="end">25</text>
-<line x1="166" y1="70" x2="174" y2="70" stroke="#666"/><text x="162" y="74" text-anchor="end">50</text>
-<line x1="166" y1="190" x2="174" y2="190" stroke="#666"/><text x="162" y="194" text-anchor="end">-25</text>
-<line x1="166" y1="230" x2="174" y2="230" stroke="#666"/><text x="162" y="234" text-anchor="end">-50</text>
-<line x1="166" y1="518" x2="174" y2="518" stroke="#666"/><text x="162" y="522" text-anchor="end">-230</text>
-</g>
-<!-- limite armadura -->
-<path d="M170,70 A80,80 0 0 1 250,150 A80,80 0 0 1 170,230" fill="none" stroke="#1565c0" stroke-width="2.5"/>
-<text x="262" y="176" fill="#1565c0">Armadura:</text><text x="262" y="192" fill="#1565c0">|I_A| &#8804; 60 A</text>
-<!-- limite campo -->
-<g clip-path="url(#cp)"><circle cx="170" cy="518" r="420.8" fill="none" stroke="#c62828" stroke-width="2.5"/></g>
-<text x="6" y="46" fill="#c62828">Campo:</text><text x="6" y="62" fill="#c62828">E_A &#8804; 317 V</text>
-<text x="6" y="78" fill="#c62828" font-size="11">(centro Q=&#8722;230,</text><text x="6" y="92" fill="#c62828" font-size="11">radio 263 kVAR)</text>
-<line x1="170" y1="518" x2="170" y2="518" />
-<circle cx="170" cy="518" r="4" fill="#c62828"/><text x="180" y="522" fill="#c62828" font-size="11">centro del c&#237;rculo de campo (&#8722;3V&#966;&#178;/X_S)</text>
-<!-- motor primario -->
-<line x1="238" y1="40" x2="238" y2="590" stroke="#2e7d32" stroke-width="2.5" stroke-dasharray="7 4"/>
-<text x="246" y="250" fill="#2e7d32">Motor primario:</text><text x="246" y="266" fill="#2e7d32">P &#8804; 42,5 kW</text>
-<!-- punto inseguro -->
-<line x1="216" y1="91" x2="228" y2="103" stroke="#d81b60" stroke-width="3"/><line x1="228" y1="91" x2="216" y2="103" stroke="#d81b60" stroke-width="3"/>
-<text x="246" y="84" fill="#d81b60" font-size="12">&#9668; 56 A, FP 0,7 atraso:</text><text x="246" y="98" fill="#d81b60" font-size="12">NO seguro (fuera del campo)</text>
-<text x="190" y="98" fill="#d81b60" font-size="12" display="none"></text>
-<text x="178" y="212" fill="#2e7d32" font-size="12">regi&#243;n segura</text>
-<text x="260" y="580" text-anchor="end" font-size="11" fill="#555">Escala igual en P y Q: 1,6 px por kW/kVAR</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370" width="680" height="370" font-family="Arial, sans-serif" font-size="14">
+<defs><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1565c0"/></marker><marker id="r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c62828"/></marker><marker id="g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2e7d32"/></marker><marker id="k" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<rect width="680" height="370" fill="#fff"/>
+<text x="340" y="24" text-anchor="middle" font-size="16" font-weight="bold">Curva de capacidad (Chapman, Ej. 4-8)</text>
+<path d="M130,300 L130.1,294.9 L130.3,289.8 L130.6,284.8 L131,279.7 L131.6,274.7 L132.3,269.6 L133.2,264.6 L134.1,259.6 L135.2,254.7 L136.4,249.7 L137.8,244.8 L139.2,240 L140.8,235.2 L142.5,230.4 L144.3,225.6 L146.3,220.9 L148.4,216.3 L150.5,211.7 L152.8,207.2 L155.3,202.7 L157.8,198.3 L160.4,194 L163.2,189.7 L166,185.5 L169,181.4 L172,177.3 L175.2,173.3 L178.5,169.5 L181.8,165.6 L185.3,161.9 L188.9,158.3 L192.5,154.8 L196.2,151.3 L200.1,148 L204,144.7 L207.9,141.6 L212,138.5 L216.1,135.6 L220.4,132.7 L224.6,130 L435.4,130 L438.5,132 L441.6,134 L444.5,136 L447.3,138 L450,140 L450.3,142 L450.6,144 L450.9,146 L451.2,148 L451.5,150 L451.8,152 L452,154 L452.3,156 L452.6,158 L452.9,160 L453.1,162 L453.4,164 L453.6,166 L453.9,168 L454.2,170 L454.4,172 L454.6,174 L454.9,176 L455.1,178 L455.3,180 L455.6,182 L455.8,184 L456,186 L456.2,188 L456.4,190 L456.7,192 L456.9,194 L457.1,196 L457.3,198 L457.4,200 L457.6,202 L457.8,204 L458,206 L458.2,208 L458.3,210 L458.5,212 L458.7,214 L458.8,216 L459,218 L459.2,220 L459.3,222 L459.5,224 L459.6,226 L459.7,228 L459.9,230 L460,232 L460.1,234 L460.3,236 L460.4,238 L460.5,240 L460.6,242 L460.7,244 L460.8,246 L460.9,248 L461,250 L461.1,252 L461.2,254 L461.3,256 L461.4,258 L461.4,260 L461.5,262 L461.6,264 L461.7,266 L461.7,268 L461.8,270 L461.8,272 L461.9,274 L461.9,276 L462,278 L462,280 L462,282 L462.1,284 L462.1,286 L462.1,288 L462.2,290 L462.2,292 L462.2,294 L462.2,296 L462.2,298 L462.2,300 L462.2,300 Z" fill="#c8e6c9"/>
+<line x1="90" y1="300" x2="590" y2="300" stroke="#555" stroke-width="1.5" marker-end="url(#k)"/>
+<line x1="330" y1="318" x2="330" y2="58" stroke="#555" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="594" y="305" fill="#333" text-anchor="start" font-size="14" >Q, kvar</text>
+<text x="338" y="60" fill="#333" text-anchor="start" font-size="14" >P, kW</text>
+<line x1="130" y1="303.2" x2="130" y2="296.8" stroke="#555" stroke-width="1.2" />
+<text x="130" y="318" fill="#555" text-anchor="middle" font-size="12" >−50</text>
+<line x1="230" y1="303.2" x2="230" y2="296.8" stroke="#555" stroke-width="1.2" />
+<text x="230" y="318" fill="#555" text-anchor="middle" font-size="12" >−25</text>
+<line x1="430" y1="303.2" x2="430" y2="296.8" stroke="#555" stroke-width="1.2" />
+<text x="430" y="318" fill="#555" text-anchor="middle" font-size="12" >25</text>
+<line x1="530" y1="303.2" x2="530" y2="296.8" stroke="#555" stroke-width="1.2" />
+<text x="530" y="318" fill="#555" text-anchor="middle" font-size="12" >50</text>
+<line x1="326.8" y1="220" x2="333.2" y2="220" stroke="#555" stroke-width="1.2" />
+<text x="324" y="234" fill="#555" text-anchor="end" font-size="12" >20</text>
+<line x1="326.8" y1="140" x2="333.2" y2="140" stroke="#555" stroke-width="1.2" />
+<text x="324" y="154" fill="#555" text-anchor="end" font-size="12" >40</text>
+<path d="M530,300 A200,200 0 0 0 130,300" fill="none" stroke="#1565c0" stroke-width="2.5" />
+<path d="M462.2,300 L462.2,294 L462.1,288 L462,282 L461.9,276 L461.8,270 L461.6,264 L461.4,258 L461.1,252 L460.8,246 L460.5,240 L460.1,234 L459.7,228 L459.3,222 L458.8,216 L458.3,210 L457.8,204 L457.3,198 L456.7,192 L456,186 L455.3,180 L454.6,174 L453.9,168 L453.1,162 L452.3,156 L451.5,150 L450.6,144 L449.7,138 L448.7,132 L447.7,126 L446.7,120 L445.7,114 L444.6,108 L443.4,102 L442.3,96 L441.1,90 L439.8,84 L438.6,78 L437.2,72" fill="none" stroke="#c62828" stroke-width="2.5"/>
+<line x1="82" y1="130" x2="578" y2="130" stroke="#2e7d32" stroke-width="2.5" stroke-dasharray="7 4"/>
+<text x="66" y="200" fill="#1565c0" text-anchor="start" font-size="14" >Inducido</text>
+<text x="66" y="218" fill="#1565c0" text-anchor="start" font-size="12" >S ≤ 50 kVA</text>
+<text x="462" y="122" fill="#2e7d32" text-anchor="start" font-size="13" >Motor primario: P ≤ 42,5 kW</text>
+<text x="446" y="72" fill="#c62828" text-anchor="start" font-size="14" >Campo: E<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan> ≤ 317 V</text>
+<text x="446" y="90" fill="#c62828" text-anchor="start" font-size="12" >centro Q = −230 kvar, radio 263 kVA</text>
+<line x1="457" y1="163.6" x2="469" y2="175.6" stroke="#ad1457" stroke-width="3" />
+<line x1="457" y1="175.6" x2="469" y2="163.6" stroke="#ad1457" stroke-width="3" />
+<line x1="471" y1="169.6" x2="545" y2="169.6" stroke="#ad1457" stroke-width="1" />
+<text x="550" y="166.6" fill="#ad1457" text-anchor="start" font-size="12" >b) 56 A, FP 0,7:</text>
+<text x="550" y="181.6" fill="#ad1457" text-anchor="start" font-size="12" >excede el campo</text>
+<circle cx="455.4" cy="180" r="5" fill="#333"/>
+<line x1="462.4" y1="184" x2="545" y2="220" stroke="#333" stroke-width="1" />
+<text x="550" y="218" fill="#333" text-anchor="start" font-size="12" >d) 30 kW y</text>
+<text x="550" y="233" fill="#333" text-anchor="start" font-size="12" >31,3 kvar</text>
+<circle cx="462.2" cy="300" r="5" fill="#333"/>
+<line x1="468.2" y1="295" x2="545" y2="262" stroke="#333" stroke-width="1" />
+<text x="550" y="262" fill="#333" text-anchor="start" font-size="12" >c) 33,1 kvar</text>
+<text x="210" y="240" fill="#2e7d32" text-anchor="start" font-size="14" >zona permitida</text>
+<text x="330" y="350" fill="#c62828" text-anchor="middle" font-size="12" >&#9668; el centro del límite de campo queda fuera de la figura, en Q = −230 kvar</text>
 </svg>

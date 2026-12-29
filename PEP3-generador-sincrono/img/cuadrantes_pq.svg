@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 525" width="870" height="525" font-family="Arial, sans-serif" font-size="14">
+<defs><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1565c0"/></marker><marker id="r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c62828"/></marker><marker id="g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2e7d32"/></marker><marker id="k" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<rect width="870" height="525" fill="#fff"/>
+<text x="435" y="24" text-anchor="middle" font-size="16" font-weight="bold">Los cuatro cuadrantes del diagrama PQ</text>
+<line x1="20" y1="275" x2="840" y2="275" stroke="#555" stroke-width="1.5" marker-end="url(#k)"/>
+<line x1="430" y1="505" x2="430" y2="45" stroke="#555" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="843" y="280" fill="#333" text-anchor="start" font-size="14" >Q</text>
+<text x="422" y="54" fill="#333" text-anchor="end" font-size="14" >P</text>
+<line x1="505" y1="190" x2="650" y2="190" stroke="#1565c0" stroke-width="3" marker-end="url(#b)"/>
+<line x1="505" y1="190" x2="705.1" y2="132" stroke="#c62828" stroke-width="3" marker-end="url(#r)"/>
+<line x1="650" y1="190" x2="705.1" y2="132" stroke="#2e7d32" stroke-width="3" marker-end="url(#g)"/>
+<line x1="505" y1="190" x2="563" y2="245.1" stroke="#555" stroke-width="3" marker-end="url(#k)"/>
+<text x="656" y="195" fill="#1565c0" text-anchor="start" font-size="14" >V<tspan dy="4" font-size="75%">φ</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="710.1" y="126" fill="#c62828" text-anchor="start" font-size="14" >E<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="567" y="260.1" fill="#555" text-anchor="start" font-size="14" >I<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="689.5" y="171" fill="#2e7d32" text-anchor="start" font-size="12" >jX<tspan dy="4" font-size="75%">S</tspan><tspan dy="-4">&#8203;</tspan>I<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="640" y="72" fill="#333" text-anchor="middle" font-size="14" font-weight="bold">Generador sobreexcitado</text>
+<text x="640" y="90" fill="#555" text-anchor="middle" font-size="13" >P &gt; 0, entrega Q (I<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan> en atraso)</text>
+<line x1="95" y1="190" x2="240" y2="190" stroke="#1565c0" stroke-width="3" marker-end="url(#b)"/>
+<line x1="95" y1="190" x2="196.5" y2="146.5" stroke="#c62828" stroke-width="3" marker-end="url(#r)"/>
+<line x1="240" y1="190" x2="196.5" y2="146.5" stroke="#2e7d32" stroke-width="3" marker-end="url(#g)"/>
+<line x1="95" y1="190" x2="138.5" y2="146.5" stroke="#555" stroke-width="3" marker-end="url(#k)"/>
+<text x="246" y="195" fill="#1565c0" text-anchor="start" font-size="14" >V<tspan dy="4" font-size="75%">φ</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="201.5" y="140.5" fill="#c62828" text-anchor="start" font-size="14" >E<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="142.5" y="141.5" fill="#555" text-anchor="start" font-size="14" >I<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="238.3" y="164.3" fill="#2e7d32" text-anchor="start" font-size="12" >jX<tspan dy="4" font-size="75%">S</tspan><tspan dy="-4">&#8203;</tspan>I<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="205" y="72" fill="#333" text-anchor="middle" font-size="14" font-weight="bold">Generador subexcitado</text>
+<text x="205" y="90" fill="#555" text-anchor="middle" font-size="13" >P &gt; 0, absorbe Q (I<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan> en adelanto)</text>
+<line x1="95" y1="350" x2="240" y2="350" stroke="#1565c0" stroke-width="3" marker-end="url(#b)"/>
+<line x1="95" y1="350" x2="196.5" y2="393.5" stroke="#c62828" stroke-width="3" marker-end="url(#r)"/>
+<line x1="196.5" y1="393.5" x2="240" y2="350" stroke="#2e7d32" stroke-width="3" marker-end="url(#g)"/>
+<line x1="95" y1="350" x2="138.5" y2="393.5" stroke="#555" stroke-width="3" marker-end="url(#k)"/>
+<text x="246" y="355" fill="#1565c0" text-anchor="start" font-size="14" >V<tspan dy="4" font-size="75%">φ</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="201.5" y="409.5" fill="#c62828" text-anchor="start" font-size="14" >E<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="142.5" y="408.5" fill="#555" text-anchor="start" font-size="14" >I<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="238.3" y="385.8" fill="#2e7d32" text-anchor="start" font-size="12" >jX<tspan dy="4" font-size="75%">S</tspan><tspan dy="-4">&#8203;</tspan>I<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="205" y="470" fill="#333" text-anchor="middle" font-size="14" font-weight="bold">Motor subexcitado (inductivo)</text>
+<text x="205" y="488" fill="#555" text-anchor="middle" font-size="13" >P &lt; 0, absorbe Q</text>
+<line x1="505" y1="385" x2="650" y2="385" stroke="#1565c0" stroke-width="3" marker-end="url(#b)"/>
+<line x1="505" y1="385" x2="705.1" y2="443" stroke="#c62828" stroke-width="3" marker-end="url(#r)"/>
+<line x1="705.1" y1="443" x2="650" y2="385" stroke="#2e7d32" stroke-width="3" marker-end="url(#g)"/>
+<line x1="505" y1="385" x2="563" y2="329.9" stroke="#555" stroke-width="3" marker-end="url(#k)"/>
+<text x="646" y="376" fill="#1565c0" text-anchor="start" font-size="14" >V<tspan dy="4" font-size="75%">φ</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="710.1" y="459" fill="#c62828" text-anchor="start" font-size="14" >E<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="567" y="324.9" fill="#555" text-anchor="start" font-size="14" >I<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="689.5" y="418" fill="#2e7d32" text-anchor="start" font-size="12" >jX<tspan dy="4" font-size="75%">S</tspan><tspan dy="-4">&#8203;</tspan>I<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="640" y="488" fill="#333" text-anchor="middle" font-size="14" font-weight="bold">Motor sobreexcitado (capacitivo)</text>
+<text x="640" y="506" fill="#555" text-anchor="middle" font-size="13" >P &lt; 0, entrega Q</text>
+</svg>
