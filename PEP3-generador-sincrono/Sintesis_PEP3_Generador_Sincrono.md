@@ -134,7 +134,7 @@ Consecuencia: para mantener el mismo $`V_{T}`$, una carga **en atraso** exige **
 ```math
 \begin{aligned}
 & P_{\mathrm{sal}} = 3\cdot V_{\varphi }\cdot I_{A}\cdot \cos \theta  = \sqrt{3}\cdot V_{L}\cdot I_{L}\cdot \cos \theta \\
-& Q_{\mathrm{sal}} = 3\cdot V_{\varphi }\cdot I_{A}\cdot \operatorname{sen} \theta  = \sqrt{3}\cdot V_{L}\cdot I_{L}\cdot \operatorname{sen} \theta \\
+& Q_{\mathrm{sal}} = 3\cdot V_{\varphi }\cdot I_{A}\cdot \mathrm{sen}\,\theta  = \sqrt{3}\cdot V_{L}\cdot I_{L}\cdot \mathrm{sen}\,\theta \\
 & S\quad = 3\cdot V_{\varphi }\cdot I_{A}\quad = \sqrt{3}\cdot V_{L}\cdot I_{L}
 \end{aligned}
 ```
@@ -168,12 +168,12 @@ P_sal = 3·V_φ·I_A·cosθ
 
 ```math
 \begin{aligned}
-& P = 3\cdot V_{\varphi }\cdot E_{A}\cdot \operatorname{sen} \delta  / X_{S}\quad \tau _{\mathrm{ind}} = 3\cdot V_{\varphi }\cdot E_{A}\cdot \operatorname{sen} \delta  / (\omega _{m}\cdot X_{S}) \\
+& P = 3\cdot V_{\varphi }\cdot E_{A}\cdot \mathrm{sen}\,\delta  / X_{S}\quad \tau _{\mathrm{ind}} = 3\cdot V_{\varphi }\cdot E_{A}\cdot \mathrm{sen}\,\delta  / (\omega _{m}\cdot X_{S}) \\
 & P_{\text{máx}} = 3\cdot V_{\varphi }\cdot E_{A} / X_{S}\quad (\delta  = 90^{\circ})\quad \leftarrow \text{ límite de estabilidad estática}
 \end{aligned}
 ```
 
-- Con $`V_{\varphi }`$ constante: $`P \propto I_{A}\cdot \cos \theta  \propto E_{A}\cdot \operatorname{sen} \delta`$ y $`Q \propto I_{A}\cdot \operatorname{sen} \theta`$. Útil para dibujar fasoriales cuando cambia la carga. La fórmula de $`Q`$ en función de $`\delta`$ está en la sección 10.1.
+- Con $`V_{\varphi }`$ constante: $`P \propto I_{A}\cdot \cos \theta  \propto E_{A}\cdot \mathrm{sen}\,\delta`$ y $`Q \propto I_{A}\cdot \mathrm{sen}\,\theta`$. Útil para dibujar fasoriales cuando cambia la carga. La fórmula de $`Q`$ en función de $`\delta`$ está en la sección 10.1.
 - **Efecto de la excitación:** $`P_{\text{máx}}`$ es proporcional a $`E_{A}`$. Con la misma $`P`$, más $`I_{F}`$ significa menor $`\delta`$ y más margen de estabilidad.
 - En máquinas reales, $`\delta`$ a plena carga es típicamente **20°–30°**, por lo que la reserva de potencia/par instantáneo máximo es al menos el doble de la nominal.
 
@@ -298,16 +298,16 @@ Con $`V_{\varphi }`$ como referencia, $`E_{A} = V_{\varphi } + j X_{S}\cdot I_{A
 
 ```math
 \begin{aligned}
-& E_{A}\cdot \operatorname{sen} \delta  = X_{S}\cdot I_{A}\cdot \cos \theta \\
-& E_{A}\cdot \cos \delta  = V_{\varphi } + X_{S}\cdot I_{A}\cdot \operatorname{sen} \theta
+& E_{A}\cdot \mathrm{sen}\,\delta  = X_{S}\cdot I_{A}\cdot \cos \theta \\
+& E_{A}\cdot \cos \delta  = V_{\varphi } + X_{S}\cdot I_{A}\cdot \mathrm{sen}\,\theta
 \end{aligned}
 ```
 
-Al despejar $`I_{A}\cdot \cos \theta`$ e $`I_{A}\cdot \operatorname{sen} \theta`$ y multiplicar por $`3V_{\varphi }`$:
+Al despejar $`I_{A}\cdot \cos \theta`$ e $`I_{A}\cdot \mathrm{sen}\,\theta`$ y multiplicar por $`3V_{\varphi }`$:
 
 ```math
 \begin{aligned}
-& P = \frac{3\cdot V_{\varphi }\cdot E_{A}}{X_{S}}\cdot \operatorname{sen} \delta \\
+& P = \frac{3\cdot V_{\varphi }\cdot E_{A}}{X_{S}}\cdot \mathrm{sen}\,\delta \\
 & Q = \frac{3\cdot V_{\varphi }\cdot (E_{A}\cdot \cos \delta  - V_{\varphi })}{X_{S}}
 \end{aligned}
 ```
@@ -357,7 +357,7 @@ Diferencia con el generador aislado (sección 9): ahí $`I_{F}`$ ajusta el **vol
 
 ### 10.5 Caso I: P constante, $`E_{A}`$ variable
 
-Se mueve solo $`I_{F}`$. Como $`P`$, $`V_{\varphi }`$ y $`X_{S}`$ son constantes, **$`E_{A}\cdot \operatorname{sen} \delta`$ es constante**: el punto recorre una **recta horizontal** en el diagrama PQ.
+Se mueve solo $`I_{F}`$. Como $`P`$, $`V_{\varphi }`$ y $`X_{S}`$ son constantes, **$`E_{A}\cdot \mathrm{sen}\,\delta`$ es constante**: el punto recorre una **recta horizontal** en el diagrama PQ.
 
 - Más $`I_{F}`$ → sube $`E_{A}`$, baja $`\delta`$, sube $`Q`$: más lejos del límite de estabilidad.
 - Con $`Q = 0`$ la corriente $`I_{A}`$ es **mínima**, porque $`I_{A} = \sqrt{P^{2}+Q^{2}}/(3V_{\varphi })`$.
@@ -443,8 +443,8 @@ Es el diagrama PQ de la sección 10.2 ($`V_{\varphi }`$ constante en su valor no
 
 **F. Generador en barra infinita ($`R_{A} \approx 0`$)**
 1. Calcular $`V_{\varphi }`$, el vértice $`-3V_{\varphi }^{2}/X_{S}`$ y ver qué queda fijo.
-2. **Cambia $`I_{F}`$ (Caso I):** $`P`$ fija → $`\operatorname{sen} \delta _{2} = \operatorname{sen} \delta _{1}\cdot E_{A1}/E_{A2}`$.
-3. **Cambia el par (Caso II):** $`E_{A}`$ fijo → $`\operatorname{sen} \delta _{2} = \operatorname{sen} \delta _{1}\cdot P_{2}/P_{1}`$.
+2. **Cambia $`I_{F}`$ (Caso I):** $`P`$ fija → $`\mathrm{sen}\,\delta _{2} = \mathrm{sen}\,\delta _{1}\cdot E_{A1}/E_{A2}`$.
+3. **Cambia el par (Caso II):** $`E_{A}`$ fijo → $`\mathrm{sen}\,\delta _{2} = \mathrm{sen}\,\delta _{1}\cdot P_{2}/P_{1}`$.
 4. Con el nuevo $`\delta`$: $`Q = 3V_{\varphi }(E_{A}\cdot \cos \delta  - V_{\varphi })/X_{S}`$. Luego $`S`$, $`I_{A} = S/(3V_{\varphi })`$ y FP $`= P/S`$.
 
 **G. ¿Puede operar en un punto (P, Q)?**
@@ -537,7 +537,7 @@ Generador de 200 kVA, 480 V, 50 Hz, Y, $`I_{F}`$ nominal 5 A. Ensayos: $`V_{T,\m
 El generador del Ejemplo 1 (200 kVA, 480 V, Y, $`X_{S} = 1{,}02 \Omega`$, $`R_{A}`$ despreciable) entrega 160 kW a una barra infinita de 480 V. Se varía solo $`I_{F}`$.
 
 - $`V_{\varphi } = 277{,}1\,\mathrm{V}`$ y $`3V_{\varphi }^{2}/X_{S} = 225{,}9\,\mathrm{kvar}`$.
-- $`E_{A}\cdot \operatorname{sen} \delta  = P\cdot X_{S}/(3V_{\varphi }) = 160\,000\cdot 1{,}02/(3\cdot 277{,}1) = 196{,}3\,\mathrm{V}`$, igual en todos los puntos.
+- $`E_{A}\cdot \mathrm{sen}\,\delta  = P\cdot X_{S}/(3V_{\varphi }) = 160\,000\cdot 1{,}02/(3\cdot 277{,}1) = 196{,}3\,\mathrm{V}`$, igual en todos los puntos.
 - $`E_{A}\cdot \cos \delta  = V_{\varphi } + Q\cdot X_{S}/(3V_{\varphi })`$. Por ejemplo, con $`Q = 120\,\mathrm{kvar}`$: $`277{,}1 + 147{,}2 = 424{,}4\,\mathrm{V}`$ → $`E_{A} = \sqrt{196{,}3^{2} + 424{,}4^{2}} = 467{,}6\,\mathrm{V}`$ y $`\delta  = 24{,}8^{\circ}`$.
 
 | Punto | $`Q`$ [kvar] | $`E_{A}`$ [V] | $`\delta`$ | $`I_{A}`$ [A] | FP |
