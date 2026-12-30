@@ -200,7 +200,7 @@ Comprobación: $`X_{L} = \omega L = 2{,}79 \Omega`$ y $`V_{\mathrm{rms}}/X_{L} =
 
 ![Flujo y voltaje: Faraday](img/faraday_flujo_tension.svg)
 
-Si $`\varphi (t) = \varphi _{\mathrm{max}}\cdot \operatorname{sen} (\omega t)`$:
+Si $`\varphi (t) = \varphi _{\mathrm{max}}\cdot \mathrm{sen}\,(\omega t)`$:
 
 ```math
 \begin{aligned}
