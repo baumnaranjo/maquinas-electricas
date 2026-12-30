@@ -1,0 +1,28 @@
+<!-- GitHub Pages no dibuja la notación $`...`$ ni los bloques ```math de los apuntes: se hace aquí con KaTeX. -->
+<link rel="stylesheet" href="{{ '/tombola/katex/katex.min.css' | relative_url }}">
+<style>
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .markdown-body table { display: block; overflow-x: auto; }
+</style>
+<script defer src="{{ '/tombola/katex/katex.min.js' | relative_url }}"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!window.katex) return;
+    var op = { throwOnError: false, strict: false };
+    document.querySelectorAll("pre > code.language-math").forEach(function (c) {
+      var d = document.createElement("div");
+      katex.render(c.textContent, d, Object.assign({ displayMode: true }, op));
+      c.parentNode.replaceWith(d);
+    });
+    document.querySelectorAll("code").forEach(function (c) {
+      var a = c.previousSibling, b = c.nextSibling;
+      if (!a || !b || a.nodeType !== 3 || b.nodeType !== 3) return;
+      if (!a.data.endsWith("$") || !b.data.startsWith("$")) return;
+      var s = document.createElement("span");
+      katex.render(c.textContent, s, op);
+      a.data = a.data.slice(0, -1);
+      b.data = b.data.slice(1);
+      c.replaceWith(s);
+    });
+  });
+</script>

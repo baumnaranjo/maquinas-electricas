@@ -579,7 +579,7 @@ El mismo generador parte de 160 kW y 120 kvar ($`E_{A} = 467{,}6\,\mathrm{V}`$).
 14. El generador del Ejemplo 5 entrega 120 kW con $`E_{A} = 400\,\mathrm{V}`$. Calcule $`\delta`$, $`Q`$, $`I_{A}`$ y el FP. ¿Está sobreexcitado o subexcitado?
 15. ¿Puede el generador del Ejemplo 4 entregar 40 kW con FP 0,9 en atraso? Revise los tres límites.
 
-<details>
+<details markdown="1">
 <summary>Respuestas de los ejercicios 14 y 15</summary>
 
 **14.** $`P_{\text{máx}} = 326{,}0\,\mathrm{kW}`$ → $`\delta  = 21{,}6^{\circ}`$; $`Q = 77{,}3\,\mathrm{kvar}`$ (sobreexcitado); $`I_{A} = 171{,}7\,\mathrm{A}`$; FP = 0,84 en atraso.
